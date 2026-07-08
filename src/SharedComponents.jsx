@@ -180,24 +180,24 @@ export const TopBar = ({ phase, myTeam, onBack, onHome, instruction }) => (
 
 // ─── MAIN MENU ────────────────────────────────────────────────────────────────
 
-// Shared background — clean, sporty "Kinetic" surface: flat charcoal + a faint
-// dot grid + soft teal/blue glows. NO blurred player photos (dropped per user).
+// Shared background — cohesive "floodlit night" surface used across every
+// non-menu screen: deep navy base + faint pitch-line grid + soft floodlight
+// glows (gold from the top, blue from the corner). Ties the whole app to the
+// stadium hero on the main menu.
 export function PageBackground({ isMenu = false }) {
-  const dot = isMenu ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.03)';
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', inset: 0, background: '#0c0f14' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, #0a1020 0%, #070b13 55%, #05070d 100%)' }} />
+      {/* faint pitch-line grid */}
       <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: `radial-gradient(${dot} 1px, transparent 1px)`,
-        backgroundSize: '22px 22px',
+        position: 'absolute', inset: 0, opacity: 0.5,
+        backgroundImage: 'radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px)',
+        backgroundSize: '24px 24px',
       }} />
-      {isMenu && (
-        <>
-          <div style={{ position: 'absolute', top: '-10%', left: '-8%', width: 460, height: 460, borderRadius: '50%', background: 'radial-gradient(circle, rgba(34,224,163,0.12) 0%, transparent 70%)' }} />
-          <div style={{ position: 'absolute', bottom: '-12%', right: '-6%', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(106,169,255,0.10) 0%, transparent 70%)' }} />
-        </>
-      )}
+      {/* floodlight glow from top-centre (gold) */}
+      <div style={{ position: 'absolute', top: '-24%', left: '50%', transform: 'translateX(-50%)', width: 720, height: 520, background: 'radial-gradient(ellipse at center, rgba(245,196,81,0.10) 0%, transparent 68%)' }} />
+      {/* cool floodlight from a corner (blue) */}
+      <div style={{ position: 'absolute', bottom: '-16%', right: '-10%', width: 460, height: 460, borderRadius: '50%', background: 'radial-gradient(circle, rgba(91,157,255,0.10) 0%, transparent 70%)' }} />
     </div>
   );
 }
@@ -215,29 +215,51 @@ function MenuIcon({ name, color }) {
 }
 
 const GAME_MODES = [
-  { mode: 'mini',  label: 'Mini Auction',  sub: 'IPL 2027 · retain your core, bid the released pool', color: 'var(--brand)',  icon: 'gavel' },
-  { mode: 'mega',  label: 'Mega Auction',  sub: 'Full squad reset · every star in the pool',           color: 'var(--gold)',   icon: 'stadium' },
-  { mode: 'fresh', label: 'Fresh Slate',   sub: 'No retentions · build from zero',                     color: 'var(--accent2)', icon: 'sparkle' },
+  { mode: 'mini',  label: 'Mini Auction',  sub: 'Retain your core · bid the released pool', color: 'var(--gold)',    icon: 'gavel' },
+  { mode: 'mega',  label: 'Mega Auction',  sub: 'Full squad reset · every star in the pool', color: 'var(--accent2)', icon: 'stadium' },
+  { mode: 'fresh', label: 'Fresh Slate',   sub: 'No retentions · build from zero',           color: 'var(--green)',   icon: 'sparkle' },
 ];
 
 export const MainMenu = ({ onStart, hasSave, onContinue }) => (
-  <div style={{ minHeight: '100vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 22px', overflow: 'hidden' }}>
-    <PageBackground isMenu />
+  <div style={{ minHeight: '100vh', position: 'relative', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+    {/* ── Cinematic stadium backdrop ── */}
+    <div style={{ position: 'fixed', inset: 0, zIndex: 0 }}>
+      <img
+        src="/menu/stadium-hero.png"
+        alt=""
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 28%' }}
+        onError={e => { e.target.style.display = 'none'; }}
+      />
+      {/* legibility gradient: darken top for title, near-solid navy at the bottom for cards */}
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,11,19,0.82) 0%, rgba(7,11,19,0.28) 26%, rgba(7,11,19,0.52) 54%, rgba(7,11,19,0.94) 82%, #070b13 100%)' }} />
+      {/* warm floodlight bloom */}
+      <div style={{ position: 'absolute', top: '4%', left: '50%', transform: 'translateX(-50%)', width: 640, height: 380, background: 'radial-gradient(ellipse at center, rgba(245,196,81,0.14) 0%, transparent 70%)' }} />
+    </div>
 
-    <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: 460 }}>
-      {/* Header */}
-      <img src="/TeamLogos/IPL.png" alt="IPL" style={{ height: 62, objectFit: 'contain', marginBottom: 12 }} onError={e => { e.target.style.display = 'none'; }} />
-      <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 46, fontWeight: 800, color: '#fff', letterSpacing: '-0.5px', lineHeight: 0.95 }}>
-        IPL<span style={{ color: 'var(--brand)' }}>27</span>
-      </div>
-      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: '#6b7684', letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: 8, marginBottom: 26 }}>
-        Own it. Build it. Win it.
+    {/* ── Content ── */}
+    <div style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: 480, margin: '0 auto', padding: '46px 22px 30px' }}>
+      {/* Brand lockup */}
+      <img src="/TeamLogos/IPL.png" alt="IPL" style={{ height: 54, objectFit: 'contain', marginBottom: 18, filter: 'drop-shadow(0 6px 18px rgba(0,0,0,0.6))' }} onError={e => { e.target.style.display = 'none'; }} />
+
+      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 12px', borderRadius: 999, background: 'rgba(245,196,81,0.12)', border: '1px solid rgba(245,196,81,0.35)', marginBottom: 14 }}>
+        <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--gold)', boxShadow: '0 0 8px var(--gold)' }} />
+        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 800, color: 'var(--gold)', letterSpacing: '0.22em', textTransform: 'uppercase' }}>Season 2027 · T20 Simulator</span>
       </div>
 
-      {/* Mode cards */}
-      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 13 }}>
+      <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 82, fontWeight: 900, color: '#fff', letterSpacing: '0.5px', lineHeight: 0.86, textShadow: '0 8px 30px rgba(0,0,0,0.65)', textAlign: 'center' }}>
+        IPL<span style={{ color: 'var(--gold)' }}>27</span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14, marginBottom: 8 }}>
+        <span style={{ width: 26, height: 2, background: 'linear-gradient(90deg, transparent, var(--gold))' }} />
+        <span style={{ fontFamily: "'Inter', sans-serif", fontSize: 11, fontWeight: 700, color: '#c6d0e0', letterSpacing: '0.34em', textTransform: 'uppercase' }}>Own it · Build it · Win it</span>
+        <span style={{ width: 26, height: 2, background: 'linear-gradient(90deg, var(--gold), transparent)' }} />
+      </div>
+
+      {/* Mode cards pinned toward the bottom */}
+      <div style={{ flex: 1 }} />
+      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 12 }}>
         {hasSave && onContinue && (
-          <ModeCard color="#b98bff" icon="play" label="Continue" sub="Resume your 2027 campaign" onClick={onContinue} />
+          <ModeCard color="var(--green)" icon="play" label="Continue Campaign" sub="Resume your 2027 season" onClick={onContinue} featured />
         )}
         {GAME_MODES.map(m => (
           <ModeCard key={m.mode} color={m.color} icon={m.icon} label={m.label} sub={m.sub} onClick={() => onStart(m.mode)} />
@@ -245,43 +267,51 @@ export const MainMenu = ({ onStart, hasSave, onContinue }) => (
       </div>
 
       {/* Franchise logo footer */}
-      <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexWrap: 'wrap', marginTop: 30, maxWidth: 300 }}>
-        {Object.keys(TEAM_META).map(code => (
-          <img key={code} src={TEAM_META[code].logo} alt="" style={{ width: 24, height: 24, objectFit: 'contain', opacity: 0.8 }} onError={e => { e.target.style.display = 'none'; }} />
-        ))}
+      <div style={{ marginTop: 26, width: '100%' }}>
+        <div style={{ textAlign: 'center', fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 700, color: 'var(--text3)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: 12 }}>10 Franchises · One Trophy</div>
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+          {Object.keys(TEAM_META).map(code => (
+            <img key={code} src={TEAM_META[code].logo} alt={code} style={{ width: 26, height: 26, objectFit: 'contain', opacity: 0.85, filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.5))' }} onError={e => { e.target.style.display = 'none'; }} />
+          ))}
+        </div>
       </div>
     </div>
   </div>
 );
 
-// ── Kinetic mode card: icon tile + team-colour left spine + arrow ──
-function ModeCard({ onClick, color, icon, label, sub }) {
+// ── Premium mode card: frosted glass, accent glow spine, icon tile + arrow ──
+function ModeCard({ onClick, color, icon, label, sub, featured = false }) {
   return (
     <button
       onClick={onClick}
       style={{
         position: 'relative', width: '100%', display: 'flex', alignItems: 'center', gap: 15,
-        padding: '17px 18px 17px 20px', borderRadius: 16, cursor: 'pointer', textAlign: 'left',
-        background: '#141922', border: '1px solid rgba(255,255,255,0.06)', overflow: 'hidden',
-        transition: 'all 0.16s',
+        padding: '16px 18px 16px 22px', borderRadius: 16, cursor: 'pointer', textAlign: 'left',
+        background: featured
+          ? `linear-gradient(100deg, color-mix(in srgb, ${color} 22%, rgba(13,19,30,0.9)), rgba(13,19,30,0.9))`
+          : 'rgba(13,19,30,0.78)',
+        backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)',
+        border: `1px solid ${featured ? `${color}66` : 'rgba(255,255,255,0.09)'}`,
+        boxShadow: featured ? `0 10px 30px ${color}22, inset 0 1px 0 rgba(255,255,255,0.06)` : '0 8px 24px rgba(0,0,0,0.35)',
+        overflow: 'hidden', transition: 'transform 0.16s, border-color 0.16s, box-shadow 0.16s',
       }}
-      onMouseEnter={e => { e.currentTarget.style.background = `color-mix(in srgb, ${color} 12%, #141922)`; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = `${color}66`; }}
-      onMouseLeave={e => { e.currentTarget.style.background = '#141922'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+      onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = `${color}88`; e.currentTarget.style.boxShadow = `0 14px 36px ${color}33`; }}
+      onMouseLeave={e => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = featured ? `${color}66` : 'rgba(255,255,255,0.09)'; e.currentTarget.style.boxShadow = featured ? `0 10px 30px ${color}22, inset 0 1px 0 rgba(255,255,255,0.06)` : '0 8px 24px rgba(0,0,0,0.35)'; }}
     >
-      <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, background: color }} />
-      <span style={{ width: 44, height: 44, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `color-mix(in srgb, ${color} 16%, transparent)`, flexShrink: 0 }}>
+      <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, background: color, boxShadow: `0 0 14px ${color}` }} />
+      <span style={{ width: 46, height: 46, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `color-mix(in srgb, ${color} 18%, transparent)`, border: `1px solid ${color}44`, flexShrink: 0 }}>
         <MenuIcon name={icon} color={color} />
       </span>
       <span style={{ flex: 1 }}>
-        <span style={{ display: 'block', fontFamily: "'Sora', sans-serif", fontSize: 18, fontWeight: 700, color: '#fff' }}>{label}</span>
-        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 12, color: '#8a94a2', marginTop: 2 }}>{sub}</span>
+        <span style={{ display: 'block', fontFamily: "'Sora', sans-serif", fontSize: 17, fontWeight: 700, color: '#fff', letterSpacing: '-0.01em' }}>{label}</span>
+        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 12, color: '#96a2b4', marginTop: 3 }}>{sub}</span>
       </span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7684" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, opacity: 0.9 }}><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </button>
   );
 }
 
-// ─── FRANCHISE SELECTOR ───────────────────────────────────────────────────────
+// ─── FRANCHISE SELECTOR ─────────────────────────────────────���─────────────────
 // Logo fills the whole card — no name label (per user).
 export const FranchiseSelector = ({ onSelect }) => (
   <div style={{ padding: '20px', maxWidth: 900, margin: '0 auto' }}>

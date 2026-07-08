@@ -18,24 +18,28 @@ const CSS = `
   }
 
   :root {
-    --bg:#0a0c10;
-    --surface:rgba(20,25,30,0.65);
-    --surface2:rgba(255,255,255,0.08);
-    --border:rgba(255,255,255,0.12);
-    --border2:rgba(255,255,255,0.06);
-    --text:#ffffff;
-    --text2:#94a3b8;
-    --text3:#64748b;
-    --brand:#22e0a3;
-    --brand-dim:rgba(34,224,163,0.15);
-    --accent2:#6aa9ff;
+    /* ── Floodlit-night stadium theme ──────────────────────────────────
+       Midnight-navy base + championship-gold accent + floodlight-blue.
+       --brand is overridden to the franchise colour once a team is chosen. */
+    --bg:#070b13;
+    --bg2:#0b1120;
+    --surface:rgba(17,24,37,0.72);
+    --surface2:rgba(255,255,255,0.055);
+    --border:rgba(255,255,255,0.10);
+    --border2:rgba(255,255,255,0.05);
+    --text:#f4f7fb;
+    --text2:#9aa7bd;
+    --text3:#5f6d84;
+    --brand:#f5c451;
+    --brand-dim:rgba(245,196,81,0.15);
+    --accent2:#5b9dff;
     --red:#f87171;
     --red-dim:rgba(248,113,113,0.15);
-    --gold:#fbbf24;
+    --gold:#f5c451;
     --amber:#f59e0b;
-    --blue:#60a5fa;
-    --green:#4ade80;
-    --shadow:0 12px 32px rgba(0,0,0,0.4);
+    --blue:#5b9dff;
+    --green:#3ddc97;
+    --shadow:0 16px 40px rgba(0,0,0,0.5);
     --max-width:1400px;
   }
 
@@ -261,8 +265,8 @@ export default function App() {
       document.documentElement.style.setProperty("--brand",     TEAM_META[myTeam].color);
       document.documentElement.style.setProperty("--brand-dim", TEAM_META[myTeam].color + "33");
     } else {
-      document.documentElement.style.setProperty("--brand",     "#4ade80");
-      document.documentElement.style.setProperty("--brand-dim", "rgba(74,222,128,0.15)");
+      document.documentElement.style.setProperty("--brand",     "#f5c451");
+      document.documentElement.style.setProperty("--brand-dim", "rgba(245,196,81,0.15)");
     }
   }, [myTeam]);
 
