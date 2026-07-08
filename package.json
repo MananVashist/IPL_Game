@@ -1,0 +1,35 @@
+{
+  "name": "ipl-2027",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "cap:sync": "vite build && cap sync android",
+    "apk": "vite build && cap sync android && android\\gradlew.bat -p android assembleDebug",
+    "apk:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.4.1",
+    "@capacitor/cli": "^8.4.1",
+    "@capacitor/core": "^8.4.1",
+    "axios": "^1.18.1",
+    "cheerio": "^1.2.0",
+    "fast-xml-parser": "^5.9.3",
+    "puppeteer": "^25.2.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "string-similarity": "^4.0.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "oxlint": "^1.69.0",
+    "sharp": "^0.35.3",
+    "vite": "^8.1.0"
+  }
+}

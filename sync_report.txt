@@ -1,0 +1,18 @@
+[Scraper] Parsing Team HTMLs for canonical player names...
+  -> CSK.html: 22 players
+  -> DC.html: 25 players
+  -> GT.html: 25 players
+  -> KKR.html: 24 players
+  -> LSG.html: 25 players
+  -> MI.html: 25 players
+  -> PBKS.html: 25 players
+  -> RCB.html: 24 players
+  -> RR.html: 24 players
+  -> SRH.html: 24 players
+  -> Master map: 243 players total
+
+[Data.js] 284 players loaded.
+
+── IMAGE SYNC ──────────────────────────────────────────────────
+
+[SUCCESS] All player images downloaded!

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Player card concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#080b11;font-family:'Inter',sans-serif;color:#fff;padding:34px;display:flex;flex-wrap:wrap;gap:34px;justify-content:center;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:12px;align-items:center}
+  .cap{font:600 11px 'Inter';letter-spacing:.14em;text-transform:uppercase;color:#7c8798}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .str{color:#33d68a}.wk{color:#ff6b6b}
+
+  /* ===== A: SPLIT STAT CARD ===== */
+  .A{width:340px;border-radius:18px;overflow:hidden;background:#111722;border:1px solid rgba(255,255,255,.08)}
+  .A .hd{display:flex;gap:14px;padding:16px 16px 12px;background:linear-gradient(120deg,rgba(217,70,239,.20),transparent 70%)}
+  .A .ph{width:74px;height:74px;border-radius:14px;object-fit:cover;background:#0c1118;border:1px solid rgba(255,255,255,.1)}
+  .A .nm{font:800 22px/1 'Archivo'}
+  .A .meta{display:flex;gap:6px;align-items:center;margin-top:7px;flex-wrap:wrap}
+  .A .role{font:700 10px 'Inter';letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(217,70,239,.18);color:#e879f9}
+  .A .ovr{margin-left:auto;text-align:center}
+  .A .ovr b{font:900 30px 'Archivo';color:#d946ef;display:block;line-height:1}
+  .A .ovr span{font:600 9px 'Inter';letter-spacing:.1em;color:#7c8798}
+  .A .body{padding:4px 16px 16px}
+  .A .sw{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+  .A .sw .r{display:flex;gap:9px;align-items:flex-start;font:500 12.5px 'Inter';line-height:1.4}
+  .A .sw i{font-size:16px;margin-top:1px}
+  .A .stats{display:flex;background:#0b0f16;border-radius:12px;overflow:hidden;margin-top:10px}
+  .A .st{flex:1;text-align:center;padding:11px 4px;border-right:1px solid rgba(255,255,255,.06)}
+  .A .st:last-child{border:0}
+  .A .st b{font:700 18px 'JetBrains Mono';display:block}
+  .A .st span{font:600 9px 'Inter';letter-spacing:.06em;color:#7c8798;text-transform:uppercase}
+  .A .meters{display:flex;gap:14px;margin-top:12px}
+  .A .mt{flex:1}
+  .A .mt .lb{display:flex;justify-content:space-between;font:600 10px 'Inter';color:#9aa5b4;margin-bottom:4px}
+  .A .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+  .A .bar i{display:block;height:100%;border-radius:3px}
+  .A .price{margin-top:12px;text-align:right;font:800 16px 'Archivo';color:#fbbf24}
+
+  /* ===== B: HORIZONTAL ROSTER ROW ===== */
+  .B{width:420px;border-radius:14px;background:#0f141d;border:1px solid rgba(255,255,255,.07);padding:13px 15px;display:flex;gap:14px;align-items:center}
+  .B .ph{width:56px;height:56px;border-radius:12px;object-fit:cover;background:#0c1118;border:1px solid rgba(255,255,255,.1);flex-shrink:0}
+  .B .mid{flex:1;min-width:0}
+  .B .top{display:flex;align-items:center;gap:8px}
+  .B .nm{font:700 17px 'Sora'}
+  .B .role{font:700 9px 'Inter';letter-spacing:.05em;padding:2px 7px;border-radius:5px;background:rgba(96,165,250,.16);color:#60a5fa;text-transform:uppercase}
+  .B .sw{margin-top:6px;display:flex;flex-direction:column;gap:3px}
+  .B .sw div{font:500 11.5px 'Inter';display:flex;gap:6px;align-items:center}
+  .B .sw i{font-size:14px}
+  .B .rt{width:150px;flex-shrink:0;display:flex;flex-direction:column;gap:7px}
+  .B .kv{display:flex;justify-content:space-between;font:600 11px 'Inter';color:#9aa5b4}
+  .B .kv b{font-family:'JetBrains Mono';color:#fff}
+  .B .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+  .B .bar i{display:block;height:100%}
+  .B .ovr{text-align:center;padding-left:6px}
+  .B .ovr b{font:900 26px 'Sora';color:#60a5fa;display:block;line-height:1}
+  .B .ovr span{font:600 8px 'Inter';color:#7c8798;letter-spacing:.08em}
+
+  /* ===== C: JERSEY / HERO CARD ===== */
+  .C{width:300px;border-radius:20px;overflow:hidden;position:relative;background:
+      linear-gradient(180deg,#e11d48 0%,#7f1d3a 42%,#141922 42%,#0e131b 100%);border:1px solid rgba(255,255,255,.09)}
+  .C .head{padding:16px 18px 0;position:relative;height:172px}
+  .C .num{position:absolute;right:12px;top:6px;font:900 96px 'Archivo';color:rgba(255,255,255,.14);line-height:1}
+  .C .tl{width:34px;height:34px;object-fit:contain}
+  .C .ph{position:absolute;right:14px;bottom:0;width:132px;height:150px;object-fit:cover;object-position:top;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+  .C .ovrp{position:absolute;left:18px;bottom:14px}
+  .C .ovrp b{font:900 40px 'Archivo';line-height:.9;display:block}
+  .C .ovrp span{font:700 10px 'Inter';letter-spacing:.12em;color:rgba(255,255,255,.8)}
+  .C .body{padding:14px 18px 18px}
+  .C .nm{font:800 21px/1 'Archivo'}
+  .C .role{font:600 11px 'Inter';color:#f0a;color:#fca5b5;margin-top:3px;letter-spacing:.04em}
+  .C .sw{margin:13px 0;display:flex;flex-direction:column;gap:8px}
+  .C .sw .r{font:500 12px 'Inter';line-height:1.4;display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.04)}
+  .C .sw .r i{font-size:15px;margin-top:1px}
+  .C .stats{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+  .C .stats .st{text-align:center}
+  .C .stats b{font:700 16px 'JetBrains Mono';display:block}
+  .C .stats span{font:600 8.5px 'Inter';color:#8a94a2;letter-spacing:.06em;text-transform:uppercase}
+  .C .meters{display:flex;gap:12px;margin-top:12px}
+  .C .mt{flex:1}
+  .C .mt .lb{display:flex;justify-content:space-between;font:600 10px 'Inter';color:#9aa5b4;margin-bottom:4px}
+  .C .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+  .C .bar i{display:block;height:100%}
+</style>
+</head>
+<body>
+
+<!-- ===== CONCEPT A ===== -->
+<div class="col">
+  <div class="cap">A · Split stat card</div>
+  <div class="A">
+    <div class="hd">
+      <img class="ph" src="/players/yashasvi-jaiswal.png" onerror="this.style.visibility='hidden'"/>
+      <div>
+        <div class="nm">Yashasvi Jaiswal</div>
+        <div class="meta"><span class="role">Batter</span><span class="mono" style="font-size:11px;color:#9aa5b4">RR · Overseas ✕</span></div>
+      </div>
+      <div class="ovr"><b>89</b><span>OVR</span></div>
+    </div>
+    <div class="body">
+      <div class="sw">
+        <div class="r"><i class="ti ti-arrow-up-right str"></i><span><b class="str">Strength</b> — Explosive in the powerplay; punishes anything short or wide early.</span></div>
+        <div class="r"><i class="ti ti-arrow-down-right wk"></i><span><b class="wk">Weakness</b> — Strike-rate dips against left-arm spin in the middle overs.</span></div>
+      </div>
+      <div class="stats">
+        <div class="st"><b>427</b><span>Runs '26</span></div>
+        <div class="st"><b>16</b><span>Matches</span></div>
+        <div class="st"><b>158</b><span>SR</span></div>
+      </div>
+      <div class="meters">
+        <div class="mt"><div class="lb"><span>Form</span><span class="str">Hot</span></div><div class="bar"><i style="width:82%;background:#33d68a"></i></div></div>
+        <div class="mt"><div class="lb"><span>Fatigue</span><span>Low</span></div><div class="bar"><i style="width:24%;background:#f4c752"></i></div></div>
+      </div>
+      <div class="price">₹18.00 Cr</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONCEPT B ===== -->
+<div class="col">
+  <div class="cap">B · Horizontal roster row</div>
+  <div class="B">
+    <img class="ph" src="/players/jasprit-bumrah.png" onerror="this.style.visibility='hidden'"/>
+    <div class="mid">
+      <div class="top"><span class="nm">Jasprit Bumrah</span><span class="role">Bowler</span></div>
+      <div class="sw">
+        <div><i class="ti ti-arrow-up-right str"></i><span><b class="str">Elite death yorkers</b> — near-unhittable at the death.</span></div>
+        <div><i class="ti ti-arrow-down-right wk"></i><span><b class="wk">Pace dips</b> returning from a niggle.</span></div>
+      </div>
+    </div>
+    <div class="rt">
+      <div class="kv"><span>Wkts '26</span><b>4</b></div>
+      <div class="kv"><span>Econ</span><b>6.9</b></div>
+      <div><div class="kv" style="margin-bottom:3px"><span>Form</span><span class="str">Peak</span></div><div class="bar"><i style="width:90%;background:#33d68a"></i></div></div>
+      <div><div class="kv" style="margin-bottom:3px"><span>Fatigue</span><span>High</span></div><div class="bar"><i style="width:71%;background:#ff6b6b"></i></div></div>
+    </div>
+    <div class="ovr"><b>96</b><span>OVR</span></div>
+  </div>
+  <div class="B" style="opacity:.92">
+    <img class="ph" src="/players/virat-kohli.png" onerror="this.style.visibility='hidden'"/>
+    <div class="mid">
+      <div class="top"><span class="nm">Virat Kohli</span><span class="role" style="background:rgba(52,214,138,.16);color:#33d68a">Batter</span></div>
+      <div class="sw">
+        <div><i class="ti ti-arrow-up-right str"></i><span><b class="str">Master chaser</b> — relentless strike rotation.</span></div>
+        <div><i class="ti ti-arrow-down-right wk"></i><span><b class="wk">Fourth-stump line</b> outside off tempts the drive.</span></div>
+      </div>
+    </div>
+    <div class="rt">
+      <div class="kv"><span>Runs '26</span><b>675</b></div>
+      <div class="kv"><span>SR</span><b>147</b></div>
+      <div><div class="kv" style="margin-bottom:3px"><span>Form</span><span class="str">Hot</span></div><div class="bar"><i style="width:78%;background:#33d68a"></i></div></div>
+      <div><div class="kv" style="margin-bottom:3px"><span>Fatigue</span><span>Low</span></div><div class="bar"><i style="width:30%;background:#f4c752"></i></div></div>
+    </div>
+    <div class="ovr" style="padding-left:6px"><b style="color:#33d68a">94</b><span>OVR</span></div>
+  </div>
+</div>
+
+<!-- ===== CONCEPT C ===== -->
+<div class="col">
+  <div class="cap">C · Jersey hero card</div>
+  <div class="C">
+    <div class="head">
+      <img class="tl" src="/TeamLogos/RCB.png"/>
+      <div class="num">18</div>
+      <img class="ph" src="/players/virat-kohli.png" onerror="this.style.visibility='hidden'"/>
+      <div class="ovrp"><b>94</b><span>OVERALL</span></div>
+    </div>
+    <div class="body">
+      <div class="nm">Virat Kohli</div>
+      <div class="role">Batter · Right-hand · RCB</div>
+      <div class="sw">
+        <div class="r"><i class="ti ti-arrow-up-right str"></i><span><b class="str">Strength</b> — Supreme chaser; relentless running and cover drives.</span></div>
+        <div class="r"><i class="ti ti-arrow-down-right wk"></i><span><b class="wk">Weakness</b> — Vulnerable to away-seam on a fourth-stump line.</span></div>
+      </div>
+      <div class="stats">
+        <div class="st"><b>675</b><span>Runs '26</span></div>
+        <div class="st"><b>16</b><span>Mat</span></div>
+        <div class="st"><b>147</b><span>SR</span></div>
+        <div class="st" style="color:#fbbf24"><b style="color:#fbbf24">₹21</b><span>Cr</span></div>
+      </div>
+      <div class="meters">
+        <div class="mt"><div class="lb"><span>Form</span><span class="str">Hot</span></div><div class="bar"><i style="width:78%;background:#33d68a"></i></div></div>
+        <div class="mt"><div class="lb"><span>Fatigue</span><span>Low</span></div><div class="bar"><i style="width:30%;background:#f4c752"></i></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

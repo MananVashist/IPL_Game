@@ -1,0 +1,449 @@
+========================================================================================================================
+   IPL 2026 HIGH-PRIORITY PARANOID AUDIT REPORT
+========================================================================================================================
+
+## 1. AMBIGUOUS NAMING COLLISIONS (Action Required: Add to Overrides)
+------------------------------------------------------------------------------------------------------------------------
+  • AUCTION CONFLICT: 'Jitesh Sharma' on RCB shares last name with multiple auction rows: ['JM Sharma', 'Suyash Sharma']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Swapnil Singh' on RCB shares last name with multiple auction rows: ['Swapnil Singh', 'Abhinandan Singh']. Flagged for manual map override.
+  • STATS CONFLICT: 'Swapnil Singh' on RCB shares last name with multiple rows in stats sheet: ['Himmat Singh', 'Ramandeep Singh']. Flagged for manual map override.
+  • STATS CONFLICT: 'Gurjapneet Singh' on CSK shares last name with multiple rows in stats sheet: ['RK Singh', 'Akash Singh', 'Gurjapneet Singh']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Sandeep Sharma' on RR shares last name with multiple auction rows: ['Sandeep Sharma', 'Brijesh Sharma']. Flagged for manual map override.
+  • STATS CONFLICT: 'Mohit Sharma' on DC shares last name with multiple rows in stats sheet: ['Abhishek Sharma', 'AR Sharma']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Arshdeep Singh' on PBKS shares last name with multiple auction rows: ['Arshdeep Singh', 'Shashank Singh', 'Prabhsimran Singh', 'Harnoor Singh']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Shivang Kumar' on SRH shares last name with multiple auction rows: ['Shivang Kumar', 'Amit Kumar']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Rashid Khan' on GT shares last name with multiple auction rows: ['Rashid Khan', 'M Shahrukh Khan', 'Arshad Khan']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Arshad Khan' on GT shares last name with multiple auction rows: ['Rashid Khan', 'M Shahrukh Khan', 'Arshad Khan']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Mayank Yadav' on LSG shares last name with multiple auction rows: ['MP Yadav', 'Prince Yadav']. Flagged for manual map override.
+  • AUCTION CONFLICT: 'Avesh Khan' on LSG shares last name with multiple auction rows: ['Avesh Khan', 'Mohsin Khan']. Flagged for manual map override.
+
+## 2. STRICT ROSTER TEAM MISMATCHES (Action Required: Move lines between arrays)
+------------------------------------------------------------------------------------------------------------------------
+  • Rachin Ravindra (csk7) is placed in CSK array, but official HTML locates him in KKR
+  • Deepak Chahar (csk9) is placed in CSK array, but official HTML locates him in MI
+  • Rahul Tripathi (csk13) is placed in CSK array, but official HTML locates him in KKR
+  • Venkatesh Iyer (kkr8) is placed in KKR array, but official HTML locates him in RCB
+  • Quinton de Kock (kkr9) is placed in KKR array, but official HTML locates him in MI
+  • Anrich Nortje (kkr10) is placed in KKR array, but official HTML locates him in LSG
+  • Spencer Johnson (kkr15) is placed in KKR array, but official HTML locates him in CSK
+  • Mayank Markande (kkr20) is placed in KKR array, but official HTML locates him in MI
+  • Nitish Rana (rr12) is placed in RR array, but official HTML locates him in DC
+  • Akash Madhwal (rr16) is placed in RR array, but official HTML locates him in CSK
+  • Rishabh Pant (dc1) is placed in DC array, but official HTML locates him in LSG
+  • Donovan Ferreira (dc16) is placed in DC array, but official HTML locates him in RR
+  • Rahul Chahar (srh10) is placed in SRH array, but official HTML locates him in CSK
+  • Kuldeep Yadav (lsg1) is placed in LSG array, but official HTML locates him in DC
+  • David Miller (lsg7) is placed in LSG array, but official HTML locates him in DC
+  • Yash Thakur (lsg15) is placed in LSG array, but official HTML locates him in PBKS
+
+## 3. ABSOLUTE SQUAD GAPS (Action Required: Insert new P() constructor objects)
+------------------------------------------------------------------------------------------------------------------------
+  • SQUAD GAP: 'Prashant Veer' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Matthew William Short' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Aman Khan' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Zak Foulkes' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Macneil Noronha' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Dian Forrester' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Kuldip Yadav' is in the official CSK HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Jordan Cox' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Satvik Deswal' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mangesh Yadav' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Vicky Ostwal' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Vihaan Malhotra' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Kanishk Chouhan' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Rasikh Dar' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Abhinandan Singh' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Richard Gleeson' is in the official RCB HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Surya Kumar Yadav' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Ruchit Ahir' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'N. Tilak Varma' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mayank Rawat' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Krish Bhagat' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mahipal Lomror' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Ashwani Kumar' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mohammad Izhar' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Keshav Maharaj' is in the official MI HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Tejasvi Singh' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Tim Seifert' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Luvnith Sisodia' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Sarthak Ranjan' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Daksh Kamra' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Blessing Muzarabani' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Prashant Solanki' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Navdeep Saini' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Varun Chakaravarthy' is in the official KKR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Connor Esterhuizen' is in the official GT HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mohd. Arshad Khan' is in the official GT HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Sai Kishore' is in the official GT HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Ishant Sharma' is in the official GT HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Luke Wood' is in the official GT HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Kulwant Khejroliya' is in the official GT HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Smaran Ravichandran' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Salil Arora' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Harsh Dubey' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Krains Fuletra' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'R.S Ambrish' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Zeeshan Ansari' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Onkar Tarmale' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Amit Kumar' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Dilshan Madushanka' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Gerald Coetzee' is in the official SRH HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Pathum Nissanka' is in the official DC HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Ajay Mandal' is in the official DC HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'T. Natarajan' is in the official DC HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Lungisani Ngidi' is in the official DC HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Kyle Jamieson' is in the official DC HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Rehan Ahmed' is in the official DC HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Nehal Wadhera' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Harnoor Pannu' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mitch Owen' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Ben Dwarshuis' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Vyshak Vijaykumar' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Xavier Bartlett' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Vishal Nishad' is in the official PBKS HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Vaibhav Sooryavanshi' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Lhuan-dre Pretorious' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Aman Rao Perala' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Emanjot Chahal' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Sushant Mishra' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Vignesh Puthur' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Adam Milne' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Kuldeep Sen' is in the official RR HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Himmat Singh' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Matthew Breetzke' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Akshat Raghuwanshi' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Shahbaz Ahamad' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Mohammad Shami' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'M. Siddharth' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Akash Singh' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'Naman Tiwari' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • SQUAD GAP: 'George Linde' is in the official LSG HTML roster, but completely missing from Data.js arrays.
+  • UNLISTED SQUAD STATS: 'V Sooryavanshi' recorded stats for None (16 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'P Nissanka' recorded stats for MI (10 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'PR Veer' recorded stats for LSG (6 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'N Wadhera' recorded stats for GT (8 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'GF Linde' recorded stats for RCB (3 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'Akshat Raghuwanshi' recorded stats for SRH (3 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'XC Bartlett' recorded stats for LSG (9 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'TL Seifert' recorded stats for GT (3 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'KA Jamieson' recorded stats for KKR (2 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'Krish Bhagat' recorded stats for CSK (3 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'DA Payne' recorded stats for MI (2 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'CV Varun' recorded stats for LSG (11 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'AF Milne' recorded stats for MI (1 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'DS Rathi' recorded stats for CSK (10 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'SS Mishra' recorded stats for MI (2 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'BJ Dwarshuis' recorded stats for RCB (1 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'K Khejroliya' recorded stats for CSK (1 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'D Madushanka' recorded stats for GT (1 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'B Muzarabani' recorded stats for DC (2 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'NA Saini' recorded stats for RR (2 matches), but no matching entry exists in Data.js.
+  • UNLISTED SQUAD STATS: 'M Siddharth' recorded stats for MI (4 matches), but no matching entry exists in Data.js.
+
+## 4. UNRESOLVED AUCTION FREE AGENT POOLS
+------------------------------------------------------------------------------------------------------------------------
+  • FREE AGENT: 'PWA Mulder' (AR) was unsold at base price 1.00 and is unassigned to any squad.
+  • FREE AGENT: 'G Coetzee' (BOWL) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'A Manohar' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'JM Bairstow' (BAT) was unsold at base price 1.00 and is unassigned to any squad.
+  • FREE AGENT: 'JL Smith' (BAT) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'J Fraser-McGurk' (BAT) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'Mujeeb Ur Rahman' (BOWL) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'AAP Atkinson' (AR) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'SH Johnson' (BOWL) was unsold at base price 1.50 and is unassigned to any squad.
+  • FREE AGENT: 'A Taide' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'DP Conway' (BAT) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'Aarya Desai' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'M Theekshana' (BOWL) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'Anmolpreet Singh' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'KS Bharat' (BAT) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'YV Dhull' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'A Tejrana' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'DJ Hooda' (AR) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'Rahmanullah Gurbaz' (BAT) was unsold at base price 1.50 and is unassigned to any squad.
+  • FREE AGENT: 'Fazalhaq Farooqi' (BOWL) was unsold at base price 1.00 and is unassigned to any squad.
+  • FREE AGENT: 'RS Hangargekar' (AR) was unsold at base price 0.40 and is unassigned to any squad.
+  • FREE AGENT: 'TK Kotian' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'MK Lomror' (AR) was unsold at base price 0.50 and is unassigned to any squad.
+  • FREE AGENT: 'KL Nagarkoti' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'V Shankar' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Sanvir Singh' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Eden Apple Tom' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'R Ahir' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'V Bedi' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Tushar Raheja' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'R Limbani' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'A Madhwal' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Simarjeet Singh' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'KV Sharma' (BOWL) was unsold at base price 0.50 and is unassigned to any squad.
+  • FREE AGENT: 'Shivam Shukla' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'K Kartikeya' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Wahidullah Zadran' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Sediqullah Atal' (BAT) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'SA Abbott' (AR) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'MG Bracewell' (AR) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'DJ Mitchell' (AR) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'MD Shanaka' (AR) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'C Sakariya' (BOWL) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'Waqar Salamkheil' (BOWL) was unsold at base price 1.00 and is unassigned to any squad.
+  • FREE AGENT: 'Salman Nizar' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'M Vohra' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'KM Asif' (BOWL) was unsold at base price 0.40 and is unassigned to any squad.
+  • FREE AGENT: 'M Ashwin' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Tejas Baroka' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'KC Cariappa' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Mohit Rathee' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'DW Lawrence' (AR) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'W Sutherland' (AR) was unsold at base price 1.00 and is unassigned to any squad.
+  • FREE AGENT: 'Taskin Ahmed' (BOWL) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'RJ Gleeson' (BOWL) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'AS Joseph' (BOWL) was unsold at base price 2.00 and is unassigned to any squad.
+  • FREE AGENT: 'RP Meredith' (BOWL) was unsold at base price 1.50 and is unassigned to any squad.
+  • FREE AGENT: 'JA Richardson' (BOWL) was unsold at base price 1.50 and is unassigned to any squad.
+  • FREE AGENT: 'M Dheeraj Kumar' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'MJ Dagar' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'T Thyagarajan' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'C Esterhuizen' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'MS Grewal' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Irfan Umair' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'CH Gandhi' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'NG Smith' (AR) was unsold at base price 0.75 and is unassigned to any squad.
+  • FREE AGENT: 'DH Lategan' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Karan Lal' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Utkarsh Singh' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'A Vartak' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Jikku Bright' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'I Sawariya' (BOWL) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'RS Ambrish' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'MH Noronha' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Siddarth Yadav' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'Ritik Tada' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'MB Murasingh' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'CV Milind' (AR) was unsold at base price 0.30 and is unassigned to any squad.
+  • FREE AGENT: 'SS Chikara' (BAT) was unsold at base price 0.30 and is unassigned to any squad.
+
+## 5. RECONCILED PROFILES READY FOR DEPLOYMENT
+------------------------------------------------------------------------------------------------------------------------
+  • [rcb1] Virat Kohli -> Verified. Salary: 21.0 | Stats: DNP
+  • [rcb15] Devdutt Padikkal -> Verified. Salary: 2.0 | Stats: DNP
+  • [rcb2] Rajat Patidar -> Verified. Salary: 11.0 | Stats: DNP
+  • [rcb4] Krunal Pandya -> Verified. Salary: 5.75 | Stats: 10m 206r 4w
+  • [rcb8] Tim David -> Verified. Salary: 3.0 | Stats: DNP
+  • [rcb7] Jitesh Sharma -> Verified. Salary: 3.6 | Stats: 16m 116r 0w
+  • [rcb13] Romario Shepherd -> Verified. Salary: 1.5 | Stats: DNP
+  • [rcb10] Bhuvneshwar Kumar -> Verified. Salary: 10.75 | Stats: DNP
+  • [rcb20] Jacob Duffy -> Verified. Salary: 2.0 | Stats: DNP
+  • [rcb5] Josh Hazlewood -> Verified. Salary: 12.5 | Stats: DNP
+  • [rcb14] Rasikh Salam -> Verified. Salary: 6.0 | Stats: DNP
+  • [rcb3] Phil Salt -> Verified. Salary: 11.5 | Stats: DNP
+  • [rcb6] Yash Dayal -> Verified. Salary: 5.0 | Stats: DNP
+  • [rcb9] Jacob Bethell -> Verified. Salary: 2.6 | Stats: DNP
+  • [rcb11] Lungi Ngidi -> Verified. Salary: 2.0 | Stats: DNP
+  • [rcb12] Nuwan Thushara -> Verified. Salary: 1.6 | Stats: DNP
+  • [rcb16] Swapnil Singh -> Verified. Salary: 0.5 | Stats: DNP
+  • [rcb17] Abhinav Manohar -> Verified. Salary: 0.4 | Stats: DNP
+  • [rcb18] Suyash Sharma -> Verified. Salary: 2.6 | Stats: 13m 2r 14w
+  • [rcb19] Manoj Bhandage -> Verified. Salary: 0.3 | Stats: DNP
+  • [mi10] Ryan Rickelton -> Verified. Salary: 1.0 | Stats: DNP
+  • [mi13] Naman Dhir -> Verified. Salary: 5.25 | Stats: DNP
+  • [mi2] Suryakumar Yadav -> Verified. Salary: 16.35 | Stats: DNP
+  • [mi5] Tilak Varma -> Verified. Salary: 8.0 | Stats: DNP
+  • [mi3] Hardik Pandya -> Verified. Salary: 16.35 | Stats: DNP
+  • [mi9] Will Jacks -> Verified. Salary: 5.25 | Stats: DNP
+  • [mi15] Corbin Bosch -> Verified. Salary: 0.75 | Stats: DNP
+  • [mi21] Akash Maharaj Singh -> Verified. Salary: 0.3 | Stats: 12m 132r 4w
+  • [mi7] Shardul Thakur -> Verified. Salary: 2.0 | Stats: 9m 24r 12w
+  • [mi14] Allah Ghazanfar -> Verified. Salary: 4.8 | Stats: DNP
+  • [mi11] Raghu Sharma -> Verified. Salary: 0.3 | Stats: DNP
+  • [mi4] Rohit Sharma -> Verified. Salary: 16.3 | Stats: DNP
+  • [mi1] Jasprit Bumrah -> Verified. Salary: 18.0 | Stats: 13m 7r 4w
+  • [mi6] Trent Boult -> Verified. Salary: 12.5 | Stats: DNP
+  • [mi8] Sherfane Rutherford -> Verified. Salary: 2.6 | Stats: DNP
+  • [mi12] Mitchell Santner -> Verified. Salary: 2.0 | Stats: DNP
+  • [mi16] Raj Angad Bawa -> Verified. Salary: 0.3 | Stats: DNP
+  • [mi17] Robin Minz -> Verified. Salary: 0.65 | Stats: DNP
+  • [mi18] Danish Malewar -> Verified. Salary: 0.3 | Stats: 2m 2r 0w
+  • [csk2] Sanju Samson -> Verified. Salary: 18.0 | Stats: DNP
+  • [csk1] Ruturaj Gaikwad -> Verified. Salary: 18.0 | Stats: DNP
+  • [csk20] Urvil Patel -> Verified. Salary: 0.3 | Stats: DNP
+  • [csk21] Dewald Brevis -> Verified. Salary: 2.2 | Stats: DNP
+  • [csk4] Shivam Dube -> Verified. Salary: 12.0 | Stats: DNP
+  • [csk24] Kartik Sharma -> Verified. Salary: 14.2 | Stats: DNP
+  • [csk10] Jamie Overton -> Verified. Salary: 1.5 | Stats: DNP
+  • [csk15] Akeal Hosein -> Verified. Salary: 2.0 | Stats: DNP
+  • [csk8] Noor Ahmad -> Verified. Salary: 10.0 | Stats: DNP
+  • [csk16] Mukesh Choudhary -> Verified. Salary: 0.3 | Stats: DNP
+  • [csk25] Gurjapneet Singh -> Verified. Salary: 2.2 | Stats: DNP
+  • [csk6] MS Dhoni -> Verified. Salary: 4.0 | Stats: DNP
+  • [csk5] Devon Conway -> Verified. Salary: 6.25 | Stats: DNP
+  • [csk3] Matt Henry -> Verified. Salary: 2.0 | Stats: DNP
+  • [csk11] Daryl Mitchell -> Verified. Salary: 1.4 | Stats: DNP
+  • [csk12] Nathan Ellis -> Verified. Salary: 2.0 | Stats: DNP
+  • [csk14] Maheesh Theekshana -> Verified. Salary: 1.0 | Stats: DNP
+  • [csk17] Ramakrishna Ghosh -> Verified. Salary: 0.3 | Stats: DNP
+  • [csk18] Kamlesh Nagarkoti -> Verified. Salary: 0.4 | Stats: DNP
+  • [csk19] Ayush Mhatre -> Verified. Salary: 0.3 | Stats: DNP
+  • [csk22] Shreyas Gopal -> Verified. Salary: 0.3 | Stats: DNP
+  • [csk23] Khaleel Ahmed -> Verified. Salary: 4.8 | Stats: 5m 58r 5w
+  • [kkr17] Ajinkya Rahane -> Verified. Salary: 1.5 | Stats: DNP
+  • [kkr21] Tejasvi Dahiya -> Verified. Salary: 3.0 | Stats: DNP
+  • [kkr1] Cameron Green -> Verified. Salary: 25.2 | Stats: 14m 322r 7w
+  • [kkr16] Rovman Powell -> Verified. Salary: 1.5 | Stats: DNP
+  • [kkr18] Manish Pandey -> Verified. Salary: 0.75 | Stats: DNP
+  • [kkr2] Rinku Singh -> Verified. Salary: 13.0 | Stats: 14m 1r 14w
+  • [kkr4] Sunil Narine -> Verified. Salary: 12.0 | Stats: DNP
+  • [kkr22] Anukul Roy -> Verified. Salary: 0.4 | Stats: DNP
+  • [kkr3] Varun Chakravarthy -> Verified. Salary: 12.0 | Stats: DNP
+  • [kkr23] Saurabh Dubey -> Verified. Salary: 0.3 | Stats: 7m 81r 0w
+  • [kkr24] Kartik Tyagi -> Verified. Salary: 0.3 | Stats: DNP
+  • [kkr5] Matheesha Pathirana -> Verified. Salary: 18.0 | Stats: DNP
+  • [kkr11] Angkrish Raghuvanshi -> Verified. Salary: 3.0 | Stats: DNP
+  • [kkr12] Moeen Ali -> Verified. Salary: 2.0 | Stats: DNP
+  • [kkr13] Finn Allen -> Verified. Salary: 2.0 | Stats: DNP
+  • [kkr14] Vaibhav Arora -> Verified. Salary: 1.8 | Stats: DNP
+  • [kkr6] Harshit Rana -> Verified. Salary: 4.0 | Stats: DNP
+  • [kkr7] Ramandeep Singh -> Verified. Salary: 4.0 | Stats: 14m 1r 14w
+  • [kkr19] Umran Malik -> Verified. Salary: 0.75 | Stats: DNP
+  • [rr1] Yashasvi Jaiswal -> Verified. Salary: 18.0 | Stats: DNP
+  • [rr14] Vaibhav Suryavanshi -> Verified. Salary: 1.1 | Stats: DNP
+  • [rr3] Dhruv Jurel -> Verified. Salary: 14.0 | Stats: DNP
+  • [rr2] Riyan Parag -> Verified. Salary: 14.0 | Stats: DNP
+  • [rr20] Dasun Shanaka -> Verified. Salary: 1.5 | Stats: 7m 63r 1w
+  • [rr15] Shubham Dubey -> Verified. Salary: 0.8 | Stats: 8m 13r 8w
+  • [rr4] Ravindra Jadeja -> Verified. Salary: 14.0 | Stats: DNP
+  • [rr8] Jofra Archer -> Verified. Salary: 12.5 | Stats: DNP
+  • [rr21] Nandre Burger -> Verified. Salary: 3.5 | Stats: DNP
+  • [rr22] Yash Raj Punja -> Verified. Salary: 0.3 | Stats: DNP
+  • [rr23] Brijesh Sharma -> Verified. Salary: 0.3 | Stats: 6m 0r 1w
+  • [rr5] Ravi Bishnoi -> Verified. Salary: 7.2 | Stats: DNP
+  • [rr6] Shimron Hetmyer -> Verified. Salary: 11.0 | Stats: DNP
+  • [rr7] Sandeep Sharma -> Verified. Salary: 4.0 | Stats: 6m 0r 1w
+  • [rr9] Tushar Deshpande -> Verified. Salary: 6.5 | Stats: DNP
+  • [rr10] Fazalhaq Farooqi -> Verified. Salary: 2.0 | Stats: DNP
+  • [rr11] Wanindu Hasaranga -> Verified. Salary: 1.5 | Stats: DNP
+  • [rr13] Kwena Maphaka -> Verified. Salary: 1.5 | Stats: DNP
+  • [rr17] Kumar Kartikeya -> Verified. Salary: 0.4 | Stats: DNP
+  • [rr18] Kunal Rathore -> Verified. Salary: 0.3 | Stats: DNP
+  • [rr19] Yudhvir Singh Charak -> Verified. Salary: 0.35 | Stats: DNP
+  • [dc6] Abishek Porel -> Verified. Salary: 4.0 | Stats: DNP
+  • [dc3] KL Rahul -> Verified. Salary: 14.0 | Stats: DNP
+  • [dc21] Sahil Parakh -> Verified. Salary: 0.3 | Stats: DNP
+  • [dc4] Tristan Stubbs -> Verified. Salary: 10.0 | Stats: 14m 275r 0w
+  • [dc12] Faf du Plessis -> Verified. Salary: 2.0 | Stats: DNP
+  • [dc2] Axar Patel -> Verified. Salary: 16.5 | Stats: DNP
+  • [dc13] Ashutosh Sharma -> Verified. Salary: 3.8 | Stats: 8m 171r 0w
+  • [dc22] Madhav Tiwari -> Verified. Salary: 0.4 | Stats: 3m 18r 4w
+  • [dc23] Auqib Nabi -> Verified. Salary: 8.4 | Stats: DNP
+  • [dc5] Mitchell Starc -> Verified. Salary: 11.75 | Stats: DNP
+  • [dc24] Lungi Ngidi (DC) -> Verified. Salary: 2.0 | Stats: DNP
+  • [dc7] Jake Fraser-McGurk -> Verified. Salary: 4.0 | Stats: DNP
+  • [dc8] Harry Brook -> Verified. Salary: 4.0 | Stats: DNP
+  • [dc9] Karun Nair -> Verified. Salary: 0.5 | Stats: DNP
+  • [dc10] T Natarajan -> Verified. Salary: 10.75 | Stats: DNP
+  • [dc11] Mukesh Kumar -> Verified. Salary: 8.0 | Stats: DNP
+  • [dc14] Sameer Rizvi -> Verified. Salary: 0.95 | Stats: DNP
+  • [dc15] Dushmantha Chameera -> Verified. Salary: 0.75 | Stats: DNP
+  • [dc18] Vipraj Nigam -> Verified. Salary: 0.5 | Stats: DNP
+  • [dc17] Mohit Sharma -> Verified. Salary: 3.8 | Stats: DNP
+  • [dc19] Darshan Nalkande -> Verified. Salary: 0.3 | Stats: DNP
+  • [dc20] Tripurana Vijay -> Verified. Salary: 0.3 | Stats: DNP
+  • [pbks17] Priyansh Arya -> Verified. Salary: 3.8 | Stats: DNP
+  • [pbks6] Prabhsimran Singh -> Verified. Salary: 4.0 | Stats: DNP
+  • [pbks20] Cooper Connolly -> Verified. Salary: 3.0 | Stats: 14m 491r 0w
+  • [pbks1] Shreyas Iyer -> Verified. Salary: 26.75 | Stats: DNP
+  • [pbks16] Suryansh Shedge -> Verified. Salary: 0.3 | Stats: DNP
+  • [pbks7] Shashank Singh -> Verified. Salary: 5.5 | Stats: DNP
+  • [pbks8] Azmatullah Omarzai -> Verified. Salary: 2.4 | Stats: DNP
+  • [pbks10] Marco Jansen -> Verified. Salary: 7.0 | Stats: DNP
+  • [pbks11] Vijaykumar Vyshak -> Verified. Salary: 1.8 | Stats: DNP
+  • [pbks9] Lockie Ferguson -> Verified. Salary: 2.0 | Stats: 3m 0r 1w
+  • [pbks2] Arshdeep Singh -> Verified. Salary: 18.0 | Stats: DNP
+  • [pbks3] Marcus Stoinis -> Verified. Salary: 11.0 | Stats: DNP
+  • [pbks4] Yuzvendra Chahal -> Verified. Salary: 18.0 | Stats: DNP
+  • [pbks5] Glenn Maxwell -> Verified. Salary: 4.8 | Stats: DNP
+  • [pbks12] Musheer Khan -> Verified. Salary: 0.3 | Stats: DNP
+  • [pbks13] Harpreet Brar -> Verified. Salary: 1.5 | Stats: DNP
+  • [pbks14] Aaron Hardie -> Verified. Salary: 1.25 | Stats: DNP
+  • [pbks15] Vishnu Vinod -> Verified. Salary: 0.95 | Stats: DNP
+  • [pbks18] Pyla Avinash -> Verified. Salary: 0.3 | Stats: DNP
+  • [pbks19] Pravin Dubey -> Verified. Salary: 0.3 | Stats: DNP
+  • [srh3] Abhishek Sharma -> Verified. Salary: 14.0 | Stats: 11m 295r 0w
+  • [srh4] Travis Head -> Verified. Salary: 14.0 | Stats: DNP
+  • [srh7] Ishan Kishan -> Verified. Salary: 11.25 | Stats: 15m 602r 0w
+  • [srh1] Heinrich Klaasen -> Verified. Salary: 23.0 | Stats: DNP
+  • [srh20] R Smaran -> Verified. Salary: 0.3 | Stats: DNP
+  • [srh6] Nitish Kumar Reddy -> Verified. Salary: 6.0 | Stats: DNP
+  • [srh2] Pat Cummins -> Verified. Salary: 18.0 | Stats: DNP
+  • [srh21] Shivang Kumar -> Verified. Salary: 0.3 | Stats: DNP
+  • [srh15] Eshan Malinga -> Verified. Salary: 1.2 | Stats: DNP
+  • [srh22] Sakib Hussain -> Verified. Salary: 0.3 | Stats: DNP
+  • [srh23] Praful Hinge -> Verified. Salary: 0.3 | Stats: 7m 3r 14w
+  • [srh5] Liam Livingstone -> Verified. Salary: 13.0 | Stats: DNP
+  • [srh8] Harshal Patel -> Verified. Salary: 8.0 | Stats: DNP
+  • [srh9] Adam Zampa -> Verified. Salary: 1.5 | Stats: DNP
+  • [srh11] Jaydev Unadkat -> Verified. Salary: 1.0 | Stats: DNP
+  • [srh12] Brydon Carse -> Verified. Salary: 1.0 | Stats: DNP
+  • [srh13] Kamindu Mendis -> Verified. Salary: 0.75 | Stats: DNP
+  • [srh14] Atharva Taide -> Verified. Salary: 0.6 | Stats: DNP
+  • [srh16] Aniket Verma -> Verified. Salary: 0.3 | Stats: DNP
+  • [srh17] Simarjeet Singh -> Verified. Salary: 0.3 | Stats: DNP
+  • [srh18] Sachin Baby -> Verified. Salary: 0.3 | Stats: DNP
+  • [gt2] Shubman Gill -> Verified. Salary: 16.5 | Stats: DNP
+  • [gt7] Sai Sudharsan -> Verified. Salary: 8.5 | Stats: 17m 722r 0w
+  • [gt3] Jos Buttler -> Verified. Salary: 15.75 | Stats: DNP
+  • [gt8] Washington Sundar -> Verified. Salary: 3.2 | Stats: DNP
+  • [gt17] Nishant Sindhu -> Verified. Salary: 0.3 | Stats: DNP
+  • [gt20] Jason Holder -> Verified. Salary: 7.0 | Stats: 11m 65r 17w
+  • [gt10] Rahul Tewatia -> Verified. Salary: 4.0 | Stats: DNP
+  • [gt1] Rashid Khan -> Verified. Salary: 18.0 | Stats: DNP
+  • [gt16] Arshad Khan -> Verified. Salary: 0.4 | Stats: DNP
+  • [gt5] Kagiso Rabada -> Verified. Salary: 10.75 | Stats: 17m 47r 29w
+  • [gt4] Mohammed Siraj -> Verified. Salary: 12.25 | Stats: DNP
+  • [gt6] Prasidh Krishna -> Verified. Salary: 9.5 | Stats: DNP
+  • [gt9] Glenn Phillips -> Verified. Salary: 2.0 | Stats: DNP
+  • [gt11] Shahrukh Khan -> Verified. Salary: 4.0 | Stats: DNP
+  • [gt12] R Sai Kishore -> Verified. Salary: 2.0 | Stats: DNP
+  • [gt13] Anuj Rawat -> Verified. Salary: 0.3 | Stats: DNP
+  • [gt14] Jayant Yadav -> Verified. Salary: 0.75 | Stats: DNP
+  • [gt15] Gurnoor Singh Brar -> Verified. Salary: 1.3 | Stats: 2m 5r 2w
+  • [gt18] Kumar Kushagra -> Verified. Salary: 0.65 | Stats: DNP
+  • [gt19] Manav Suthar -> Verified. Salary: 0.3 | Stats: DNP
+  • [lsg20] Josh Inglis -> Verified. Salary: 8.6 | Stats: DNP
+  • [lsg18] Arshin Kulkarni -> Verified. Salary: 0.3 | Stats: DNP
+  • [lsg2] Nicholas Pooran -> Verified. Salary: 21.0 | Stats: DNP
+  • [lsg5] Ayush Badoni -> Verified. Salary: 4.0 | Stats: DNP
+  • [lsg14] Abdul Samad -> Verified. Salary: 4.2 | Stats: DNP
+  • [lsg21] Mukul Choudhary -> Verified. Salary: 2.6 | Stats: DNP
+  • [lsg22] Arjun Tendulkar -> Verified. Salary: 0.3 | Stats: DNP
+  • [lsg4] Mohammed Shami -> Verified. Salary: 10.0 | Stats: 13m 31r 12w
+  • [lsg19] Prince Yadav -> Verified. Salary: 0.3 | Stats: DNP
+  • [lsg11] Mohsin Khan -> Verified. Salary: 4.0 | Stats: 8m 161r 0w
+  • [lsg6] Mitchell Marsh -> Verified. Salary: 3.4 | Stats: DNP
+  • [lsg3] Mayank Yadav -> Verified. Salary: 11.0 | Stats: DNP
+  • [lsg8] Avesh Khan -> Verified. Salary: 2.0 | Stats: 8m 161r 0w
+  • [lsg9] Aiden Markram -> Verified. Salary: 2.0 | Stats: 12m 231r 0w
+  • [lsg10] Shahbaz Ahmed -> Verified. Salary: 2.4 | Stats: DNP
+  • [lsg12] Shamar Joseph -> Verified. Salary: 0.7 | Stats: DNP
+  • [lsg13] Matthew Short -> Verified. Salary: 0.6 | Stats: DNP
+  • [lsg16] Digvesh Singh -> Verified. Salary: 0.3 | Stats: DNP
+  • [lsg17] Himanshu Sharma -> Verified. Salary: 0.3 | Stats: 16m 116r 0w
+  • [fa_m1] David Warner -> Verified. Salary: 2.0 | Stats: DNP
+  • [fa_m2] Mayank Agarwal -> Verified. Salary: 1.5 | Stats: DNP
+  • [fa_m3] Prithvi Shaw -> Verified. Salary: 1.0 | Stats: DNP
+  • [fa_cb1] Jonny Bairstow -> Verified. Salary: 1.5 | Stats: DNP
+  • [fa_cb2] Srikar Bharat -> Verified. Salary: 0.5 | Stats: DNP
+  • [fa_ca1] Mitchell Owen -> Verified. Salary: 1.0 | Stats: DNP
+  • [fa_ca2] Kyle Mayers -> Verified. Salary: 1.5 | Stats: DNP
+  • [fa_ca3] Lhuan-Dre Pretorius -> Verified. Salary: 1.0 | Stats: DNP
+  • [fa_cp1] Umesh Yadav -> Verified. Salary: 1.0 | Stats: DNP
+  • [fa_cp2] Gus Atkinson -> Verified. Salary: 2.0 | Stats: DNP
+  • [fa_cp3] Alzarri Joseph -> Verified. Salary: 1.0 | Stats: DNP
+  • [fa_cs1] Piyush Chawla -> Verified. Salary: 0.5 | Stats: DNP
+  • [fa_cs2] Tabraiz Shamsi -> Verified. Salary: 1.5 | Stats: DNP
+  • [fa_m4] Ben Duckett -> Verified. Salary: 2.0 | Stats: DNP
+  • [fa_cb3] Sarfaraz Khan -> Verified. Salary: 1.0 | Stats: DNP
+  • [fa_cb4] Mandeep Singh -> Verified. Salary: 0.5 | Stats: DNP
+  • [fa_cb5] Abhimanyu Easwaran -> Verified. Salary: 0.5 | Stats: DNP
+  • [fa_cb6] Shubman Dhawan -> Verified. Salary: 0.5 | Stats: DNP
+  • [fa_cp4] Ashok Sharma -> Verified. Salary: 0.5 | Stats: DNP
+  • [fa_cp5] Anshul Kamboj -> Verified. Salary: 0.5 | Stats: DNP

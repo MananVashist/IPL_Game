@@ -1,0 +1,8 @@
+{
+  "appId": "com.manan.ipl2027",
+  "appName": "IPL 2027",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

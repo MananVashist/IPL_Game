@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Menu concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#05070c;font-family:'Inter',sans-serif;color:#fff;padding:28px;display:flex;flex-wrap:wrap;gap:26px;justify-content:center;align-items:flex-start}
+  .frame{width:392px;height:788px;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.06)}
+  .tag{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:20;font:600 11px 'Inter';letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.55);padding:5px 14px;border-radius:20px;backdrop-filter:blur(6px)}
+  .logo-strip{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;max-width:260px;margin:0 auto}
+  .logo-strip img{width:26px;height:26px;object-fit:contain;opacity:.85}
+  .ipl{height:64px;object-fit:contain}
+
+  /* ---------- A: BROADCAST ---------- */
+  .A{background:
+      linear-gradient(180deg,#0b0f16 0%,#0e131c 60%,#0b0f16 100%);
+    padding:70px 26px 34px;display:flex;flex-direction:column}
+  .A::before{content:"";position:absolute;inset:0;background:
+     repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.015) 46px 47px);pointer-events:none}
+  .A .accent{height:4px;width:54px;background:#c6ff3f;border-radius:2px;margin:14px auto 0}
+  .A h1{font:900 60px/.9 'Archivo';letter-spacing:-1px;text-align:center;margin-top:14px}
+  .A .sub{font:700 13px 'Archivo';letter-spacing:.42em;color:#c6ff3f;text-align:center;text-transform:uppercase;margin-top:8px}
+  .A .modes{margin-top:auto;display:flex;flex-direction:column;gap:11px}
+  .A .m{display:flex;align-items:center;gap:14px;padding:17px 18px;border-radius:14px;background:#141a24;border:1px solid rgba(255,255,255,.07);cursor:pointer}
+  .A .m.prim{background:#c6ff3f;color:#0b0f16}
+  .A .m .n{font:800 17px 'Archivo'}
+  .A .m .d{font:500 11px 'Inter';color:#8b97a8;margin-top:1px}
+  .A .m.prim .d{color:#3a4a12}
+  .A .m i{font-size:22px;width:26px;text-align:center}
+  .A .ico{font-family:'ti'}
+
+  /* ---------- B: STADIUM NIGHT ---------- */
+  .B{background:radial-gradient(120% 60% at 50% 0%,#16233f 0%,#0a1122 45%,#070b16 100%);padding:74px 26px 36px;display:flex;flex-direction:column;text-align:center}
+  .B::after{content:"";position:absolute;left:50%;bottom:-40%;width:150%;height:80%;transform:translateX(-50%);
+     background:conic-gradient(from 90deg at 50% 0,transparent 0 78deg,rgba(120,170,255,.06) 90deg,transparent 102deg);pointer-events:none}
+  .B .field{position:absolute;left:0;right:0;bottom:0;height:210px;border-top:1px solid rgba(120,170,255,.16);
+     background:repeating-linear-gradient(90deg,rgba(120,170,255,.05) 0 2px,transparent 2px 44px);
+     mask:linear-gradient(180deg,transparent,#000);pointer-events:none}
+  .B h1{font:700 52px/1 'Space Grotesk';letter-spacing:1px;margin-top:20px}
+  .B h1 b{color:#f4c752;font-weight:700}
+  .B .sub{font:500 12px 'Space Grotesk';letter-spacing:.5em;color:#8fb0e6;text-transform:uppercase;margin:10px 0 4px}
+  .B .modes{margin-top:auto;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .B .m{padding:20px 14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(143,176,230,.18);cursor:pointer;text-align:left}
+  .B .m.wide{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .B .m .n{font:600 18px 'Space Grotesk'}
+  .B .m .d{font:400 11px 'Inter';color:#8fb0e6;margin-top:3px}
+  .B .m.gold{background:linear-gradient(180deg,rgba(244,199,82,.18),rgba(244,199,82,.06));border-color:rgba(244,199,82,.5)}
+  .B .m.gold .n{color:#f4c752}
+  .B .pill{font:600 11px 'Inter';color:#0a1122;background:#f4c752;padding:5px 12px;border-radius:20px}
+
+  /* ---------- C: KINETIC ---------- */
+  .C{background:#0c0f14;padding:66px 22px 30px;display:flex;flex-direction:column}
+  .C::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+  .C .top{text-align:center;position:relative}
+  .C h1{font:800 46px/.95 'Sora';letter-spacing:-.5px;margin-top:12px}
+  .C h1 span{color:#22e0a3}
+  .C .sub{font:600 12px 'Inter';letter-spacing:.3em;color:#6b7684;text-transform:uppercase;margin-top:8px}
+  .C .modes{margin-top:26px;display:flex;flex-direction:column;gap:13px}
+  .C .m{position:relative;display:flex;align-items:center;gap:15px;padding:18px 18px 18px 20px;border-radius:16px;background:#141922;border:1px solid rgba(255,255,255,.06);cursor:pointer;overflow:hidden}
+  .C .m::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#22e0a3)}
+  .C .m .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);font-size:22px;flex-shrink:0}
+  .C .m .n{font:700 18px 'Sora'}
+  .C .m .d{font:400 12px 'Inter';color:#8a94a2;margin-top:2px}
+  .C .m .go{margin-left:auto;color:#6b7684;font-size:20px}
+  .C .m.prim{background:linear-gradient(100deg,rgba(34,224,163,.16),#141922 60%)}
+  .C .foot{margin-top:auto;text-align:center;padding-top:16px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+</head>
+<body>
+
+<!-- ============ CONCEPT A ============ -->
+<div class="frame A">
+  <span class="tag">A · Broadcast</span>
+  <img class="ipl" src="/TeamLogos/IPL.png" style="margin:0 auto"/>
+  <div class="accent"></div>
+  <h1>IPL 2027</h1>
+  <div class="sub">Management Sim</div>
+  <div class="modes">
+    <div class="m prim"><i class="ti ti-gavel"></i><div><div class="n">Mini Auction · IPL 2027</div><div class="d">Retain your core, bid the released pool</div></div></div>
+    <div class="m"><i class="ti ti-building-stadium"></i><div><div class="n">Mega Auction</div><div class="d">Full reset · every star in the pool</div></div></div>
+    <div class="m"><i class="ti ti-sparkles"></i><div><div class="n">Fresh Slate</div><div class="d">No retentions · build from zero</div></div></div>
+    <div class="m"><i class="ti ti-player-play"></i><div><div class="n">Continue</div><div class="d">Resume 2027 campaign</div></div></div>
+  </div>
+</div>
+
+<!-- ============ CONCEPT B ============ -->
+<div class="frame B">
+  <span class="tag">B · Stadium Night</span>
+  <div class="field"></div>
+  <img class="ipl" src="/TeamLogos/IPL.png" style="margin:0 auto"/>
+  <h1>IPL <b>2027</b></h1>
+  <div class="sub">Franchise Manager</div>
+  <div class="logo-strip">
+    <img src="/TeamLogos/CSK.png"/><img src="/TeamLogos/MI.png"/><img src="/TeamLogos/RCB.png"/><img src="/TeamLogos/RR.png"/><img src="/TeamLogos/KKR.png"/><img src="/TeamLogos/GT.png"/>
+  </div>
+  <div class="modes">
+    <div class="m gold wide"><div><div class="n">Mini Auction · IPL 2027</div><div class="d">Retain core, bid released pool</div></div><span class="pill">Play</span></div>
+    <div class="m"><div class="n">Mega Auction</div><div class="d">Full squad reset</div></div>
+    <div class="m"><div class="n">Fresh Slate</div><div class="d">No retentions</div></div>
+    <div class="m wide"><div><div class="n">Continue Campaign</div><div class="d">Resume where you left off</div></div><i class="ti ti-arrow-right" style="color:#8fb0e6;font-size:20px"></i></div>
+  </div>
+</div>
+
+<!-- ============ CONCEPT C ============ -->
+<div class="frame C">
+  <span class="tag">C · Kinetic</span>
+  <div class="top">
+    <img class="ipl" src="/TeamLogos/IPL.png"/>
+    <h1>IPL<span>27</span></h1>
+    <div class="sub">Own it. Build it. Win it.</div>
+  </div>
+  <div class="modes">
+    <div class="m prim" style="--c:#22e0a3"><div class="ic"><i class="ti ti-gavel"></i></div><div><div class="n">Mini Auction</div><div class="d">IPL 2027 · retain + released pool</div></div><i class="ti ti-arrow-right go"></i></div>
+    <div class="m" style="--c:#f4c752"><div class="ic"><i class="ti ti-building-stadium"></i></div><div><div class="n">Mega Auction</div><div class="d">Full reset · every star</div></div><i class="ti ti-arrow-right go"></i></div>
+    <div class="m" style="--c:#6aa9ff"><div class="ic"><i class="ti ti-sparkles"></i></div><div><div class="n">Fresh Slate</div><div class="d">No retentions</div></div><i class="ti ti-arrow-right go"></i></div>
+    <div class="m" style="--c:#b98bff"><div class="ic"><i class="ti ti-player-play"></i></div><div><div class="n">Continue</div><div class="d">Resume 2027 campaign</div></div><i class="ti ti-arrow-right go"></i></div>
+  </div>
+  <div class="foot logo-strip">
+    <img src="/TeamLogos/CSK.png"/><img src="/TeamLogos/MI.png"/><img src="/TeamLogos/RCB.png"/><img src="/TeamLogos/RR.png"/><img src="/TeamLogos/SRH.png"/><img src="/TeamLogos/GT.png"/>
+  </div>
+</div>
+
+</body>
+</html>

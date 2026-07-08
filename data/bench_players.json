@@ -1,0 +1,2274 @@
+[
+  {
+    "id": "csk_01",
+    "name": "Akeal Hosein",
+    "role": "BOWL",
+    "salary": 2.0,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 72,
+    "traits": [
+      "LINE_AND_LENGTH_3",
+      "CONTAINER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_12",
+    "name": "Dewald Brevis",
+    "role": "BAT",
+    "salary": 2.2,
+    "overseas": true,
+    "setCat": "CB1",
+    "rating": 72,
+    "traits": [
+      "PP_EXPLOSIVE_3",
+      "SPIN_BASH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_13",
+    "name": "Gurjapneet Singh",
+    "role": "BOWL",
+    "salary": 2.2,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 71,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_2",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_21",
+    "name": "Prashant Veer",
+    "role": "AR",
+    "salary": 14.2,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 71,
+    "traits": [
+      "PACE_BASH_2",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_04",
+    "name": "Sarfaraz Khan",
+    "role": "BAT",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 70,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "PINCH_HITTER_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_15",
+    "name": "J Overton",
+    "role": "AR",
+    "salary": 1.5,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 70,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_19",
+    "name": "Shreyas Gopal",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 69,
+    "traits": [
+      "MYSTERY_WEAPON_2",
+      "SLOW_CUTTER_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_18",
+    "name": "Mukesh Choudhary",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "SWING_PRODIGY_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_22",
+    "name": "Kartik Sharma",
+    "role": "WK",
+    "salary": 14.2,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 68,
+    "traits": [
+      "ANCHOR_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_23",
+    "name": "Zak Foulkes",
+    "role": "AR",
+    "salary": 0.75,
+    "overseas": true,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "SWING_PRODIGY_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_17",
+    "name": "A Mhatre",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 66,
+    "traits": [
+      "ANCHOR_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_25",
+    "name": "Aman Khan",
+    "role": "AR",
+    "salary": 0.4,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 66,
+    "traits": [
+      "MYSTERY_WEAPON_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "csk_16",
+    "name": "Urvil Patel",
+    "role": "WK",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 65,
+    "traits": [
+      "CAMEO_SPECIALIST_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "CSK"
+  },
+  {
+    "id": "mi_14",
+    "name": "MJ Santner",
+    "role": "AR",
+    "salary": 2.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 74,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_16",
+    "name": "Corbin Bosch",
+    "role": "AR",
+    "salary": 0.75,
+    "overseas": true,
+    "setCat": "CA1",
+    "rating": 69,
+    "traits": [
+      "PACE_BASH_2",
+      "SWING_PRODIGY_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_09",
+    "name": "Naman Dhir",
+    "role": "AR",
+    "salary": 5.25,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "PACE_BASH_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_11",
+    "name": "Allah Ghazanfar",
+    "role": "BOWL",
+    "salary": 4.8,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "SWING_PRODIGY_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_15",
+    "name": "Ryan Rickelton",
+    "role": "WK",
+    "salary": 1.0,
+    "overseas": true,
+    "setCat": "CW1",
+    "rating": 68,
+    "traits": [
+      "ANCHOR_2",
+      "PP_EXPLOSIVE_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_18",
+    "name": "Mayank Markande",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "MYSTERY_WEAPON_2",
+      "SLOW_CUTTER_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_17",
+    "name": "Robin Minz",
+    "role": "WK",
+    "salary": 0.65,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 66,
+    "traits": [
+      "PP_EXPLOSIVE_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_19",
+    "name": "Ashwani Kumar",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_20",
+    "name": "Raj Angad Bawa",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 66,
+    "traits": [
+      "ANCHOR_1",
+      "SWING_PRODIGY_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_24",
+    "name": "Mohammad Izhar",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 66,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_25",
+    "name": "AV Ankolekar",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_21",
+    "name": "Raghu Sharma",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 65,
+    "traits": [
+      "MYSTERY_WEAPON_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_22",
+    "name": "Danish Malewar",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 65,
+    "traits": [
+      "PP_EXPLOSIVE_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "mi_23",
+    "name": "Mayank Rawat",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 65,
+    "traits": [
+      "PP_EXPLOSIVE_1",
+      "SHORT_BALL_SPECIALIST_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "MI"
+  },
+  {
+    "id": "rcb_07",
+    "name": "Jitesh Sharma",
+    "role": "WK",
+    "salary": 11.0,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 73,
+    "traits": [
+      "DEATH_FINISHER_3",
+      "PACE_BASH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_02",
+    "name": "Jacob Duffy",
+    "role": "BOWL",
+    "salary": 2.0,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 72,
+    "traits": [
+      "SWING_PRODIGY_3",
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_17",
+    "name": "Romario Shepherd",
+    "role": "AR",
+    "salary": 1.5,
+    "overseas": true,
+    "setCat": "CA1",
+    "rating": 72,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_3",
+      "YORKER_MACHINIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_20",
+    "name": "Jordan Cox",
+    "role": "WK",
+    "salary": 0.75,
+    "overseas": true,
+    "setCat": "CW1",
+    "rating": 72,
+    "traits": [
+      "DEATH_FINISHER_2",
+      "PP_EXPLOSIVE_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_14",
+    "name": "Jacob Bethell",
+    "role": "AR",
+    "salary": 2.6,
+    "overseas": true,
+    "setCat": "CA1",
+    "rating": 70,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_16",
+    "name": "N Thushara",
+    "role": "BOWL",
+    "salary": 1.6,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 70,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_23",
+    "name": "Mangesh Yadav",
+    "role": "AR",
+    "salary": 13.5,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 69,
+    "traits": [
+      "STRIKE_BOWLER_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_09",
+    "name": "Rasikh Dar",
+    "role": "BOWL",
+    "salary": 6.0,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "MYSTERY_WEAPON_2",
+      "STRIKE_BOWLER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_18",
+    "name": "Swapnil Singh",
+    "role": "AR",
+    "salary": 0.5,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "PART_TIME_SNIPER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_19",
+    "name": "Abhinandan Singh",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_22",
+    "name": "Vicky Ostwal",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 66,
+    "traits": [
+      "MYSTERY_WEAPON_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_21",
+    "name": "Satvik Deswal",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 65,
+    "traits": [
+      "PART_TIME_SNIPER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_24",
+    "name": "Vihaan Malhotra",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 65,
+    "traits": [
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "rcb_25",
+    "name": "Kanishk Chouhan",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 65,
+    "traits": [
+      "PART_TIME_SNIPER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RCB"
+  },
+  {
+    "id": "kkr_10",
+    "name": "Ramandeep Singh",
+    "role": "AR",
+    "salary": 4.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 74,
+    "traits": [
+      "PINCH_HITTER_3",
+      "CAMEO_SPECIALIST_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_01",
+    "name": "Finn Allen",
+    "role": "WK",
+    "salary": 2.0,
+    "overseas": true,
+    "setCat": "CW1",
+    "rating": 73,
+    "traits": [
+      "PP_EXPLOSIVE_3",
+      "PACE_BASH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_12",
+    "name": "Vaibhav Arora",
+    "role": "BOWL",
+    "salary": 1.8,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 72,
+    "traits": [
+      "SWING_PRODIGY_3",
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_13",
+    "name": "Ajinkya Rahane",
+    "role": "BAT",
+    "salary": 1.5,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 72,
+    "traits": [
+      "ANCHOR_3",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_18",
+    "name": "Tejasvi Singh",
+    "role": "WK",
+    "salary": 3.0,
+    "overseas": false,
+    "setCat": "UW1",
+    "rating": 72,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_15",
+    "name": "Manish Pandey",
+    "role": "BAT",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 71,
+    "traits": [
+      "ANCHOR_2",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_16",
+    "name": "Umran Malik",
+    "role": "BOWL",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 71,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_3",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_22",
+    "name": "Tim Seifert",
+    "role": "WK",
+    "salary": 1.5,
+    "overseas": true,
+    "setCat": "CW1",
+    "rating": 71,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "PACE_BASH_2"
+    ],
+    "basePrice": 1.5,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_05",
+    "name": "Akash Deep",
+    "role": "BOWL",
+    "salary": 1.0,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 70,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 1.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_19",
+    "name": "Kartik Tyagi",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 70,
+    "traits": [
+      "YORKER_MACHINIST_2",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_17",
+    "name": "Anukul Roy",
+    "role": "AR",
+    "salary": 0.4,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_2",
+      "PART_TIME_SNIPER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_25",
+    "name": "Daksh Kamra",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 68,
+    "traits": [
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_20",
+    "name": "Prashant Solanki",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_1",
+      "SLOW_CUTTER_SPECIALIST_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "kkr_24",
+    "name": "Sarthak Ranjan",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 66,
+    "traits": [
+      "PART_TIME_SNIPER_1",
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "KKR"
+  },
+  {
+    "id": "gt_08",
+    "name": "Rahul Tewatia",
+    "role": "AR",
+    "salary": 4.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 75,
+    "traits": [
+      "SPIN_BASH_4",
+      "PART_TIME_SNIPER_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_23",
+    "name": "T Banton",
+    "role": "BAT",
+    "salary": 2.0,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 74,
+    "traits": [
+      "ANCHOR_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_12",
+    "name": "Sai Kishore",
+    "role": "AR",
+    "salary": 2.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 72,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_25",
+    "name": "Luke Wood",
+    "role": "BOWL",
+    "salary": 0.75,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 72,
+    "traits": [
+      "SWING_PRODIGY_2",
+      "YORKER_MACHINIST_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_14",
+    "name": "Gurnoor Singh Brar",
+    "role": "BOWL",
+    "salary": 1.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 71,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_13",
+    "name": "Mohd. Arshad Khan",
+    "role": "AR",
+    "salary": 1.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 70,
+    "traits": [
+      "MYSTERY_WEAPON_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_16",
+    "name": "Jayant Yadav",
+    "role": "AR",
+    "salary": 13.5,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 69,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_21",
+    "name": "Ashok Sharma",
+    "role": "BOWL",
+    "salary": 0.9,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 69,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_18",
+    "name": "Anuj Rawat",
+    "role": "WK",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 68,
+    "traits": [
+      "PP_EXPLOSIVE_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_19",
+    "name": "Nishant Sindhu",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "PART_TIME_SNIPER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_20",
+    "name": "Manav Suthar",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_09",
+    "name": "Shahrukh Khan",
+    "role": "AR",
+    "salary": 4.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 67,
+    "traits": [
+      "PINCH_HITTER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "gt_17",
+    "name": "Kumar Kushagra",
+    "role": "WK",
+    "salary": 0.65,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 67,
+    "traits": [
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "GT"
+  },
+  {
+    "id": "srh_10",
+    "name": "Eshan Malinga",
+    "role": "BOWL",
+    "salary": 1.2,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 72,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_3",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_19",
+    "name": "Salil Arora",
+    "role": "WK",
+    "salary": 1.5,
+    "overseas": false,
+    "setCat": "UW1",
+    "rating": 71,
+    "traits": [
+      "ANCHOR_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_12",
+    "name": "BA Carse",
+    "role": "AR",
+    "salary": 1.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 70,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_20",
+    "name": "Sakib Hussain",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 69,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_14",
+    "name": "Zeeshan Ansari",
+    "role": "BOWL",
+    "salary": 0.4,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "LINE_AND_LENGTH_2",
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_15",
+    "name": "Aniket Verma",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 68,
+    "traits": [
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_16",
+    "name": "Harsh Dubey",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "STRIKE_ROTATOR_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_22",
+    "name": "Amit Kumar",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 67,
+    "traits": [
+      "STRIKE_BOWLER_2",
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_25",
+    "name": "R.S Ambrish",
+    "role": "AR",
+    "salary": 3.0,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 67,
+    "traits": [
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 0.5,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_02",
+    "name": "Shivam Mavi",
+    "role": "BOWL",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_17",
+    "name": "Smaran Ravichandran",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 66,
+    "traits": [
+      "STRIKE_ROTATOR_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_18",
+    "name": "Shivang Kumar",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_1",
+      "STRIKE_BOWLER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_21",
+    "name": "Onkar Tarmale",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "srh_24",
+    "name": "Krains Fuletra",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UA1",
+    "rating": 65,
+    "traits": [
+      "CONTAINER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "SRH"
+  },
+  {
+    "id": "dc_24",
+    "name": "Lungisani Ngidi",
+    "role": "BOWL",
+    "salary": 2.0,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 78,
+    "traits": [
+      "SWING_PRODIGY_3",
+      "SHORT_BALL_SPECIALIST_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_22",
+    "name": "Pathum Nissanka",
+    "role": "BAT",
+    "salary": 4.0,
+    "overseas": true,
+    "setCat": "CB1",
+    "rating": 77,
+    "traits": [
+      "RUN_MACHINE_3",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_16",
+    "name": "Karun Nair",
+    "role": "BAT",
+    "salary": 0.5,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 76,
+    "traits": [
+      "ANCHOR_3",
+      "RUN_MACHINE_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_02",
+    "name": "Prithvi Shaw",
+    "role": "BAT",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 75,
+    "traits": [
+      "PP_EXPLOSIVE_3",
+      "PACE_BASH_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_14",
+    "name": "Dushmantha Chameera",
+    "role": "BOWL",
+    "salary": 0.75,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 75,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_3",
+      "YORKER_MACHINIST_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_01",
+    "name": "BM Duckett",
+    "role": "BAT",
+    "salary": 2.0,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 74,
+    "traits": [
+      "ANCHOR_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_12",
+    "name": "Ashutosh Sharma",
+    "role": "AR",
+    "salary": 3.8,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 73,
+    "traits": [
+      "SPIN_BASH_2",
+      "SHORT_BALL_VULNERABLE_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_11",
+    "name": "Abishek Porel",
+    "role": "WK",
+    "salary": 4.0,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 72,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "DEATH_FINISHER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_17",
+    "name": "Madhav Tiwari",
+    "role": "AR",
+    "salary": 0.4,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 72,
+    "traits": [
+      "ANCHOR_3",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_13",
+    "name": "Sameer Rizvi",
+    "role": "AR",
+    "salary": 0.95,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 70,
+    "traits": [
+      "MYSTERY_WEAPON_2",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_18",
+    "name": "Tripurana Vijay",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_25",
+    "name": "Sahil Parakh",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 68,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "STRIKE_ROTATOR_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_15",
+    "name": "Vipraj Nigam",
+    "role": "AR",
+    "salary": 0.5,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 66,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_2",
+      "CONTAINER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "dc_19",
+    "name": "Ajay Mandal",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 65,
+    "traits": [
+      "LINE_AND_LENGTH_1",
+      "STRIKE_BOWLER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "DC"
+  },
+  {
+    "id": "pbks_15",
+    "name": "Harpreet Brar",
+    "role": "AR",
+    "salary": 1.5,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 74,
+    "traits": [
+      "STRIKE_ROTATOR_2",
+      "SLOW_CUTTER_SPECIALIST_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_10",
+    "name": "Mitch Owen",
+    "role": "AR",
+    "salary": 3.0,
+    "overseas": true,
+    "setCat": "CA1",
+    "rating": 73,
+    "traits": [
+      "PACE_BASH_2",
+      "PART_TIME_SNIPER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_08",
+    "name": "Prabhsimran Singh",
+    "role": "WK",
+    "salary": 4.0,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 72,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "DEATH_FINISHER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_16",
+    "name": "Vishnu Vinod",
+    "role": "WK",
+    "salary": 0.95,
+    "overseas": false,
+    "setCat": "CW1",
+    "rating": 72,
+    "traits": [
+      "CAMEO_SPECIALIST_2",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_14",
+    "name": "Yash Thakur",
+    "role": "BOWL",
+    "salary": 1.6,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 71,
+    "traits": [
+      "SWING_PRODIGY_3",
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_09",
+    "name": "Priyansh Arya",
+    "role": "AR",
+    "salary": 3.8,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 70,
+    "traits": [
+      "PINCH_HITTER_2",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_17",
+    "name": "Xavier Bartlett",
+    "role": "BOWL",
+    "salary": 0.8,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 69,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_2",
+      "SWING_PRODIGY_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_13",
+    "name": "Vyshak Vijaykumar",
+    "role": "BOWL",
+    "salary": 1.8,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "SWING_PRODIGY_2",
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_21",
+    "name": "Musheer Khan",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 68,
+    "traits": [
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_20",
+    "name": "Suryansh Shedge",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 67,
+    "traits": [
+      "STRIKE_ROTATOR_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_18",
+    "name": "Pyla Avinash",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 66,
+    "traits": [
+      "ANCHOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_23",
+    "name": "Pravin Dubey",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_1",
+      "STRIKE_BOWLER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "pbks_25",
+    "name": "Vishal Nishad",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 65,
+    "traits": [
+      "CONTAINER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "PBKS"
+  },
+  {
+    "id": "rr_15",
+    "name": "Shubham Dubey",
+    "role": "BAT",
+    "salary": 0.8,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 74,
+    "traits": [
+      "ANCHOR_3",
+      "STRIKE_ROTATOR_3"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 8.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_04",
+    "name": "Riyan Parag",
+    "role": "AR",
+    "salary": 14.0,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 73,
+    "traits": [
+      "SPIN_BASH_2",
+      "PINCH_HITTER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_10",
+    "name": "Nandre Burger",
+    "role": "BOWL",
+    "salary": 3.5,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 72,
+    "traits": [
+      "SHORT_BALL_SPECIALIST_3",
+      "SWING_PRODIGY_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_24",
+    "name": "Ravi Singh",
+    "role": "BAT",
+    "salary": 0.95,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 72,
+    "traits": [
+      "RUN_MACHINE_2",
+      "ANCHOR_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_22",
+    "name": "Kuldeep Sen",
+    "role": "BOWL",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 70,
+    "traits": [
+      "SWING_PRODIGY_2",
+      "SHORT_BALL_SPECIALIST_2"
+    ],
+    "basePrice": 0.75,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_12",
+    "name": "Kwena Maphaka",
+    "role": "BOWL",
+    "salary": 1.5,
+    "overseas": true,
+    "setCat": "CP1",
+    "rating": 69,
+    "traits": [
+      "SWING_PRODIGY_2",
+      "SHORT_BALL_SPECIALIST_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_14",
+    "name": "Donovan Ferreira",
+    "role": "WK",
+    "salary": 1.0,
+    "overseas": true,
+    "setCat": "CW1",
+    "rating": 69,
+    "traits": [
+      "DEATH_FINISHER_2",
+      "RUN_MACHINE_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_18",
+    "name": "Sushant Mishra",
+    "role": "BOWL",
+    "salary": 0.9,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 68,
+    "traits": [
+      "MYSTERY_WEAPON_2",
+      "SLOW_CUTTER_SPECIALIST_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_25",
+    "name": "Brijesh Sharma",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 67,
+    "traits": [
+      "STRIKE_BOWLER_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_17",
+    "name": "Lhuan-dre Pretorious",
+    "role": "WK",
+    "salary": 0.3,
+    "overseas": true,
+    "setCat": "CW1",
+    "rating": 66,
+    "traits": [
+      "STRIKE_ROTATOR_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_20",
+    "name": "Vignesh Puthur",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 66,
+    "traits": [
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_16",
+    "name": "Yudhvir Singh Charak",
+    "role": "AR",
+    "salary": 0.35,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 65,
+    "traits": [
+      "PACE_BASH_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_19",
+    "name": "Yash Raj Punja",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 65,
+    "traits": [
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "rr_23",
+    "name": "Aman Rao Perala",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 65,
+    "traits": [
+      "CAMEO_SPECIALIST_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "RR"
+  },
+  {
+    "id": "lsg_13",
+    "name": "Aiden Markram",
+    "role": "BAT",
+    "salary": 2.0,
+    "overseas": true,
+    "setCat": "CB1",
+    "rating": 74,
+    "traits": [
+      "ANCHOR_2",
+      "STRIKE_ROTATOR_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_09",
+    "name": "Ayush Badoni",
+    "role": "AR",
+    "salary": 4.0,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 73,
+    "traits": [
+      "STRIKE_ROTATOR_3",
+      "PINCH_HITTER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_12",
+    "name": "Shahbaz Ahamad",
+    "role": "AR",
+    "salary": 2.4,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 71,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_2",
+      "CONTAINER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_14",
+    "name": "Matthew Breetzke",
+    "role": "BAT",
+    "salary": 0.75,
+    "overseas": true,
+    "setCat": "CB1",
+    "rating": 70,
+    "traits": [
+      "ANCHOR_2",
+      "PACE_BASH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_23",
+    "name": "Naman Tiwari",
+    "role": "BOWL",
+    "salary": 1.0,
+    "overseas": false,
+    "setCat": "UP1",
+    "rating": 70,
+    "traits": [
+      "LINE_AND_LENGTH_2",
+      "STRIKE_BOWLER_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_25",
+    "name": "Akshat Raghuwanshi",
+    "role": "BAT",
+    "salary": 2.2,
+    "overseas": false,
+    "setCat": "UB1",
+    "rating": 69,
+    "traits": [
+      "STRIKE_ROTATOR_2",
+      "PINCH_HITTER_2"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_15",
+    "name": "M. Siddharth",
+    "role": "BOWL",
+    "salary": 0.75,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 68,
+    "traits": [
+      "LINE_AND_LENGTH_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_21",
+    "name": "Himmat Singh",
+    "role": "BAT",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CB1",
+    "rating": 68,
+    "traits": [
+      "PP_EXPLOSIVE_2",
+      "PINCH_HITTER_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_17",
+    "name": "Arjun Tendulkar",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 67,
+    "traits": [
+      "LINE_AND_LENGTH_2",
+      "PART_TIME_SNIPER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_19",
+    "name": "Prince Yadav",
+    "role": "BOWL",
+    "salary": 13.5,
+    "overseas": false,
+    "setCat": "M2",
+    "rating": 66,
+    "traits": [
+      "SLOW_CUTTER_SPECIALIST_2"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_16",
+    "name": "Akash Singh",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 65,
+    "traits": [
+      "STRIKE_BOWLER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_18",
+    "name": "Arshin Kulkarni",
+    "role": "AR",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CA1",
+    "rating": 65,
+    "traits": [
+      "PART_TIME_SNIPER_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_20",
+    "name": "Digvesh Singh",
+    "role": "BOWL",
+    "salary": 0.3,
+    "overseas": false,
+    "setCat": "CP1",
+    "rating": 65,
+    "traits": [
+      "LINE_AND_LENGTH_1"
+    ],
+    "basePrice": 2.0,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  },
+  {
+    "id": "lsg_22",
+    "name": "Mukul Choudhary",
+    "role": "WK",
+    "salary": 2.6,
+    "overseas": false,
+    "setCat": "UW1",
+    "rating": 65,
+    "traits": [
+      "CAMEO_SPECIALIST_1"
+    ],
+    "basePrice": 0.3,
+    "projectedSalary": 0.0,
+    "imageUrl": "",
+    "team": "LSG"
+  }
+]

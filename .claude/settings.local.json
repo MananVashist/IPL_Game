@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /E:/ipl-2027 && find src -type f -name \"*.js\" -o -name \"*.jsx\" | head -20)",
+      "Bash(grep -n \"setCat.*:\" E:\\\\\\\\ipl-2027\\\\\\\\src\\\\\\\\Data.js)",
+      "Bash(grep -oP 'P\\\\\\(\".*?\".*?\"\\([\\\\w]+\\)\"' E:\\\\\\\\ipl-2027\\\\\\\\src\\\\\\\\Data.js)",
+      "PowerShell($content = Get-Content \"E:\\\\ipl-2027\\\\src\\\\Data.js\" -Raw; [regex]::Matches\\($content, '\"\\([A-Z]{2}1\\)\"'\\) | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique)",
+      "Bash(cd ~/.claude/projects 2>/dev/null && ls -d */ 2>/dev/null | head -50; echo \"=== JSONL count ===\"; find . -name \"*.jsonl\" -type f 2>/dev/null | wc -l)",
+      "Bash(ls -la .claude/)",
+      "Bash(cat .claude/settings.json)",
+      "Bash(cat \"E:\\\\ipl-2027\\\\.claude\\\\settings.local.json\")",
+      "Bash(which jq *)",
+      "Bash(/c/Python314/python \"C:\\\\Users\\\\manan\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\E--ipl-2027\\\\ef4f9631-146e-41f2-b756-9795854a44db\\\\scratchpad\\\\scan.py\")",
+      "Bash(ls public/teamhtmls/)",
+      "Bash(head -5 public/misc/auction_price.txt)",
+      "Bash(ls scripts/)",
+      "Bash(head -60 scripts/auctionsquads.py)",
+      "Bash(grep -l \"teamhtml\\\\|BeautifulSoup\\\\|IPLHeadshot\\\\|playerName\\\\|player-name\" scripts/*.py)",
+      "Bash(/c/Python314/python scripts/audit_purse.py)",
+      "Bash(python -c \"import json;d=json.load\\(open\\('data/player_db.json'\\)\\);print\\('players cached:',len\\(d\\) if isinstance\\(d,\\(list,dict\\)\\) else '?'\\)\")",
+      "Bash(python -c ' *)",
+      "Bash(/c/Python314/python scripts/resync_squads.py)",
+      "Bash(python -c *)",
+      "Bash(/c/Python314/python scripts/resync_squads.py --write)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(cp src/App.jsx /tmp/app_check.mjs)",
+      "Bash(node --check /tmp/app_check.mjs)",
+      "Bash(cp src/Data.js /tmp/d.mjs)",
+      "Bash(node --input-type=module -e ' *)",
+      "Bash(cp src/Data.js ./_dcheck.mjs)",
+      "Bash(rm -f ./_dcheck.mjs)",
+      "Bash(cp src/Data.js ./_c.mjs)",
+      "Bash(node --check ./_c.mjs)",
+      "Bash(rm -f ./_c.mjs)"
+    ]
+  }
+}

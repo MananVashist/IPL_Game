@@ -1,0 +1,3002 @@
+[
+  {
+    "playerId": "mi_02",
+    "name": "Jasprit Bumrah",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Lethal yorkers, deceptive dipping slower ball, awkward release, elite across all phases. The best high-pressure death bowler in the world.",
+    "weaknesses": "Almost none. Pace can dip fractionally when returning from a back niggle.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_AND_SURVIVE",
+      "description": "Don't lose wickets to him. Play his overs out for 5-6 runs and aggressively target the other four bowlers."
+    }
+  },
+  {
+    "playerId": "rcb_03",
+    "name": "Virat Kohli",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Supreme fitness and running, master chaser, unmatched cover drive and flick through mid-wicket. Rarely gives up his wicket cheaply.",
+    "weaknesses": "Vulnerable early to deliveries seaming away on a fourth-stump line; strike rate dips against left-arm orthodox spin in the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Bang a hard length just outside off to starve boundaries, tempt the drive with away-seam early. Introduce left-arm spin in the middle to slow him down."
+    }
+  },
+  {
+    "playerId": "gt_01",
+    "name": "Rashid Khan",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Fast, flat leg-spin with a lethal googly and quick arm. Wicket-taker and run-choker at once; unreadable for most batters.",
+    "weaknesses": "Can be milked by patient batters who use their feet and target the straight boundary; less threatening on flat, low-turn decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Respect the strike bowler. Rotate the strike for singles, refuse to slog against the turn, and cash in on the weaker bowlers instead."
+    }
+  },
+  {
+    "playerId": "mi_03",
+    "name": "Surya Kumar Yadav",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "360-degree range, destroys anything with width, premier puller of the short ball. Best T20 middle-order bat in the world.",
+    "weaknesses": "Loves to manufacture room; a full, straight, stump-to-stump line denies his favourite areas. Occasionally bowled/lbw premeditating the scoop.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "CRAMP_FOR_ROOM",
+      "description": "Deny him width at all costs. Bowl full and straight at the stumps with a packed leg side; make him hit down the ground rather than square."
+    }
+  },
+  {
+    "playerId": "srh_03",
+    "name": "Heinrich Klaasen",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "The most destructive player of spin in world cricket; clears any boundary with brute power. Accelerates violently through the middle and death.",
+    "weaknesses": "Noticeably less fluent against high pace early in his innings; back-of-a-length quicks and wide yorkers at the death dry him up.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Hide your spinners from him. Bowl your quickest bowlers back-of-a-length in the middle overs and follow with wide yorkers at the death."
+    }
+  },
+  {
+    "playerId": "mi_05",
+    "name": "Rohit Sharma",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Effortless timing, elite puller and lofted straight hitter; devastating once set and a fast starter in the powerplay.",
+    "weaknesses": "Falls early to full, swinging deliveries that trap him lbw or bowled; can hole out pulling a well-directed short ball in the first few overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FULL_SWINGING_NEW_BALL",
+      "description": "Pitch the new ball up and swing it into the stumps to threaten lbw/bowled early, with a fine-leg trap set for the early pull."
+    }
+  },
+  {
+    "playerId": "rr_02",
+    "name": "Yashasvi Jaiswal",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Explosive left-hand opener, punishes width and length balls in the powerplay, strong square of the wicket on both sides.",
+    "weaknesses": "Away-swing and a fourth-stump line trouble him early; can be hurried by sharp short-pitched pace before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Angle it across the left-hander on a fourth-stump line and hold width back; test him with a short ball early before he gets his eye in."
+    }
+  },
+  {
+    "playerId": "csk_10",
+    "name": "MS Dhoni",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Ice-cold death finisher, phenomenal bat speed for his age, clears long-on at will and reads the game like no other.",
+    "weaknesses": "Now starts slowly and can be tied down early, especially by spin; low, slower balls into the pitch deny him the pace he feeds on.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Choke his start with spin, then at the death go hard-length slower balls and wide yorkers outside off to deny him the swing of the arms."
+    }
+  },
+  {
+    "playerId": "mi_06",
+    "name": "Trent Boult",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "New-ball swing both ways, strikes in the powerplay, sharp yorkers and a wobble-seam slower ball at the death.",
+    "weaknesses": "Threat drops sharply once the ball stops swinging; can be taken down in the middle overs when brought back on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Respect the swinging new ball for two-three overs, then attack him hard in the middle overs once the ball is older and true."
+    }
+  },
+  {
+    "playerId": "kkr_07",
+    "name": "Sunil Narine",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Mystery off-spin with a wicked knuckle ball; miserly and wicket-taking in the powerplay, plus a violent pinch-hitting opener.",
+    "weaknesses": "As a batter he is caught out by sharp pace into the body and the short ball; his bowling is less potent once batters commit to using their feet.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Don't try to read him from the hand — play him off the pitch, milk singles and refuse the big shot; attack him with short pace when he bats."
+    }
+  },
+  {
+    "playerId": "gt_05",
+    "name": "Kagiso Rabada",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Genuine pace with a hard length, big-wicket bowler in the powerplay and a reliable death operator with a strong yorker.",
+    "weaknesses": "Can leak boundaries when he searches for the short ball and drops it in the slot; economy suffers on flat pitches when wickets don't come.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Weather his opening burst without losing wickets, then pounce on his back-of-length balls that sit up in the slot."
+    }
+  },
+  {
+    "playerId": "srh_06",
+    "name": "Travis Head",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Ferocious left-hand striker who takes the game away in the powerplay; murders anything short or wide and hits through the line fearlessly.",
+    "weaknesses": "Quality away-swing on a fourth-stump line finds his edge early; a disciplined full-and-wide plan can induce the drive before he settles.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Swing it away from the left-hander outside off and be patient — he will chase and edge. Deny him room; do not go short and wide."
+    }
+  },
+  {
+    "playerId": "dc_20",
+    "name": "Rishabh Pant",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Match-turning left-hand power, counter-attacks the best bowlers, superb against pace and destructive down the ground and over the leg side.",
+    "weaknesses": "Premeditates and can hole out; quality wrist spin and a well-set leg-side trap tempt the rash shot early in his innings.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "LEG_SPIN_TRAP",
+      "description": "Bowl wrist spin at him early with a sweeper and deep mid-wicket set; invite the big shot against the turn and wait for the mistake."
+    }
+  },
+  {
+    "playerId": "gt_07",
+    "name": "Sai Sudharsan",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Classy, orthodox left-hander with elegant timing; excellent through cover and strong sweeping and manipulating spin.",
+    "weaknesses": "Can be tied down and hurried by genuine extra pace on a short-of-a-length line; his tempo drops when boundaries are cut off.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Bang it in short-of-a-length with your quicks, cut off the cover boundary and force him to take a risk to break the shackles."
+    }
+  },
+  {
+    "playerId": "srh_04",
+    "name": "Pat Cummins",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Hits the deck hard at pace, big bounce, strong hard-length and bumper plan; leads attacks and delivers clutch death overs.",
+    "weaknesses": "Can be expensive when he errs in length; batters set for the bounce can ramp and pull him when he goes too short.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Absorb his hard-length spell, then target him in the middle by pulling and ramping the extra bounce once you have his pace."
+    }
+  },
+  {
+    "playerId": "dc_05",
+    "name": "KL Rahul",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Complete top-order batter, strong on both sides, can anchor or accelerate; excellent against pace and clean through the covers.",
+    "weaknesses": "Tends to retreat into a low-risk shell under early pressure; a disciplined fourth-stump line with cut-off boundaries stalls his strike rate.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Deny him width on a nagging fourth-stump line and let the scoreboard pressure build; force him to manufacture risk to get going."
+    }
+  },
+  {
+    "playerId": "lsg_03",
+    "name": "Kuldeep Yadav",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm wrist-spinner with big turn, a lethal wrong'un and clever pace variations; a genuine middle-overs wicket-taker.",
+    "weaknesses": "Concedes when his length drifts short and sits up; aggressive footwork and sweeps against the turn can unsettle his lengths.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Play him as a wicket threat — rotate strike, sweep to disrupt his length, and avoid slogging against the sharp turn."
+    }
+  },
+  {
+    "playerId": "rr_06",
+    "name": "Jofra Archer",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Express pace with a lazy-looking, deceptive bumper; hits the yorker at the death and extracts bounce from any surface.",
+    "weaknesses": "Can drift onto the pads or over-pitch searching for the yorker; batters who ride the pace can help themselves square.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Survive the fast new-ball spell, then use his own pace against him — ramp, glide and pull once you are set."
+    }
+  },
+  {
+    "playerId": "rcb_04",
+    "name": "Josh Hazlewood",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Metronomic top-of-off accuracy, relentless hard length and subtle seam; strangles the run rate and picks up powerplay wickets.",
+    "weaknesses": "Lacks express pace, so batters set on true decks can premeditate; a touch more hittable at the death than in the powerplay.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "See off his disciplined new-ball overs and target him at the death, using premeditated movement to counter his lack of raw pace."
+    }
+  },
+  {
+    "playerId": "dc_06",
+    "name": "Mitchell Starc",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm express swing, terrifying with the new ball to right-handers, and a searing yorker that wins death overs.",
+    "weaknesses": "Can spray it wide and full early, leaking boundaries; expensive if his radar is off before he finds his rhythm.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Cash in on his early loose deliveries outside off before he settles; then respect the yorker and rotate at the death."
+    }
+  },
+  {
+    "playerId": "lsg_06",
+    "name": "Mohammad Shami",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Immaculate seam presentation, wobble seam and a devastating new-ball spell; hits the top of off relentlessly.",
+    "weaknesses": "Less of a swing/express threat when the ball goes soft; can be milked and attacked in the middle overs on flat pitches.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Give his new-ball seam movement full respect for a couple of overs, then attack him once the ball is old and stops moving."
+    }
+  },
+  {
+    "playerId": "csk_06",
+    "name": "Ruturaj Gaikwad",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Elegant timer of the ball, superb through cover and down the ground; paces an innings beautifully and accelerates late.",
+    "weaknesses": "Away-swing on a fourth-stump line finds his outside edge before he is set; a quiet start can be forced with disciplined seam.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Swing and seam it away just outside off early and tempt the cover drive; deny him rhythm through the powerplay."
+    }
+  },
+  {
+    "playerId": "rcb_08",
+    "name": "Bhuvneshwar Kumar",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Late two-way swing with the new ball, clever knuckle balls and a well-disguised slower-ball yorker at the death.",
+    "weaknesses": "Reduced pace means he is vulnerable once the swing disappears; sits in the hittable zone in the middle overs on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Respect the swinging new ball, then go after him in the middle and back-end once the ball is old and his pace can be used."
+    }
+  },
+  {
+    "playerId": "kkr_04",
+    "name": "Cameron Green",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Powerful top-order striker of pace, huge over extra cover and mid-wicket; useful hard-length back-up seam with bounce.",
+    "weaknesses": "As a batter he is far less assured against quality spin gripping the surface and can be tied down through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Bowl your best spinners at him through the middle overs with the field back; make him take a risk against the turn to score."
+    }
+  },
+  {
+    "playerId": "gt_02",
+    "name": "Shubman Gill",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Silky top-order technician, immaculate timing through the off side, dominates once set and converts starts into big scores.",
+    "weaknesses": "Early away-movement outside off draws the drive and the edge; can also be tied down by spin bowled into the pitch before he settles.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Attack the fourth stump with away movement early and hold a slip; if that fails, choke him with spin into the surface."
+    }
+  },
+  {
+    "playerId": "gt_03",
+    "name": "Mohammed Siraj",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Aggressive wicket-taking new-ball seam, big away-swing to the right-hander and a snarling short ball; strikes in the powerplay.",
+    "weaknesses": "Can leak boundaries when his line drifts wide or short; economy spikes at the death when the yorker misses.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Punish his wider and shorter deliveries square of the wicket, and target him at the death where his execution is less reliable."
+    }
+  },
+  {
+    "playerId": "srh_07",
+    "name": "Ishan Kishan",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Aggressive left-hand opener, quick hands and strong through the leg side; can take the powerplay away in a hurry.",
+    "weaknesses": "Away-swing and a sharp short ball into the body trouble him early; a cramped line reduces his favourite leg-side release.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Swing it across the left-hander and mix in the cramped short ball into the body; deny him the leg-side scoring arc early."
+    }
+  },
+  {
+    "playerId": "rr_03",
+    "name": "Ravindra Jadeja",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Miserly left-arm orthodox with subtle pace/flight changes; brilliant fielder and a fast-scoring lower-order finisher against pace.",
+    "weaknesses": "As a bowler he is more container than big turner and can be swept; as a batter he prefers pace-on and can be tied down by quality spin.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Sweep and rotate against his tight lines rather than slog; when he bats, bowl spin at him and deny the pace he likes to finish with."
+    }
+  },
+  {
+    "playerId": "lsg_04",
+    "name": "Nicholas Pooran",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Explosive left-hand power hitter, one of the best players of spin in the world and a fearless six-hitter from ball one.",
+    "weaknesses": "Genuine short-of-a-length pace and wide yorkers dry him up; less fluent against quicks banging the middle of the pitch.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Never bowl spin to him — attack with hard-length pace through the middle and finish with wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "mi_01",
+    "name": "Quinton de Kock",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Classy left-hand opener with quick hands, strong square of the wicket and a fast powerplay scorer when in touch.",
+    "weaknesses": "Away-swing on a fourth-stump line finds his edge early; can nick off driving before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Angle and swing it away from the left-hander outside off with a slip in place; make him drive on the up early."
+    }
+  },
+  {
+    "playerId": "gt_04",
+    "name": "Jos Buttler",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Elite all-round T20 batter, destroys pace and spin, ramps the quicks and clears any ground once set; superb powerplay and death hitter.",
+    "weaknesses": "Full, swinging new-ball deliveries into the stumps can trap him lbw or bowled before he gets going.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FULL_SWINGING_NEW_BALL",
+      "description": "Pitch the new ball up and swing it into the stumps for the early lbw/bowled chance; do not let him free his arms early."
+    }
+  },
+  {
+    "playerId": "dc_07",
+    "name": "T. Natarajan",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm yorker specialist at the death, excellent wide yorker and slower-ball execution under pressure.",
+    "weaknesses": "In the middle overs when he bangs a length he becomes hittable; lacks a wicket-taking new-ball threat on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Take him on in the middle overs where he lands his length, and bank runs there rather than facing his death yorkers."
+    }
+  },
+  {
+    "playerId": "pbks_02",
+    "name": "Arshdeep Singh",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm new-ball swing to the right-hander and an outstanding death yorker; India's premier T20 seamer at the moment.",
+    "weaknesses": "Lacks express pace, so when he drops short he is pull-able; can be premeditated at the death on true surfaces.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Respect his swinging new ball, then attack his shorter lengths and premeditate at the death to counter his lack of raw pace."
+    }
+  },
+  {
+    "playerId": "lsg_01",
+    "name": "Anrich Nortje",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Raw express pace, heavy bumper and a strong hard-length plan; can blow away a middle order with sheer speed.",
+    "weaknesses": "Expensive when he sprays it wide or too short; his yorker can desert him under pressure at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Ride his pace and punish anything wide or over-pitched; use his own speed to guide and ramp him behind the wicket."
+    }
+  },
+  {
+    "playerId": "csk_05",
+    "name": "Sanju Samson",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Wristy, high-ceiling striker, elegant and brutal square of the wicket, can dismantle any attack when set.",
+    "weaknesses": "Early away-swing and sharp short pace into the body draw the false shot before he settles.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Test him early with away-seam outside off and the short ball into the body; his start is his most vulnerable phase."
+    }
+  },
+  {
+    "playerId": "pbks_03",
+    "name": "Yuzvendra Chahal",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Attacking leg-spinner who buys wickets with flight and a well-disguised googly; India's leading T20 wicket-taker.",
+    "weaknesses": "Gives the ball air, so a set batter using the feet can hit him against the turn; concedes when his length drifts full.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Rotate strike and use your feet to disrupt his flight rather than slogging; make him bowl flatter and defensive."
+    }
+  },
+  {
+    "playerId": "rr_05",
+    "name": "Dhruv Jurel",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Fearless middle-order finisher, superb player of spin with sweeps and quick hands; calm under pressure.",
+    "weaknesses": "Genuine express pace banged in short hurries him more than spin does; less proven against high-quality quicks early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Bowl your quicks at him rather than spin — bang it in short-of-a-length and cramp him for room before he settles."
+    }
+  },
+  {
+    "playerId": "csk_11",
+    "name": "Anshul Kamboj",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skiddy right-arm domestic seamer who hits a consistent hard length and bowls to plans in the middle and back overs.",
+    "weaknesses": "Lacks a proven express or wicket-taking gear at the top level; can be taken down by set international batters.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic domestic-seamer plan: rotate early and target his hittable middle-over lengths; back yourself against his lack of pace."
+    }
+  },
+  {
+    "playerId": "mi_04",
+    "name": "Hardik Pandya",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Powerful lower-order hitter of pace, clears the ropes down the ground and through the leg side; useful hard-length seam with the odd bumper.",
+    "weaknesses": "Can be tied down at the start of his innings and rushed by short pace; his bowling leaks when he searches for the yorker.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Rush him early with hard-length pace into the body before he is set; when he bowls, target his death overs where execution wavers."
+    }
+  },
+  {
+    "playerId": "gt_06",
+    "name": "Prasidh Krishna",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Tall, hits the deck hard with steep bounce, excellent hard-length and short-ball plan through the middle overs.",
+    "weaknesses": "When he over-pitches searching for swing he is driven freely; a fuller error costs boundaries.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Punish him whenever he pitches up; get to the pitch and drive, rather than trying to pull his steep hard length."
+    }
+  },
+  {
+    "playerId": "dc_04",
+    "name": "Axar Patel",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Quick, flat left-arm darts that are miserly in the powerplay and middle; a clean, promoted left-hand hitter against spin.",
+    "weaknesses": "Not a big turner, so patient batters milk him for singles; as a batter he prefers pace-on and can be pinned by quality wrist spin.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Rotate strike against his flat, accurate darts rather than forcing the boundary; deny him dot-ball pressure."
+    }
+  },
+  {
+    "playerId": "pbks_04",
+    "name": "Marcus Stoinis",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Muscular striker of pace, superb down the ground and over mid-wicket; a handy back-up seamer with slower-ball variations.",
+    "weaknesses": "Considerably less assured against quality spin gripping the surface; can be strangled through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Bowl spin at him through the middle with the field spread; make him take on the turn to score and wait for the error."
+    }
+  },
+  {
+    "playerId": "pbks_12",
+    "name": "Lockie Ferguson",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Genuine 150kph express pace, heavy bumper and a hard-length middle-overs enforcer who can bowl a strong yorker.",
+    "weaknesses": "Expensive when he sprays it short and wide; a set batter can use his pace to ramp and guide him for boundaries.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Use his pace against him — punish anything wide or short and guide/ramp him behind square once you have his speed."
+    }
+  },
+  {
+    "playerId": "rr_13",
+    "name": "Vaibhav Sooryavanshi",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Fearless teenage left-hand striker with rare bat speed; attacks from ball one and clears the ground down the ground.",
+    "weaknesses": "Raw and untested against a sustained short-pace plan and disciplined away-swing; prone to the big shot too early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic young-slogger plan: test his temperament with short pace and fourth-stump discipline; invite the rash shot early."
+    }
+  },
+  {
+    "playerId": "lsg_05",
+    "name": "Mayank Yadav",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Raw 150kph-plus express pace with a heavy hard length; can rattle a top order with sheer speed and bounce.",
+    "weaknesses": "Rhythm-dependent and injury-prone; when he misses his length he is wide or short and hittable.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic express-quick plan: survive his fast spell without losing wickets and punish the loose ball when his length errs."
+    }
+  },
+  {
+    "playerId": "rcb_01",
+    "name": "Venkatesh Iyer",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Big left-hand striker of pace, strong down the ground in the powerplay; a useful back-up medium-pace option.",
+    "weaknesses": "Struggles for fluency against quality spin in the middle overs and can be tied down and dismissed against the turn.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Introduce spin at him in the middle overs and cut off the straight boundary; force the risk against the spin."
+    }
+  },
+  {
+    "playerId": "kkr_08",
+    "name": "Varun Chakaravarthy",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Tall mystery spinner with multiple variations and a quick, hard-to-read googly; a genuine wicket-taker across all phases.",
+    "weaknesses": "Can be milked when batters play him off the pitch and refuse to read from the hand; length drifts short under attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Play him off the pitch rather than the hand, rotate strike for singles and refuse the big shot against his variations."
+    }
+  },
+  {
+    "playerId": "gt_22",
+    "name": "Jason Holder",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Tall seam-bowling all-rounder with clever back-of-length and a strong slower-ball/yorker mix at the death; useful lower-order power.",
+    "weaknesses": "Lacks express pace, so on flat decks he can be premeditated; drives freely when he over-pitches.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Premeditate against his slower-ball death plan and punish anything full; use his lack of pace to hit through the line."
+    }
+  },
+  {
+    "playerId": "dc_03",
+    "name": "David Miller",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Ice-cool left-hand finisher, phenomenal striker of pace over the leg side and one of the best closers of a chase.",
+    "weaknesses": "Can be tied down early by quality spin turning into him; wide yorkers deny his favourite leg-side power at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Start him against spin to keep him quiet, then bowl wide yorkers outside off at the death to deny the leg-side swing."
+    }
+  },
+  {
+    "playerId": "dc_21",
+    "name": "Auqib Nabi",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Domestic right-arm seamer who moves the new ball and sticks to disciplined channel lines and back-of-length plans.",
+    "weaknesses": "Unproven express or death gear at the top level; set international batters can attack his hittable lengths.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic domestic-seamer plan: respect any new-ball movement, then target his middle-over lengths and back yourself against his pace."
+    }
+  },
+  {
+    "playerId": "rr_x90",
+    "name": "Sam Curran",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm wobble-seam and swing with clever slower balls and wide yorkers at the death; a clean left-hand lower-order striker.",
+    "weaknesses": "Gentle pace means he is hittable in the middle overs; when his death yorker misses he is driven and pulled freely.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Respect his swinging new ball, then attack him in the middle overs where his lack of pace shows; premeditate against his death variations."
+    }
+  },
+  {
+    "playerId": "kkr_x90",
+    "name": "Matheesha Pathirana",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Slingy, low-arm release that hides the ball; devastating death yorkers and a well-hidden wide yorker under pressure.",
+    "weaknesses": "When forced to bang a hard length in the middle overs he is very hittable; his unusual action is less effective once picked.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Take him on in the middle overs before he reaches the death; his length balls are far more hittable than his yorkers."
+    }
+  },
+  {
+    "playerId": "kkr_x93",
+    "name": "Mustafizur Rahman",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Master of the off-cutter and slower-ball wobble; grips the surface and chokes batters at the death on slow pitches.",
+    "weaknesses": "Lacks pace and is hittable early on true decks before the ball grips; set batters read his cutters and hit through the line.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Attack him early and on true surfaces before his cutters grip; use his lack of pace to hit through the line down the ground."
+    }
+  },
+  {
+    "playerId": "dc_x90",
+    "name": "Ben Duckett",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Busy left-hand opener who sweeps and reverse-sweeps spin superbly and plays pace late through point and cover.",
+    "weaknesses": "Quality short-of-a-length pace with extra bounce hurries him; less assured against the ball climbing into his body.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Bang it in short-of-a-length at pace into his body; deny him the sweep by keeping spin away and force him back."
+    }
+  },
+  {
+    "playerId": "mi_x90",
+    "name": "Mitchell Santner",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Miserly left-arm orthodox with subtle pace and flight changes; tight in the powerplay and a canny middle-overs container.",
+    "weaknesses": "Not a big turner, so patient batters milk him for singles; he is more control than strike threat on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Rotate the strike against his tidy lines rather than slogging; use your feet to disrupt his length and deny dot pressure."
+    }
+  },
+  {
+    "playerId": "csk_x90",
+    "name": "Khaleel Ahmed",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm seam that swings into the right-hander with the new ball; useful slower-ball and yorker mix at the death.",
+    "weaknesses": "Not express, so he is pull-able when short and leaks boundaries when he strays wide; middle-overs length is hittable.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Respect his new-ball inswing for a couple of overs, then punish his shorter and wider deliveries once the ball is old."
+    }
+  },
+  {
+    "playerId": "srh_05",
+    "name": "Abhishek Sharma",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Explosive left-hand opener who hits through the line fearlessly in the powerplay; bowls handy part-time off-spin.",
+    "weaknesses": "Away-swing on a fourth-stump line finds his edge early; sharp short pace can hurry him before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Swing it away from the left-hander outside off and hold width back; test him with the short ball early in the powerplay."
+    }
+  },
+  {
+    "playerId": "pbks_01",
+    "name": "Shreyas Iyer",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Strong player of spin who uses his feet well and punishes anything full; a powerful puller and lofted striker when set.",
+    "weaknesses": "Well-documented discomfort against the short ball into the body and chest early, especially from genuine pace.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Bang the short ball into his body and chest with your quicks early; cramp him for room and target the top edge."
+    }
+  },
+  {
+    "playerId": "mi_08",
+    "name": "Tilak Varma",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Composed left-hander, strong against both pace and spin, excellent through the leg side and a reliable middle-order accumulator-finisher.",
+    "weaknesses": "Away-movement on a fourth-stump line troubles him early; can be tied down by left-arm orthodox into the rough.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Attack the fourth stump with away-seam early and follow with left-arm spin into the rough to slow his scoring."
+    }
+  },
+  {
+    "playerId": "kkr_06",
+    "name": "Rinku Singh",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Ice-cool left-hand finisher, superb striker of pace over the leg side and one of the best closers of a tight run chase.",
+    "weaknesses": "Can be tied down by quality spin early in his innings; wide yorkers at the death deny his favourite leg-side arc.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Start him against spin to keep him quiet, then bowl wide yorkers outside off at the death to cut off his leg-side power."
+    }
+  },
+  {
+    "playerId": "rcb_05",
+    "name": "Phil Salt",
+    "role": "WK",
+    "profileType": "SPECIFIC",
+    "strengths": "Ferocious powerplay striker, quick hands and strong square of the wicket; takes down pace from ball one.",
+    "weaknesses": "Full, swinging new-ball deliveries into the stumps can trap him lbw or bowled before he frees his arms.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FULL_SWINGING_NEW_BALL",
+      "description": "Pitch the new ball up and swing it into the stumps early for the lbw/bowled chance; do not give him width to free his arms."
+    }
+  },
+  {
+    "playerId": "pbks_05",
+    "name": "Marco Jansen",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Tall left-arm seamer with a steep, awkward angle and bounce to the right-hander; a clean-hitting lower-order left-hander.",
+    "weaknesses": "Can spray his line wide and short when his rhythm dips; leaks boundaries at the death when the yorker misses.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Respect his awkward new-ball bounce and angle, then attack the wider and shorter balls when his radar drifts."
+    }
+  },
+  {
+    "playerId": "rcb_12",
+    "name": "Tim David",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Explosive right-hand finisher with rare six-hitting power; clears any ground against pace in the death overs.",
+    "weaknesses": "Needs time early and can be strangled by spin on arrival; a cramped hard length and wide yorkers deny his power.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Bowl spin at him on arrival to keep him quiet, then use wide yorkers and cramped hard lengths at the death to deny room."
+    }
+  },
+  {
+    "playerId": "srh_01",
+    "name": "Liam Livingstone",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Enormous straight and leg-side power, dominates spin and clears the biggest boundaries; bowls both off- and leg-spin.",
+    "weaknesses": "Less fluent early against genuine pace; a full, swinging line and hard short pace can dismiss him before he settles.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Never bowl spin to him early — attack with genuine pace, full swing at the stumps and the hard length before he is set."
+    }
+  },
+  {
+    "playerId": "lsg_11",
+    "name": "Mitchell Marsh",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Powerful right-hander who hits pace beautifully down the ground and over mid-wicket; handy hard-length back-up seam.",
+    "weaknesses": "Considerably less assured against quality spin gripping the surface and can be tied down through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Introduce spin at him through the middle overs with the field spread; make him take on the turn to break free."
+    }
+  },
+  {
+    "playerId": "lsg_13",
+    "name": "Aiden Markram",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Correct, powerful top-order right-hander, strong down the ground and square off the back foot; plays spin comfortably.",
+    "weaknesses": "Away-seam on a fourth-stump line draws the drive and the edge early before he is established.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Seam it away just outside off early with a slip in place and tempt the drive; deny him rhythm in the powerplay."
+    }
+  },
+  {
+    "playerId": "gt_10",
+    "name": "Washington Sundar",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Flat, accurate off-spin that is miserly in the powerplay, especially to left-handers; a composed left-hand batter.",
+    "weaknesses": "Rarely a big turner, so set batters can milk him; his bowling is less threatening against well-set right-handers.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Rotate strike against his flat off-spin rather than forcing the boundary; use right-handers to attack the turn away."
+    }
+  },
+  {
+    "playerId": "rr_01",
+    "name": "Ravi Bishnoi",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Quick, aggressive leg-spin with a well-disguised googly; a genuine middle-overs wicket-taker who attacks the stumps.",
+    "weaknesses": "Flatter trajectory means he can be swept and milked; concedes when his length drifts short and sits up.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Sweep and rotate against his quick leg-spin rather than slogging against the googly; wait for the short ball to punish."
+    }
+  },
+  {
+    "playerId": "csk_08",
+    "name": "Noor Ahmad",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Left-arm wrist-spinner with a big-turning wrong'un and clever pace changes; a top middle-overs wicket-taker.",
+    "weaknesses": "Can be milked when batters play him off the pitch; his length can be attacked when it drifts short or full.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Play him off the pitch rather than reading the wrong'un from the hand; rotate strike and refuse the risk against the turn."
+    }
+  },
+  {
+    "playerId": "rr_09",
+    "name": "Sandeep Sharma",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Two-way swing with the new ball and a canny death specialist with wide yorkers and disguised slower balls under pressure.",
+    "weaknesses": "Very gentle pace makes him highly hittable in the middle overs once the ball stops swinging.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Respect his swinging new ball and clever death overs, but attack him hard in the middle overs where his lack of pace is exposed."
+    }
+  },
+  {
+    "playerId": "rr_07",
+    "name": "Shimron Hetmyer",
+    "role": "BAT",
+    "profileType": "SPECIFIC",
+    "strengths": "Brutal left-hand finisher, murders pace over the leg side and clears the ropes with ease in the death overs.",
+    "weaknesses": "Can be tied down by quality spin early; wide yorkers outside off at the death deny his leg-side power.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Keep him quiet with spin on arrival, then bowl wide yorkers outside off at the death to cut off his leg-side hitting."
+    }
+  },
+  {
+    "playerId": "srh_09",
+    "name": "Nitish Kumar Reddy",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Powerful right-hand striker of pace, strong down the ground and a useful hard-length medium-pace back-up option.",
+    "weaknesses": "Less fluent against quality spin through the middle overs and can be tied down against the turn.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Bowl spin at him through the middle with the field back; force him to take on the turn to score and wait for the error."
+    }
+  },
+  {
+    "playerId": "rr_04",
+    "name": "Riyan Parag",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Improved, confident middle-order striker with strong leg-side power and a handy leg-spin option; good tempo when set.",
+    "weaknesses": "Genuine express pace banged in short hurries him, and away-seam on a fourth-stump line troubles him early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Test him early with away-seam outside off and follow with sharp short pace before he settles into his leg-side game."
+    }
+  },
+  {
+    "playerId": "gt_08",
+    "name": "Rahul Tewatia",
+    "role": "AR",
+    "profileType": "SPECIFIC",
+    "strengths": "Clutch left-hand lower-order finisher who strikes cleanly against both pace and spin; useful leg-spin option.",
+    "weaknesses": "Needs pace on to score freely; quality up-top pace and wide yorkers at the death restrict his hitting arc.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Deny him pace to work with — bowl wide yorkers and cramped lines at the death, and spin at him if he arrives early."
+    }
+  },
+  {
+    "playerId": "mi_07",
+    "name": "Deepak Chahar",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Swings the new ball both ways and strikes in the powerplay; attacks the stumps and induces early lbw/bowled chances.",
+    "weaknesses": "Threat drops sharply once the swing goes; his gentle pace is hittable in the middle and at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Respect his swinging new ball for a couple of overs, then attack him hard once the ball is old and no longer moving."
+    }
+  },
+  {
+    "playerId": "srh_08",
+    "name": "Harshal Patel",
+    "role": "BOWL",
+    "profileType": "SPECIFIC",
+    "strengths": "Death-overs variation specialist with an excellent slower ball and back-of-hand deliveries; picks up big wickets under pressure.",
+    "weaknesses": "Medium pace means his slower balls can be read by set batters; when his length sits up he is driven and pulled.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Get set and read his slower ball out of the hand; attack the back-of-length balls that sit up and use his lack of pace."
+    }
+  },
+  {
+    "playerId": "csk_01",
+    "name": "Akeal Hosein",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "csk_02",
+    "name": "Rahul Chahar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "csk_03",
+    "name": "Matt Henry",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "csk_04",
+    "name": "Sarfaraz Khan",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "csk_07",
+    "name": "Shivam Dube",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "csk_12",
+    "name": "Dewald Brevis",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "csk_13",
+    "name": "Gurjapneet Singh",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "csk_x91",
+    "name": "NT Ellis",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "csk_x92",
+    "name": "J Overton",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "csk_16",
+    "name": "Urvil Patel",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "csk_x93",
+    "name": "A Mhatre",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "csk_18",
+    "name": "Mukesh Choudhary",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "csk_19",
+    "name": "Shreyas Gopal",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "csk_x94",
+    "name": "RS Ghosh",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "csk_21",
+    "name": "Prashant Veer",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "csk_22",
+    "name": "Kartik Sharma",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "csk_23",
+    "name": "Zak Foulkes",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "csk_24",
+    "name": "Matthew William Short",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Economical spinner who builds pressure and picks up wickets through the middle overs.",
+    "weaknesses": "Can be milked for singles by patient batters using their feet; hittable when the length drifts.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Generic spinner plan: rotate strike and use your feet rather than slogging against the turn."
+    }
+  },
+  {
+    "playerId": "csk_25",
+    "name": "Aman Khan",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "mi_09",
+    "name": "Naman Dhir",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "mi_10",
+    "name": "Will Jacks",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Economical spinner who builds pressure and picks up wickets through the middle overs.",
+    "weaknesses": "Can be milked for singles by patient batters using their feet; hittable when the length drifts.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Generic spinner plan: rotate strike and use your feet rather than slogging against the turn."
+    }
+  },
+  {
+    "playerId": "mi_11",
+    "name": "Allah Ghazanfar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "mi_12",
+    "name": "Sherfane Rutherford",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "mi_13",
+    "name": "Shardul Thakur",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "mi_15",
+    "name": "Ryan Rickelton",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "mi_16",
+    "name": "Corbin Bosch",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "mi_17",
+    "name": "Robin Minz",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "mi_18",
+    "name": "Mayank Markande",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "mi_19",
+    "name": "Ashwani Kumar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "mi_20",
+    "name": "Raj Angad Bawa",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "mi_x91",
+    "name": "RS Sharma",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "mi_x92",
+    "name": "DV Malewar",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "mi_23",
+    "name": "Mayank Rawat",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "mi_24",
+    "name": "Mohammad Izhar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "mi_x93",
+    "name": "AV Ankolekar",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_02",
+    "name": "Jacob Duffy",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rcb_06",
+    "name": "Rajat Patidar",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Powerful striker of pace, especially down the ground and through the leg side.",
+    "weaknesses": "Less assured against quality spin gripping the surface through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Generic pace-lover plan: bowl spin through the middle with the field back and force the risk against the turn."
+    }
+  },
+  {
+    "playerId": "rcb_07",
+    "name": "Jitesh Sharma",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "rcb_09",
+    "name": "Rasikh Dar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "rcb_10",
+    "name": "Krunal Pandya",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Economical spinner who builds pressure and picks up wickets through the middle overs.",
+    "weaknesses": "Can be milked for singles by patient batters using their feet; hittable when the length drifts.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Generic spinner plan: rotate strike and use your feet rather than slogging against the turn."
+    }
+  },
+  {
+    "playerId": "rcb_11",
+    "name": "Yash Dayal",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "rcb_13",
+    "name": "Suyash Sharma",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "rcb_14",
+    "name": "Jacob Bethell",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_15",
+    "name": "Devdutt Padikkal",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "rcb_x90",
+    "name": "N Thushara",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rcb_17",
+    "name": "Romario Shepherd",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_18",
+    "name": "Swapnil Singh",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_19",
+    "name": "Abhinandan Singh",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rcb_20",
+    "name": "Jordan Cox",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "rcb_21",
+    "name": "Satvik Deswal",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_22",
+    "name": "Vicky Ostwal",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "rcb_23",
+    "name": "Mangesh Yadav",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_24",
+    "name": "Vihaan Malhotra",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rcb_25",
+    "name": "Kanishk Chouhan",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "kkr_01",
+    "name": "Finn Allen",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Powerful striker of pace, especially down the ground and through the leg side.",
+    "weaknesses": "Less assured against quality spin gripping the surface through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Generic pace-lover plan: bowl spin through the middle with the field back and force the risk against the turn."
+    }
+  },
+  {
+    "playerId": "kkr_03",
+    "name": "Rachin Ravindra",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "kkr_x91",
+    "name": "Akash Deep",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "kkr_x92",
+    "name": "Harshit Rana",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "kkr_10",
+    "name": "Ramandeep Singh",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "kkr_11",
+    "name": "Angkrish Raghuvanshi",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "kkr_12",
+    "name": "Vaibhav Arora",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "kkr_13",
+    "name": "Ajinkya Rahane",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "kkr_14",
+    "name": "Rovman Powell",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "kkr_15",
+    "name": "Manish Pandey",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "kkr_16",
+    "name": "Umran Malik",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "kkr_17",
+    "name": "Anukul Roy",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "kkr_18",
+    "name": "Tejasvi Singh",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "kkr_19",
+    "name": "Kartik Tyagi",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "kkr_20",
+    "name": "Prashant Solanki",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "kkr_21",
+    "name": "Rahul Tripathi",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "kkr_22",
+    "name": "Tim Seifert",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Powerful striker of pace, especially down the ground and through the leg side.",
+    "weaknesses": "Less assured against quality spin gripping the surface through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Generic pace-lover plan: bowl spin through the middle with the field back and force the risk against the turn."
+    }
+  },
+  {
+    "playerId": "kkr_24",
+    "name": "Sarthak Ranjan",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "kkr_25",
+    "name": "Daksh Kamra",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "gt_09",
+    "name": "Shahrukh Khan",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "gt_11",
+    "name": "Glenn Phillips",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "gt_12",
+    "name": "Sai Kishore",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "gt_13",
+    "name": "Mohd. Arshad Khan",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "gt_14",
+    "name": "Gurnoor Singh Brar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "gt_15",
+    "name": "Ishant Sharma",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "gt_16",
+    "name": "Jayant Yadav",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "gt_17",
+    "name": "Kumar Kushagra",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "gt_18",
+    "name": "Anuj Rawat",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "gt_19",
+    "name": "Nishant Sindhu",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "gt_20",
+    "name": "Manav Suthar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "gt_21",
+    "name": "Ashok Sharma",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "gt_x90",
+    "name": "T Banton",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "gt_x91",
+    "name": "Y Prithvi Raj",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "gt_25",
+    "name": "Luke Wood",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "srh_x90",
+    "name": "Shivam Mavi",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "srh_10",
+    "name": "Eshan Malinga",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "srh_11",
+    "name": "Jaydev Unadkat",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "srh_x91",
+    "name": "BA Carse",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "srh_13",
+    "name": "Kamindu Mendis",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Economical spinner who builds pressure and picks up wickets through the middle overs.",
+    "weaknesses": "Can be milked for singles by patient batters using their feet; hittable when the length drifts.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "MILK_DONT_SLOG",
+      "description": "Generic spinner plan: rotate strike and use your feet rather than slogging against the turn."
+    }
+  },
+  {
+    "playerId": "srh_14",
+    "name": "Zeeshan Ansari",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "srh_15",
+    "name": "Aniket Verma",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "srh_16",
+    "name": "Harsh Dubey",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "srh_17",
+    "name": "Smaran Ravichandran",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "srh_18",
+    "name": "Shivang Kumar",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "srh_19",
+    "name": "Salil Arora",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "srh_20",
+    "name": "Sakib Hussain",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "srh_21",
+    "name": "Onkar Tarmale",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "srh_22",
+    "name": "Amit Kumar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "srh_23",
+    "name": "Praful Hinge",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "srh_24",
+    "name": "Krains Fuletra",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "srh_x92",
+    "name": "J Edwards",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_02",
+    "name": "Prithvi Shaw",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Powerful striker of pace, especially down the ground and through the leg side.",
+    "weaknesses": "Less assured against quality spin gripping the surface through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Generic pace-lover plan: bowl spin through the middle with the field back and force the risk against the turn."
+    }
+  },
+  {
+    "playerId": "dc_08",
+    "name": "Tristan Stubbs",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "dc_09",
+    "name": "Mukesh Kumar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "dc_10",
+    "name": "Nitish Rana",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_11",
+    "name": "Abishek Porel",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "dc_12",
+    "name": "Ashutosh Sharma",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_13",
+    "name": "Sameer Rizvi",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "dc_14",
+    "name": "Dushmantha Chameera",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "dc_15",
+    "name": "Vipraj Nigam",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_16",
+    "name": "Karun Nair",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "dc_17",
+    "name": "Madhav Tiwari",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_18",
+    "name": "Tripurana Vijay",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_19",
+    "name": "Ajay Mandal",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "dc_22",
+    "name": "Pathum Nissanka",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "dc_23",
+    "name": "Kyle Jamieson",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "dc_24",
+    "name": "Lungisani Ngidi",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "dc_25",
+    "name": "Sahil Parakh",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "pbks_06",
+    "name": "Shashank Singh",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "pbks_07",
+    "name": "Nehal Wadhera",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "pbks_08",
+    "name": "Prabhsimran Singh",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "pbks_09",
+    "name": "Priyansh Arya",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "pbks_10",
+    "name": "Mitch Owen",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "pbks_11",
+    "name": "Azmatullah Omarzai",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "pbks_13",
+    "name": "Vyshak Vijaykumar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "pbks_14",
+    "name": "Yash Thakur",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "pbks_15",
+    "name": "Harpreet Brar",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "pbks_16",
+    "name": "Vishnu Vinod",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "pbks_17",
+    "name": "Xavier Bartlett",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "pbks_18",
+    "name": "Pyla Avinash",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "pbks_x91",
+    "name": "Harnoor Pannu",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "pbks_20",
+    "name": "Suryansh Shedge",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "pbks_21",
+    "name": "Musheer Khan",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "pbks_22",
+    "name": "Ben Dwarshuis",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "pbks_23",
+    "name": "Pravin Dubey",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "pbks_24",
+    "name": "Cooper Connolly",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "pbks_25",
+    "name": "Vishal Nishad",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "rr_08",
+    "name": "Tushar Deshpande",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "rr_10",
+    "name": "Nandre Burger",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rr_12",
+    "name": "Kwena Maphaka",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rr_14",
+    "name": "Donovan Ferreira",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "rr_15",
+    "name": "Shubham Dubey",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "rr_16",
+    "name": "Yudhvir Singh Charak",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "rr_17",
+    "name": "Lhuan-dre Pretorious",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "rr_18",
+    "name": "Sushant Mishra",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Deceptive mystery spinner with variations that are hard to read from the hand.",
+    "weaknesses": "Can be milked when played off the pitch; his length drifts under sustained attack.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "DEFEND_MYSTERY_SPIN",
+      "description": "Generic mystery-spin plan: play him off the pitch, rotate strike and refuse the big shot."
+    }
+  },
+  {
+    "playerId": "rr_19",
+    "name": "Yash Raj Punja",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rr_20",
+    "name": "Vignesh Puthur",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rr_21",
+    "name": "Adam Milne",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "rr_22",
+    "name": "Kuldeep Sen",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "rr_23",
+    "name": "Aman Rao Perala",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "rr_x91",
+    "name": "Ravi Singh",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "rr_25",
+    "name": "Brijesh Sharma",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "lsg_x90",
+    "name": "PWH de Silva",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "lsg_07",
+    "name": "Avesh Khan",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "lsg_08",
+    "name": "Abdul Samad",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "lsg_09",
+    "name": "Ayush Badoni",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "lsg_10",
+    "name": "Mohsin Khan",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "lsg_12",
+    "name": "Shahbaz Ahamad",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "lsg_14",
+    "name": "Matthew Breetzke",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Powerful striker of pace, especially down the ground and through the leg side.",
+    "weaknesses": "Less assured against quality spin gripping the surface through the middle overs.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SPIN_CHOKE",
+      "description": "Generic pace-lover plan: bowl spin through the middle with the field back and force the risk against the turn."
+    }
+  },
+  {
+    "playerId": "lsg_15",
+    "name": "M. Siddharth",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "lsg_16",
+    "name": "Akash Singh",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "lsg_17",
+    "name": "Arjun Tendulkar",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "lsg_18",
+    "name": "Arshin Kulkarni",
+    "role": "AR",
+    "profileType": "ARCHETYPE",
+    "strengths": "Aggressive middle-order striker who scores freely against spin and hits pace on the up.",
+    "weaknesses": "Hurried by genuine short-of-a-length pace banged into the body before he is set.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "HARD_LENGTH_PACE",
+      "description": "Generic aggressor plan: attack with hard-length pace into the body and cramp him for room; keep spin away."
+    }
+  },
+  {
+    "playerId": "lsg_19",
+    "name": "Prince Yadav",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Skilful variation bowler who bowls to clear plans in the back overs.",
+    "weaknesses": "Medium pace and readable lengths make him hittable in his weaker phase.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "TARGET_WEAK_PHASE",
+      "description": "Generic variation-bowler plan: get set, read the slower ball and attack his hittable phase."
+    }
+  },
+  {
+    "playerId": "lsg_20",
+    "name": "Digvesh Singh",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "New-ball seamer who moves it and hunts early wickets in the powerplay.",
+    "weaknesses": "Threat drops once the ball is old; hittable in the middle and death on flat decks.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "SEE_OFF_NEW_BALL",
+      "description": "Generic new-ball plan: respect the moving new ball for a couple of overs, then attack once it is old."
+    }
+  },
+  {
+    "playerId": "lsg_21",
+    "name": "Himmat Singh",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "lsg_x91",
+    "name": "MD Choudhary",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Positive top-order stroke-maker who scores square of the wicket and down the ground when given width or length.",
+    "weaknesses": "Can be drawn into the drive and tied down by disciplined away-seam on a fourth-stump line early.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "FOURTH_STUMP_PACE",
+      "description": "Generic top-order plan: deny width, attack the fourth stump with away-seam and build scoreboard pressure before he is set."
+    }
+  },
+  {
+    "playerId": "lsg_23",
+    "name": "Naman Tiwari",
+    "role": "BOWL",
+    "profileType": "ARCHETYPE",
+    "strengths": "Genuinely quick bowler who bangs a hard length and hurries batters with raw pace.",
+    "weaknesses": "Expensive when he sprays it wide or short; his pace can be used against him.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "ATTACK_WHEN_WIDE",
+      "description": "Generic express-pace plan: ride the pace and punish anything wide or over-pitched."
+    }
+  },
+  {
+    "playerId": "lsg_24",
+    "name": "Josh Inglis",
+    "role": "WK",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  },
+  {
+    "playerId": "lsg_25",
+    "name": "Akshat Raghuwanshi",
+    "role": "BAT",
+    "profileType": "ARCHETYPE",
+    "strengths": "Lower-order power hitter who clears the ropes against pace in the death overs.",
+    "weaknesses": "Can be tied down early and denied by wide yorkers and cramped lines at the death.",
+    "oppositionPlan": {
+      "engineTacticTrigger": "WIDE_YORKERS",
+      "description": "Generic finisher plan: spin on arrival to keep him quiet, then wide yorkers outside off at the death."
+    }
+  }
+]

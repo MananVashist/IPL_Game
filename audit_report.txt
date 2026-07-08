@@ -1,0 +1,291 @@
+
+====================================================================================================
+  A. IN HTML BUT MISSING FROM DATA.JS
+====================================================================================================
+  [CSK] 'Akash Madhwal' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [CSK] 'Aman Khan' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [CSK] 'Anshul Kamboj' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [CSK] 'Dian Forrester' | role=All-Rounder | overseas=True  ->  NOT in Data.js
+  [CSK] 'Kuldip Yadav' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [CSK] 'Macneil Noronha' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [CSK] 'Matthew William Short' | role=All-Rounder | overseas=True  ->  NOT in Data.js
+  [CSK] 'Prashant Veer' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [CSK] 'Sarfaraz Khan' | role=Batter | overseas=False  ->  NOT in Data.js
+  [CSK] 'Spencer Johnson' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [CSK] 'Zak Foulkes' | role=All-Rounder | overseas=True  ->  NOT in Data.js
+  [DC] 'Ajay Mandal' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [DC] 'David Miller' | role=Batter | overseas=True  ->  NOT in Data.js
+  [DC] 'Kuldeep Yadav' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [DC] 'Kyle Jamieson' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [DC] 'Lungisani Ngidi' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [DC] 'Nitish Rana' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [DC] 'Pathum Nissanka' | role=Batter | overseas=True  ->  NOT in Data.js
+  [DC] 'Prithvi Shaw' | role=Batter | overseas=False  ->  NOT in Data.js
+  [DC] 'Rehan Ahmed' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [GT] 'Ashok Sharma' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [GT] 'Connor Esterhuizen' | role=Batter | overseas=True  ->  NOT in Data.js
+  [GT] 'Ishant Sharma' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [GT] 'Kulwant Khejroliya' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [GT] 'Luke Wood' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [KKR] 'Blessing Muzarabani' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [KKR] 'Daksh Kamra' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [KKR] 'Luvnith Sisodia' | role=WK-Batter | overseas=False  ->  NOT in Data.js
+  [KKR] 'Navdeep Saini' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [KKR] 'Prashant Solanki' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [KKR] 'Rachin Ravindra' | role=All-Rounder | overseas=True  ->  NOT in Data.js
+  [KKR] 'Rahul Tripathi' | role=Batter | overseas=False  ->  NOT in Data.js
+  [KKR] 'Sarthak Ranjan' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [KKR] 'Tim Seifert' | role=WK-Batter | overseas=True  ->  NOT in Data.js
+  [KKR] 'Varun Chakaravarthy' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [LSG] 'Akshat Raghuwanshi' | role=Batter | overseas=False  ->  NOT in Data.js
+  [LSG] 'Anrich Nortje' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [LSG] 'George Linde' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [LSG] 'M. Siddharth' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [LSG] 'Matthew Breetzke' | role=Batter | overseas=True  ->  NOT in Data.js
+  [LSG] 'Naman Tiwari' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [LSG] 'Rishabh Pant' | role=WK-Batter | overseas=False  ->  NOT in Data.js
+  [LSG] 'Shahbaz Ahamad' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [MI] 'Ashwani Kumar' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [MI] 'Deepak Chahar' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [MI] 'Keshav Maharaj' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [MI] 'Krish Bhagat' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [MI] 'Mahipal Lomror' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [MI] 'Mayank Markande' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [MI] 'Mayank Rawat' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [MI] 'Mohammad Izhar' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [MI] 'Quinton de Kock' | role=WK-Batter | overseas=True  ->  NOT in Data.js
+  [MI] 'Ruchit Ahir' | role=WK-Batter | overseas=False  ->  NOT in Data.js
+  [PBKS] 'Ben Dwarshuis' | role=All-Rounder | overseas=True  ->  NOT in Data.js
+  [PBKS] 'Harnoor Pannu' | role=Batter | overseas=False  ->  NOT in Data.js
+  [PBKS] 'Mitch Owen' | role=All-Rounder | overseas=True  ->  NOT in Data.js
+  [PBKS] 'Nehal Wadhera' | role=Batter | overseas=False  ->  NOT in Data.js
+  [PBKS] 'Vishal Nishad' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [PBKS] 'Vyshak Vijaykumar' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [PBKS] 'Xavier Bartlett' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [PBKS] 'Yash Thakur' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [RCB] 'Jordan Cox' | role=WK-Batter | overseas=True  ->  NOT in Data.js
+  [RCB] 'Kanishk Chouhan' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RCB] 'Mangesh Yadav' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RCB] 'Rasikh Dar' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [RCB] 'Richard Gleeson' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [RCB] 'Satvik Deswal' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RCB] 'Venkatesh Iyer' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RCB] 'Vicky Ostwal' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RCB] 'Vihaan Malhotra' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RR] 'Adam Milne' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [RR] 'Aman Rao Perala' | role=Batter | overseas=False  ->  NOT in Data.js
+  [RR] 'Donovan Ferreira' | role=WK-Batter | overseas=True  ->  NOT in Data.js
+  [RR] 'Emanjot Chahal' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [RR] 'Kuldeep Sen' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [RR] 'Lhuan-dre Pretorious' | role=WK-Batter | overseas=True  ->  NOT in Data.js
+  [RR] 'Sushant Mishra' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [RR] 'Vaibhav Sooryavanshi' | role=Batter | overseas=False  ->  NOT in Data.js
+  [RR] 'Vignesh Puthur' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [SRH] 'Dilshan Madushanka' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [SRH] 'Gerald Coetzee' | role=Bowler | overseas=True  ->  NOT in Data.js
+  [SRH] 'Harsh Dubey' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [SRH] 'Krains Fuletra' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [SRH] 'Onkar Tarmale' | role=Bowler | overseas=False  ->  NOT in Data.js
+  [SRH] 'R.S Ambrish' | role=All-Rounder | overseas=False  ->  NOT in Data.js
+  [SRH] 'Salil Arora' | role=WK-Batter | overseas=False  ->  NOT in Data.js
+  [SRH] 'Smaran Ravichandran' | role=Batter | overseas=False  ->  NOT in Data.js
+  [SRH] 'Zeeshan Ansari' | role=Bowler | overseas=False  ->  NOT in Data.js
+
+====================================================================================================
+  B. IN DATA.JS BUT NOT FOUND IN ANY HTML (ghost / wrong team)
+====================================================================================================
+  [CSK] id=csk10 'Jamie Overton'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk11 'Daryl Mitchell'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk12 'Nathan Ellis'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk14 'Maheesh Theekshana'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk17 'Ramakrishna Ghosh'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk18 'Kamlesh Nagarkoti'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk19 'Ayush Mhatre'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk23 'Khaleel Ahmed'  ->  not in CSK.html or any other HTML
+  [CSK] id=csk5 'Devon Conway'  ->  not in CSK.html or any other HTML
+  [DC] id=dc12 'Faf du Plessis'  ->  not in DC.html or any other HTML
+  [DC] id=dc19 'Darshan Nalkande'  ->  not in DC.html or any other HTML
+  [DC] id=dc24 'Lungi Ngidi (DC)'  ->  not in DC.html or any other HTML
+  [DC] id=dc7 'Jake Fraser-McGurk'  ->  not in DC.html or any other HTML
+  [DC] id=dc8 'Harry Brook'  ->  not in DC.html or any other HTML
+  [KKR] id=kkr12 'Moeen Ali'  ->  not in KKR.html or any other HTML
+  [KKR] id=kkr21 'Tejasvi Dahiya'  ->  not in KKR.html or any other HTML
+  [KKR] id=kkr3 'Varun Chakravarthy'  ->  not in KKR.html or any other HTML
+  [KKR] id=kkr5 'Matheesha Pathirana'  ->  not in KKR.html or any other HTML
+  [KKR] id=kkr6 'Harshit Rana'  ->  not in KKR.html or any other HTML
+  [LSG] id=lsg10 'Shahbaz Ahmed'  ->  not in LSG.html or any other HTML
+  [LSG] id=lsg12 'Shamar Joseph'  ->  not in LSG.html or any other HTML
+  [LSG] id=lsg13 'Matthew Short'  ->  not in LSG.html or any other HTML
+  [LSG] id=lsg17 'Himanshu Sharma'  ->  not in LSG.html or any other HTML
+  [MI] id=mi12 'Mitchell Santner'  ->  not in MI.html or any other HTML
+  [MI] id=mi21 'Akash Maharaj Singh'  ->  not in MI.html or any other HTML
+  [PBKS] id=pbks11 'Vijaykumar Vyshak'  ->  not in PBKS.html or any other HTML
+  [PBKS] id=pbks14 'Aaron Hardie'  ->  not in PBKS.html or any other HTML
+  [PBKS] id=pbks5 'Glenn Maxwell'  ->  not in PBKS.html or any other HTML
+  [RCB] id=rcb11 'Lungi Ngidi'  ->  not in RCB.html or any other HTML
+  [RCB] id=rcb12 'Nuwan Thushara'  ->  not in RCB.html or any other HTML
+  [RCB] id=rcb14 'Rasikh Salam'  ->  not in RCB.html or any other HTML
+  [RCB] id=rcb17 'Abhinav Manohar'  ->  not in RCB.html or any other HTML
+  [RCB] id=rcb19 'Manoj Bhandage'  ->  not in RCB.html or any other HTML
+  [RR] id=rr10 'Fazalhaq Farooqi'  ->  not in RR.html or any other HTML
+  [RR] id=rr11 'Wanindu Hasaranga'  ->  not in RR.html or any other HTML
+  [RR] id=rr14 'Vaibhav Suryavanshi'  ->  not in RR.html or any other HTML
+  [RR] id=rr17 'Kumar Kartikeya'  ->  not in RR.html or any other HTML
+  [RR] id=rr18 'Kunal Rathore'  ->  not in RR.html or any other HTML
+  [SRH] id=srh12 'Brydon Carse'  ->  not in SRH.html or any other HTML
+  [SRH] id=srh14 'Atharva Taide'  ->  not in SRH.html or any other HTML
+  [SRH] id=srh17 'Simarjeet Singh'  ->  not in SRH.html or any other HTML
+  [SRH] id=srh18 'Sachin Baby'  ->  not in SRH.html or any other HTML
+  [SRH] id=srh20 'R Smaran'  ->  not in SRH.html or any other HTML
+  [SRH] id=srh9 'Adam Zampa'  ->  not in SRH.html or any other HTML
+
+====================================================================================================
+  C. OVERSEAS FLAG MISMATCH (Data.js vs HTML)
+====================================================================================================
+  [DC] id=dc23 'Auqib Nabi'  ->  Data.js overseas=True  HTML overseas=False  FIX: set False
+
+====================================================================================================
+  D. NAME SPELLING MISMATCH (same last name, different spelling)
+====================================================================================================
+  [CSK] HTML='Rahul Chahar'  Data.js='Deepak Chahar'  ->  HTML is ground truth
+  [RCB] HTML='Abhinandan Singh'  Data.js='Swapnil Singh'  ->  HTML is ground truth
+  [MI] HTML='Surya Kumar Yadav'  Data.js='Suryakumar Yadav'  ->  HTML is ground truth
+  [MI] HTML='N. Tilak Varma'  Data.js='Tilak Varma'  ->  HTML is ground truth
+  [KKR] HTML='Tejasvi Singh'  Data.js='Rinku Singh'  ->  HTML is ground truth
+  [GT] HTML='Mohd. Arshad Khan'  Data.js='Shahrukh Khan'  ->  HTML is ground truth
+  [GT] HTML='Sai Kishore'  Data.js='R Sai Kishore'  ->  HTML is ground truth
+  [SRH] HTML='Amit Kumar'  Data.js='Shivang Kumar'  ->  HTML is ground truth
+  [DC] HTML='T. Natarajan'  Data.js='T Natarajan'  ->  HTML is ground truth
+  [LSG] HTML='Himmat Singh'  Data.js='Digvesh Singh'  ->  HTML is ground truth
+  [LSG] HTML='Mohammad Shami'  Data.js='Mohammed Shami'  ->  HTML is ground truth
+  [LSG] HTML='Akash Singh'  Data.js='Digvesh Singh'  ->  HTML is ground truth
+  [DC] HTML='Ashutosh Sharma'  Data.js='Mohit Sharma'  ->  HTML is ground truth
+  [GT] HTML='Mohd. Arshad Khan'  Data.js='Arshad Khan'  ->  HTML is ground truth
+
+====================================================================================================
+  E. MISSING PLAYER IMAGES (no file in public/players/)
+====================================================================================================
+  Total missing: 53
+  Squad players missing image: 33
+  [CSK] id=csk10 'Jamie Overton'  ->  expected: public/players/jamie-overton.png
+  [CSK] id=csk5 'Devon Conway'  ->  expected: public/players/devon-conway.png
+  [CSK] id=csk12 'Nathan Ellis'  ->  expected: public/players/nathan-ellis.png
+  [CSK] id=csk14 'Maheesh Theekshana'  ->  expected: public/players/maheesh-theekshana.png
+  [CSK] id=csk17 'Ramakrishna Ghosh'  ->  expected: public/players/ramakrishna-ghosh.png
+  [CSK] id=csk18 'Kamlesh Nagarkoti'  ->  expected: public/players/kamlesh-nagarkoti.png
+  [CSK] id=csk19 'Ayush Mhatre'  ->  expected: public/players/ayush-mhatre.png
+  [CSK] id=csk23 'Khaleel Ahmed'  ->  expected: public/players/khaleel-ahmed.png
+  [DC] id=dc12 'Faf du Plessis'  ->  expected: public/players/faf-du-plessis.png
+  [DC] id=dc24 'Lungi Ngidi (DC)'  ->  expected: public/players/lungi-ngidi-(dc).png
+  [DC] id=dc7 'Jake Fraser-McGurk'  ->  expected: public/players/jake-fraser-mcgurk.png
+  [DC] id=dc8 'Harry Brook'  ->  expected: public/players/harry-brook.png
+  [DC] id=dc19 'Darshan Nalkande'  ->  expected: public/players/darshan-nalkande.png
+  [KKR] id=kkr21 'Tejasvi Dahiya'  ->  expected: public/players/tejasvi-dahiya.png
+  [KKR] id=kkr5 'Matheesha Pathirana'  ->  expected: public/players/matheesha-pathirana.png
+  [KKR] id=kkr12 'Moeen Ali'  ->  expected: public/players/moeen-ali.png
+  [KKR] id=kkr6 'Harshit Rana'  ->  expected: public/players/harshit-rana.png
+  [LSG] id=lsg12 'Shamar Joseph'  ->  expected: public/players/shamar-joseph.png
+  [PBKS] id=pbks5 'Glenn Maxwell'  ->  expected: public/players/glenn-maxwell.png
+  [PBKS] id=pbks14 'Aaron Hardie'  ->  expected: public/players/aaron-hardie.png
+  [RCB] id=rcb14 'Rasikh Salam'  ->  expected: public/players/rasikh-salam.png
+  [RCB] id=rcb12 'Nuwan Thushara'  ->  expected: public/players/nuwan-thushara.png
+  [RCB] id=rcb17 'Abhinav Manohar'  ->  expected: public/players/abhinav-manohar.png
+  [RCB] id=rcb19 'Manoj Bhandage'  ->  expected: public/players/manoj-bhandage.png
+  [RR] id=rr10 'Fazalhaq Farooqi'  ->  expected: public/players/fazalhaq-farooqi.png
+  [RR] id=rr11 'Wanindu Hasaranga'  ->  expected: public/players/wanindu-hasaranga.png
+  [RR] id=rr17 'Kumar Kartikeya'  ->  expected: public/players/kumar-kartikeya.png
+  [RR] id=rr18 'Kunal Rathore'  ->  expected: public/players/kunal-rathore.png
+  [SRH] id=srh20 'R Smaran'  ->  expected: public/players/r-smaran.png
+  [SRH] id=srh9 'Adam Zampa'  ->  expected: public/players/adam-zampa.png
+  [SRH] id=srh12 'Brydon Carse'  ->  expected: public/players/brydon-carse.png
+  [SRH] id=srh14 'Atharva Taide'  ->  expected: public/players/atharva-taide.png
+  [SRH] id=srh18 'Sachin Baby'  ->  expected: public/players/sachin-baby.png
+  Free agent images missing: 20 (lower priority)
+
+====================================================================================================
+  F. SUSPICIOUS STATS MATCHES (batter matched to bowler stats or vice versa)
+====================================================================================================
+  [RCB] id=rcb7 'Jitesh Sharma' matched to stats 'Brijesh Sharma' -> 2r/14w -> BATTER got BOWLER stats
+  [KKR] id=kkr2 'Rinku Singh' matched to stats 'Arshdeep Singh' -> 1r/14w -> BATTER got BOWLER stats
+  [KKR] id=kkr7 'Ramandeep Singh' matched to stats 'Arshdeep Singh' -> 1r/14w -> BATTER got BOWLER stats
+
+====================================================================================================
+  H. SALARY MISMATCHES (Data.js vs auction_price.txt, diff > 0.5 Cr)
+====================================================================================================
+  [PBKS] id=pbks4 'Yuzvendra Chahal'  Data.js=₹6.00Cr  Auction=₹18.00Cr  diff=+12.00Cr
+  [RR] id=rr8 'Jofra Archer'  Data.js=₹3.00Cr  Auction=₹12.50Cr  diff=+9.50Cr
+  [RCB] id=rcb10 'Bhuvneshwar Kumar'  Data.js=₹2.00Cr  Auction=₹10.75Cr  diff=+8.75Cr
+  [SRH] id=srh7 'Ishan Kishan'  Data.js=₹2.60Cr  Auction=₹11.25Cr  diff=+8.65Cr
+  [DC] id=dc10 'T Natarajan'  Data.js=₹2.60Cr  Auction=₹10.75Cr  diff=+8.15Cr
+  [DC] id=dc23 'Auqib Nabi'  Data.js=₹0.30Cr  Auction=₹8.40Cr  diff=+8.10Cr
+  [MI] id=mi6 'Trent Boult'  Data.js=₹4.50Cr  Auction=₹12.50Cr  diff=+8.00Cr
+  [CSK] id=csk8 'Noor Ahmad'  Data.js=₹2.60Cr  Auction=₹10.00Cr  diff=+7.40Cr
+  [RCB] id=rcb5 'Josh Hazlewood'  Data.js=₹5.20Cr  Auction=₹12.50Cr  diff=+7.30Cr
+  [DC] id=dc5 'Mitchell Starc'  Data.js=₹4.80Cr  Auction=₹11.75Cr  diff=+6.95Cr
+  [LSG] id=lsg20 'Josh Inglis'  Data.js=₹2.00Cr  Auction=₹8.60Cr  diff=+6.60Cr
+  [DC] id=dc11 'Mukesh Kumar'  Data.js=₹2.00Cr  Auction=₹8.00Cr  diff=+6.00Cr
+  [SRH] id=srh8 'Harshal Patel'  Data.js=₹2.40Cr  Auction=₹8.00Cr  diff=+5.60Cr
+  [PBKS] id=pbks10 'Marco Jansen'  Data.js=₹1.80Cr  Auction=₹7.00Cr  diff=+5.20Cr
+  [RCB] id=rcb14 'Rasikh Salam'  Data.js=₹1.40Cr  Auction=₹6.00Cr  diff=+4.60Cr
+  [CSK] id=csk23 'Khaleel Ahmed'  Data.js=₹0.30Cr  Auction=₹4.80Cr  diff=+4.50Cr
+  [GT] id=gt20 'Jason Holder'  Data.js=₹2.50Cr  Auction=₹7.00Cr  diff=+4.50Cr
+  [MI] id=mi13 'Naman Dhir'  Data.js=₹1.20Cr  Auction=₹5.25Cr  diff=+4.05Cr
+  [MI] id=mi14 'Allah Ghazanfar'  Data.js=₹1.00Cr  Auction=₹4.80Cr  diff=+3.80Cr
+  [RR] id=rr5 'Ravi Bishnoi'  Data.js=₹11.00Cr  Auction=₹7.20Cr  diff=-3.80Cr
+  [RR] id=rr9 'Tushar Deshpande'  Data.js=₹2.80Cr  Auction=₹6.50Cr  diff=+3.70Cr
+  [LSG] id=lsg14 'Abdul Samad'  Data.js=₹0.50Cr  Auction=₹4.20Cr  diff=+3.70Cr
+  [PBKS] id=pbks17 'Priyansh Arya'  Data.js=₹0.30Cr  Auction=₹3.80Cr  diff=+3.50Cr
+  [CSK] id=csk9 'Deepak Chahar'  Data.js=₹1.75Cr  Auction=₹5.20Cr  diff=+3.45Cr
+  [DC] id=dc17 'Mohit Sharma'  Data.js=₹0.50Cr  Auction=₹3.80Cr  diff=+3.30Cr
+  [MI] id=mi9 'Will Jacks'  Data.js=₹2.40Cr  Auction=₹5.25Cr  diff=+2.85Cr
+  [KKR] id=kkr21 'Tejasvi Dahiya'  Data.js=₹0.30Cr  Auction=₹3.00Cr  diff=+2.70Cr
+  [DC] id=dc9 'Karun Nair'  Data.js=₹3.00Cr  Auction=₹0.50Cr  diff=-2.50Cr
+  [LSG] id=lsg21 'Mukul Choudhary'  Data.js=₹0.30Cr  Auction=₹2.60Cr  diff=+2.30Cr
+  [DC] id=dc13 'Ashutosh Sharma'  Data.js=₹1.50Cr  Auction=₹3.80Cr  diff=+2.30Cr
+  [RR] id=rr21 'Nandre Burger'  Data.js=₹1.50Cr  Auction=₹3.50Cr  diff=+2.00Cr
+  [GT] id=gt10 'Rahul Tewatia'  Data.js=₹2.00Cr  Auction=₹4.00Cr  diff=+2.00Cr
+  [CSK] id=csk21 'Dewald Brevis'  Data.js=₹0.30Cr  Auction=₹2.20Cr  diff=+1.90Cr
+  [CSK] id=csk25 'Gurjapneet Singh'  Data.js=₹0.30Cr  Auction=₹2.20Cr  diff=+1.90Cr
+  [PBKS] id=pbks20 'Cooper Connolly'  Data.js=₹1.50Cr  Auction=₹3.00Cr  diff=+1.50Cr
+  [PBKS] id=pbks12 'Musheer Khan'  Data.js=₹1.75Cr  Auction=₹0.30Cr  diff=-1.45Cr
+  [LSG] id=lsg10 'Shahbaz Ahmed'  Data.js=₹1.00Cr  Auction=₹2.40Cr  diff=+1.40Cr
+  [RCB] id=rcb15 'Devdutt Padikkal'  Data.js=₹0.80Cr  Auction=₹2.00Cr  diff=+1.20Cr
+  [MI] id=mi10 'Ryan Rickelton'  Data.js=₹2.00Cr  Auction=₹1.00Cr  diff=-1.00Cr
+  [MI] id=mi7 'Shardul Thakur'  Data.js=₹3.00Cr  Auction=₹2.00Cr  diff=-1.00Cr
+  [CSK] id=csk15 'Akeal Hosein'  Data.js=₹1.00Cr  Auction=₹2.00Cr  diff=+1.00Cr
+  [KKR] id=kkr11 'Angkrish Raghuvanshi'  Data.js=₹2.00Cr  Auction=₹3.00Cr  diff=+1.00Cr
+  [RCB] id=rcb20 'Jacob Duffy'  Data.js=₹1.20Cr  Auction=₹2.00Cr  diff=+0.80Cr
+  [GT] id=gt15 'Gurnoor Singh Brar'  Data.js=₹0.50Cr  Auction=₹1.30Cr  diff=+0.80Cr
+  [CSK] id=csk12 'Nathan Ellis'  Data.js=₹1.25Cr  Auction=₹2.00Cr  diff=+0.75Cr
+
+====================================================================================================
+  I. TEAM MISMATCHES (player ID says team X but HTML has them at team Y)
+====================================================================================================
+  id=csk7 'Rachin Ravindra'  Data.js team=CSK  HTML team=KKR  FIX: update id prefix or move player
+  id=csk13 'Rahul Tripathi'  Data.js team=CSK  HTML team=KKR  FIX: update id prefix or move player
+  id=kkr8 'Venkatesh Iyer'  Data.js team=KKR  HTML team=RCB  FIX: update id prefix or move player
+  id=kkr9 'Quinton de Kock'  Data.js team=KKR  HTML team=MI  FIX: update id prefix or move player
+  id=kkr10 'Anrich Nortje'  Data.js team=KKR  HTML team=LSG  FIX: update id prefix or move player
+  id=kkr15 'Spencer Johnson'  Data.js team=KKR  HTML team=CSK  FIX: update id prefix or move player
+  id=kkr20 'Mayank Markande'  Data.js team=KKR  HTML team=MI  FIX: update id prefix or move player
+  id=rr12 'Nitish Rana'  Data.js team=RR  HTML team=DC  FIX: update id prefix or move player
+  id=rr16 'Akash Madhwal'  Data.js team=RR  HTML team=CSK  FIX: update id prefix or move player
+  id=dc1 'Rishabh Pant'  Data.js team=DC  HTML team=LSG  FIX: update id prefix or move player
+  id=dc16 'Donovan Ferreira'  Data.js team=DC  HTML team=RR  FIX: update id prefix or move player
+  id=srh10 'Rahul Chahar'  Data.js team=SRH  HTML team=CSK  FIX: update id prefix or move player
+  id=lsg7 'David Miller'  Data.js team=LSG  HTML team=DC  FIX: update id prefix or move player
+  id=lsg15 'Yash Thakur'  Data.js team=LSG  HTML team=PBKS  FIX: update id prefix or move player
+
+====================================================================================================
+  SUMMARY
+====================================================================================================
+  Missing HTMLs                  : None
+  A. In HTML, missing Data.js    : 88
+  B. In Data.js, missing HTML    : 44
+  C. Overseas flag wrong         : 1
+  D. Name spelling mismatch      : 14
+  E. Missing images (squad)      : 33
+  F/G. Suspicious stat matches   : 3
+  H. Salary wrong by >0.5Cr      : 45
+  I. Wrong team in Data.js       : 14
+  TOTAL ISSUES                   : 262

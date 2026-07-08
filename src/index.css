@@ -1,0 +1,34 @@
+:root {
+  --bg-color: #138510; /* The requested deep grass green */
+  --surface: rgba(10, 30, 12, 0.85); /* Dark translucent panels */
+  --surface2: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.15);
+  --border2: rgba(255, 255, 255, 0.08);
+  --text: #ffffff;
+  --text2: #e0e0e0;
+  --text3: #a5d6a7;
+  --accent: #ffeb3b;
+  --gold: #ffd700;
+  --red: #ff5252;
+  --red-dim: rgba(255, 82, 82, 0.15);
+  --green: #69f0ae;
+  --green-dim: rgba(105, 240, 174, 0.15);
+  --blue: #4fc3f7;
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Enhances button typography against the green */
+.btn {
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
