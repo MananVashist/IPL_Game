@@ -599,7 +599,7 @@ export function JerseyHeroCard({ player, team, onRelease, released, onClick }) {
   );
 }
 
-export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, showWeaknesses, activeModeConfig, xi, onXIChange, brand, team }) => {
+export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, proceedLabel, showWeaknesses, activeModeConfig, xi, onXIChange, brand, team }) => {
   const kept    = squad.filter(p => !p.dropped);
   const osCount = kept.filter(p => p.overseas).length;
   // B3: aggregate weaknesses over the CURRENT XI when an XI is being planned,
@@ -677,10 +677,13 @@ export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, showW
           <button
             className="btn btn-primary btn-full"
             style={{ height: 56, fontSize: 16 }}
-            disabled={kept.length < 11 || kept.length > 25 || osCount > 8}
+            // The roster-validity gate only applies to the initial post-auction
+            // confirm — a mid-season "My Squad" revisit (proceedLabel set) is
+            // just navigating back, on a squad that was already validated.
+            disabled={!proceedLabel && (kept.length < 11 || kept.length > 25 || osCount > 8)}
             onClick={onProceed}
           >
-            Confirm Roster &amp; Generate Season Schedule
+            {proceedLabel || <>Confirm Roster &amp; Generate Season Schedule</>}
           </button>
         </div>
       )}

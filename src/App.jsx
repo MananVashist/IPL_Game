@@ -871,7 +871,7 @@ export default function App() {
   const instructions = {
     franchise:       "Select your franchise to command for the 2027 cycle.",
     preauction:      "Review your core roster. Release players to free up budget.",
-    squad:           "Auction complete. Review your final 25-man roster.",
+    squad:           (standings.length > 0 && schedule.length > 0) ? "My Squad" : "Auction complete. Review your final 25-man roster.",
     season:          `Campaign · Match ${(myStanding?.played || 0) + 1} of 14`,
     tactics:         `Match Day ${currentMatch?.id || ''} — vs ${currentMatch?.opponent || ''}`,
     live_match:      liveInningsNum === 1 ? "Innings 1 — Live" : "Innings 2 — Live",
@@ -981,28 +981,43 @@ export default function App() {
         </>
       )}
 
-      {/* ── POST-AUCTION SQUAD REVIEW ── */}
-      {phase === "squad" && (
+      {/* ── SQUAD REVIEW — post-auction (choose captain, confirm roster) AND the
+          mid-season "My Squad" revisit (captain locked, XI still editable as
+          the persisted default; see squadXI / D1 in context.md). Distinguished
+          by whether a season is already underway. ── */}
+      {phase === "squad" && (() => {
+        const midSeason = standings.length > 0 && schedule.length > 0;
+        return (
         <div className="screen">
-          <HelpBanner text="Auction complete. Review your final squad, choose your season captain, and set your XI before the season." />
-          {/* 6.7: set the captain for the ENTIRE season here (post-auction). */}
+          <HelpBanner text={midSeason
+            ? "Your squad and default Playing XI. Editing the XI here changes the default for future matches — this match's tactics screen can still override it per game."
+            : "Auction complete. Review your final squad, choose your season captain, and set your XI before the season."} />
+          {/* 6.7: set the captain for the ENTIRE season here (post-auction). Once
+              set it is locked — D2 / the tactics screen both depend on the
+              captain never changing mid-season, so re-selection is disabled. */}
           {(() => {
             const pickFrom = (squadXI.length ? squadXI.map(id => mySquad.find(p => p.id === id)).filter(Boolean) : [...mySquad].sort((a,b)=>b.rating-a.rating).slice(0,11));
             const capName = mySquad.find(p => p.id === seasonCaptain)?.name;
+            const captainLocked = !!seasonCaptain;
             return (
               <div className="card" style={{ margin: '0 0 16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
                   <div className="label" style={{ color: 'var(--gold)' }}>👑 Season Captain</div>
-                  <div style={{ fontSize: 12, color: seasonCaptain ? 'var(--brand)' : 'var(--text3)', fontWeight: 700 }}>{capName ? `Captain: ${capName}` : 'Not selected'}</div>
+                  <div style={{ fontSize: 12, color: seasonCaptain ? 'var(--brand)' : 'var(--text3)', fontWeight: 700 }}>
+                    {capName ? `Captain: ${capName}${captainLocked ? ' (locked for the season)' : ''}` : 'Not selected'}
+                  </div>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                   {pickFrom.map(p => {
                     const on = seasonCaptain === p.id;
                     return (
-                      <button key={p.id} onClick={() => setSeasonCaptain(p.id)}
-                        style={{ padding: '7px 12px', borderRadius: 8, cursor: 'pointer', fontSize: 12, fontWeight: 700,
+                      <button key={p.id}
+                        onClick={captainLocked ? undefined : () => setSeasonCaptain(p.id)}
+                        disabled={captainLocked && !on}
+                        title={captainLocked ? 'Captain is locked for the season' : undefined}
+                        style={{ padding: '7px 12px', borderRadius: 8, cursor: captainLocked ? 'default' : 'pointer', fontSize: 12, fontWeight: 700,
                           background: on ? 'var(--gold)' : 'var(--surface2)', color: on ? '#000' : 'var(--text2)',
-                          border: `1px solid ${on ? 'var(--gold)' : 'var(--border)'}` }}>
+                          border: `1px solid ${on ? 'var(--gold)' : 'var(--border)'}`, opacity: captainLocked && !on ? 0.4 : 1 }}>
                         {on ? '👑 ' : ''}{p.name}
                       </button>
                     );
@@ -1011,10 +1026,14 @@ export default function App() {
               </div>
             );
           })()}
-          <SquadDashboard squad={mySquad} team={myTeam} purse={purseRegistry[myTeam]} onProceed={initSeason} showWeaknesses
+          <SquadDashboard squad={mySquad} team={myTeam} purse={purseRegistry[myTeam]}
+            onProceed={midSeason ? () => setPhase("season") : initSeason}
+            proceedLabel={midSeason ? "← Back to Season" : undefined}
+            showWeaknesses
             xi={squadXI} onXIChange={setSquadXI} brand={TEAM_META[myTeam]?.color} />
         </div>
-      )}
+        );
+      })()}
 
       {/* ── SEASON DASHBOARD ── */}
       {phase === "season" && (
@@ -1035,6 +1054,17 @@ export default function App() {
                   onClick={handlePlayNextMatch}
                 >
                   🏏 PLAY MATCH {nextMatch.id}
+                </button>
+                {/* Once you leave the post-auction squad screen it was previously
+                    a dead end — no way to check fatigue/form or edit the XI
+                    default between matches. This reopens the same, already-
+                    tested SquadDashboard in place. */}
+                <button
+                  className="btn btn-secondary"
+                  style={{ height: 54, fontSize: 14, padding: "0 18px" }}
+                  onClick={() => setPhase("squad")}
+                >
+                  👤 MY SQUAD
                 </button>
                 <button
                   className="btn btn-secondary"
@@ -1154,7 +1184,7 @@ export default function App() {
       {/* ── MATCHDAY TACTICS ── */}
       {phase === "tactics" && (
         <div className="screen" style={{ maxWidth: "1400px" }}>
-          <HelpBanner text="Select your Playing XI and captain. Tactical preset affects the simulation — Aggressive pushes for boundaries but risks wickets, Defensive locks down the run rate, Balanced adapts to the match situation." />
+          <HelpBanner text="Set your Playing XI and batting order, then the toss. Assign a bowler to exploit a specific opposition batter in Matchups — the system suggests the biggest metric gap; you can accept it or pick your own." />
           <div style={{ marginBottom: 20 }}>
             <div className="display" style={{ fontSize: 36, fontWeight: 900 }}>MATCH DAY {currentMatch?.id}</div>
             <div style={{ fontSize: 14, color: "var(--text3)", marginTop: 4 }}>

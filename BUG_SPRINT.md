@@ -1,12 +1,91 @@
 # Bug Sprint — opened 2026-07-29
 
 Findings from the first `npm run qa` sweep (156 automated checks across 8
-suites) plus the manual pass that accompanied it.
+suites) plus the manual pass that accompanied it, and a second manual pass on
+2026-07-29 specifically auditing the Tactics screen and squad/roster
+navigability at the user's request.
 
-**Already fixed in this sprint: BUG-A … BUG-F** (bottom of the file).
-**Open: BUG-1 … BUG-8.**
+**Fixed — round 1:** BUG-A … BUG-F (bottom of the file).
+**Fixed — round 2 (2026-07-29, tactics/squad audit):** BUG-9, BUG-11.
+**Open:** BUG-1 … BUG-8, BUG-10.
 
 Priority is by user impact × blast radius, not by effort.
+
+## P1 — Tactics & squad navigation (round 2, 2026-07-29)
+
+### BUG-9 · No way back to your squad or XI between matches
+`src/App.jsx`
+
+The post-auction `SquadDashboard` (fatigue/form meters, XI editor, per-player
+strengths/weaknesses) was only ever mounted once, immediately after the
+auction. The season dashboard — where a player spends most of a campaign,
+across 14 matches — had no path back to it. Once match 1 kicked off, there was
+no way to check a player's fatigue or rework the batting order until the next
+season's auction. The report described this as "no ... my squad or playing
+xi."
+
+**Fixed:** a **👤 MY SQUAD** button on the season dashboard reopens the same,
+already-tested `SquadDashboard` in place, with an XI editor still wired to the
+persisted `squadXI` default (per D1/Q6 — match-day tactics remain a per-match
+override on top of it, unaffected). Two things had to be guarded so the reused
+screen didn't misbehave mid-season:
+- The captain button grid on that screen had **no lock guard at all** — a
+  second visit could have silently violated the D2 "captain set once,
+  never replaced" rule. Now disabled once `seasonCaptain` is set.
+- The roster-validity gate on the confirm button (`kept.length < 11 ...`) only
+  applies to the original post-auction confirm; the mid-season revisit gets a
+  `← Back to Season` label and skips it, since the squad was already validated.
+
+**Not fixed — needs a design decision, scoped as BUG-10 below:** browsing
+*other* teams' rosters, and any concept of "pool structure" once the auction
+has ended.
+
+### BUG-10 · No way to browse other franchises' rosters mid-season (open question)
+The only opposition visibility is the read-only sidebar on the tactics screen,
+scoped to that match's specific opponent only — there is no standings-linked
+"view their squad" for any other team, and nothing corresponding to "pool
+structure" once the auction pool has been consumed into 10 squads.
+
+This needs a design decision before building, per context.md PART 2's
+audit-first rule — open questions:
+- Read-only full roster (reuse `SquadDashboard`) or a lighter card list?
+- Reachable from every row of `PointsTableUI`, or only for the next opponent?
+- Does "pool structure" mean something distinct from "other teams' squads" —
+  e.g. a post-auction summary of which set each player was bought from? If so,
+  that data (`setCategory`) is discarded after the auction phase ends and
+  would need to be persisted onto the player record to survive into the season.
+
+### BUG-11 · The Tactics screen had drifted from the actual design
+`src/MatchComponents.jsx`, `src/App.jsx`
+
+Three concrete symptoms under the user's "tactics is outdated" report, all
+confirmed by grep and a live playthrough before fixing:
+
+1. **"Designated Target Bowler" was a dead field.** `targetBowler` was
+   captured into the tactics object on every confirm, but
+   `grep -n "targetBowler" src/MatchEngine.js src/App.jsx` returns nothing —
+   nothing downstream ever read it. It predates `MatchupPlanner` /
+   `matchupTargets`, which does the same job for real (confirmed wired via
+   `tactics?.matchupTargets?.find` in `resolveBall`, per the PART 4 marker).
+   Removed the field, its state, and its UI card entirely.
+2. **The captain was shown in three places on one screen**, for a value that's
+   immutable once set (D2): the gold © badge + "Captain ✓" pill in the Playing
+   XI panel (correct, and the actual source of truth), plus a full duplicate
+   "SEASON CAPTAIN" card in the middle column repeating the same name. The
+   duplicate card now only renders while no captain is set yet (the one case
+   it's actually needed, since roster confirmation doesn't require a captain
+   pick — see BUG-9's lock-guard fix for the same gap on the squad screen).
+3. **The instructional help banner described a removed feature.** It read
+   *"Tactical preset affects the simulation — Aggressive pushes for
+   boundaries..., Defensive locks down..., Balanced adapts..."* — but
+   context.md PART 7.4 records gameplan presets as **"PERMANENTLY REMOVED...
+   do not reintroduce."** No preset control exists anywhere on the screen;
+   the banner was describing a UI that hasn't existed for a while. Rewritten
+   to describe what's actually there — XI, toss, and the matchup system.
+
+All three verified live end-to-end (mobile + desktop) after the fix: XI
+selection → toss → match sim still completes with `targetBowler` gone from the
+tactics object.
 
 ---
 
@@ -202,6 +281,7 @@ BUG-2  ┘
 BUG-6  ── one script re-run once the pool data is settled
 BUG-5  ── independent, small
 BUG-8  ── independent, small
+BUG-10 ── independent; needs the open questions above answered before building
 ```
 
 BUG-1 first: until the generator is fixed, any attempt to fix BUG-2/4/7 through

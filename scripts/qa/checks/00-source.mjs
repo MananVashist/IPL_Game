@@ -21,6 +21,11 @@ const MARKERS = [
   { file: "src/App.jsx",               must: ["Math.max(0,"],             why: "A1 purse guards in the SOLD handler" },
   { file: "src/MatchComponents.jsx",   must: ["TossDecisionOverlay", "deriveTossRecos"], why: "D3 toss overlay" },
   { file: "src/MatchComponents.jsx",   must: ["generateMidInningsInsights", "generateChaseInsights"], why: "E5 timeout insights" },
+  // Bug sprint 2026-07-29 (round 2): the tactics screen had drifted from the
+  // rest of the design without anyone deleting the leftovers.
+  { file: "src/MatchComponents.jsx",   mustNot: ["targetBowler", "Designated Target Bowler"], why: "the Target Bowler field was never read by MatchEngine.js — a dead control that looked like a real tactic. MatchupPlanner/matchupTargets is the real, engine-wired mechanism" },
+  { file: "src/App.jsx",               mustNot: ["Aggressive pushes for boundaries"], why: "the tactics help banner described the Aggressive/Defensive/Balanced preset system, which context.md PART 7.4 says was PERMANENTLY REMOVED — do not reintroduce" },
+  { file: "src/App.jsx",               must: ["MY SQUAD"],                     why: "the season dashboard was a dead end with no way back to squad/XI management between matches" },
 ];
 
 export const id = "00-SOURCE";

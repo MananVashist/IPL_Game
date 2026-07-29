@@ -521,7 +521,6 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
   // preserved for the whole season — no per-match replace. Source of truth is
   // seasonCaptain (App.jsx); it can only be set here when not yet chosen.
   const captain = seasonCaptain || null;
-  const [targetBowler, setTargetBowler] = useState(tactics?.targetBowler || null);
   const [impactPlayerId, setImpactPlayerId] = useState(tactics?.impactPlayerId || null);
   const [toss, setToss]               = useState(tactics?.toss || 'bat');
   const [matchupTargets, setMatchupTargets] = useState(tactics?.matchupTargets || []); // array of { batterId, bowlingType }
@@ -534,7 +533,6 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
   const oppRoleColors = { BAT: '#4CAF50', WK: '#9C27B0', AR: '#FF9800', BOWL: '#F44336' };
 
   const selectedPlayers = selectedIds.map(id => (squad || []).find(p => p.id === id)).filter(Boolean);
-  const bowlersInXI     = selectedPlayers.filter(p => p.role === 'BOWL' || p.role === 'AR');
   const wkInXI          = selectedPlayers.some(p => p.role === 'WK');
   const canConfirm      = selectedIds.length === 11 && wkInXI;
 
@@ -545,7 +543,7 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
       const w = r => r === 'BOWL' ? 0 : r === 'AR' ? 1 : 2;
       return w(ra) - w(rb);
     });
-    return { batXI: selectedIds, bowlXI: sortedBowl, toss, captain, targetBowler, impactPlayerId, matchupTargets, userBatsFirst, tossWon };
+    return { batXI: selectedIds, bowlXI: sortedBowl, toss, captain, impactPlayerId, matchupTargets, userBatsFirst, tossWon };
   };
 
   // Confirm: roll the toss now, show result + (if won) bat/bowl decision overlay
@@ -601,31 +599,18 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
           </div>
         </div>
 
-        {/* Captain — set ONCE for the season, then locked (no replace) */}
-        <div className="card" style={{ margin: 0 }}>
-          <div className="label" style={{ marginBottom: 8 }}>Season Captain</div>
-          {captain ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 800 }}>
-              <span style={{ fontSize: 14, color: 'var(--gold)' }}>©</span>
-              <span>{(squad || []).find(p => p.id === captain)?.name || '—'}</span>
-              <span style={{ fontSize: 10, color: 'var(--text3)', marginLeft: 'auto' }}>locked for the season</span>
-            </div>
-          ) : (
+        {/* Captain — nominate ONCE for the season here; once locked, the gold ©
+            badge on their row in the Playing XI panel is the single source of
+            truth, so this card steps aside rather than repeating it. */}
+        {!captain && (
+          <div className="card" style={{ margin: 0 }}>
+            <div className="label" style={{ marginBottom: 8 }}>Season Captain</div>
             <select value="" onChange={e => e.target.value && onSetCaptain?.(e.target.value)} disabled={!selectedIds.length} style={selectStyle}>
               <option value="">— Nominate (permanent) —</option>
               {selectedPlayers.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
-          )}
-        </div>
-
-        {/* Target Bowler */}
-        <div className="card" style={{ margin: 0 }}>
-          <div className="label" style={{ marginBottom: 8 }}>Designated Target Bowler</div>
-          <select value={targetBowler || ''} onChange={e => setTargetBowler(e.target.value || null)} disabled={!bowlersInXI.length} style={selectStyle}>
-            <option value="">— None —</option>
-            {bowlersInXI.map(p => <option key={p.id} value={p.id}>{p.name} (R{p.rating})</option>)}
-          </select>
-        </div>
+          </div>
+        )}
 
         {/* Matchups — our attack vs their batting (assignable) + their attack vs ours (scouting) */}
         <div className="card" style={{ margin: 0 }}>
