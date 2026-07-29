@@ -659,7 +659,7 @@ TossDecisionOverlay/deriveTossRecos/MatchupInstructionBuilder/generateMid+ChaseI
 | C6b | ✅ DONE | `overseasFeeCap:18` on mini config; `getAICeiling(...,overseasFeeCap)` caps AI overseas ceilings; `handleUserBid` blocks user overseas bids >₹18Cr in mini with a log note. Build OK. |
 | C7 | ✅ | handlePassPlayer (336-352) + handleSkipSet (355-364) real. |
 | C8 | ✅ | MAX_PER_SET=10 (452), overflow round suffix (459-463). |
-| C9 | ⬜ TODO (unblocked, next) | REAL IPL structure researched + confirmed (ESPN/myKhel, Nov 2025): Marquee **Set 1 (6) + Set 2 (6)** = 12 → capped by role **Batters → All-rounders → Wicketkeepers → Fast bowlers → Spinners** → uncapped by role → capped round-2 → accelerated. So MARQUEE = 2 SETS OF 6 (not one of 12) — no 10-cap conflict; blocker RESOLVED. New codes M1(6)/M2(6)/BA1/AL1/WK1/FA1/SP1/UBA1/UAL1/UWK1/UFA1/USP1 + round-2, all modes (Q7). Implementation is JS-only (auction assigns sets at runtime via getDynamicSetCategory App.jsx:472 + AUCTION_SETS EngineUtils + SET_ORDER App.jsx) — VERIFY nothing reads player.setCat directly, then Data.js regen likely NOT needed. |
+| C9 | ✅ DONE 2026-07-29 | Implemented in EngineUtils: `AUCTION_SETS`/`SET_ORDER` = M1(6)/M2(6) → BA1/AL1/WK1/FA1/SP1 → UBA1/UAL1/UWK1/UFA1/USP1 → round-2 overflow. New pool-level `assignAuctionSets(pool,{noMarquee})` owns marquee ranking (top 12 by rating, split 6+6 — pool-relative, so mega = top of the released), the 10-per-set cap with round overflow, and pool ordering; `lockPreAuction` now calls it instead of inlining the logic. Invented **overseas sets (OB1/OW1/OA1/OP1/OS1) removed** — overseas players sit inside the capped sets as in the real auction. Added `setDisplayName()` (names round-2 sets, no bare codes in the UI) and `compareBySet()`; AuctionComponents now imports set defs from EngineUtils (Data.js's stale AUCTION_SETS left alone — generated file). **No Data.js regen needed**: confirmed nothing reads `player.setCat`. Spin/pace split rewritten off metrics (see 🔁 note below). Verified live in-app (mini: capped batters→AR→WK→FA→SP, no marquee) + 25 automated invariants in `04-AUCTION`. | REAL IPL structure researched + confirmed (ESPN/myKhel, Nov 2025): Marquee **Set 1 (6) + Set 2 (6)** = 12 → capped by role **Batters → All-rounders → Wicketkeepers → Fast bowlers → Spinners** → uncapped by role → capped round-2 → accelerated. So MARQUEE = 2 SETS OF 6 (not one of 12) — no 10-cap conflict; blocker RESOLVED. New codes M1(6)/M2(6)/BA1/AL1/WK1/FA1/SP1/UBA1/UAL1/UWK1/UFA1/USP1 + round-2, all modes (Q7). Implementation is JS-only (auction assigns sets at runtime via getDynamicSetCategory App.jsx:472 + AUCTION_SETS EngineUtils + SET_ORDER App.jsx) — VERIFY nothing reads player.setCat directly, then Data.js regen likely NOT needed. |
 
 ## D — Pre-match screen (DEFERRED per PART 7.4 until tactics discussion)
 | ID | Status | Evidence |
@@ -700,12 +700,31 @@ Already-verified-working (audit, no change needed): C3, C4, C7, C8, E1-E6, F1-F4
 Scripts added: audit_purse.py, resync_squads.py, inject_2026_stats.py. Data.js backups:
 .bak (pre-resync), .bak2 (pre-stats). STATUS.md merged into this file (PART 8).
 
+## QA GATE (added 2026-07-29) — run before every push
+`npm run qa` (full, incl. a real-browser pass) / `npm run qa:fast`. 8 suites, ~156 checks:
+source-regression markers (mechanises PART 4), data+purse, assets, metrics (A4 guard),
+auction/C9 invariants, seeded Monte-Carlo engine probabilities, tactics_db, and a
+Puppeteer UI pass (overflow / CTA reachability / broken images / tap targets at 375-1280px).
+Known failures live in `scripts/qa/baseline.json` with a written reason; the gate blocks
+only on NEW failures and ratchets (tells you to delete an entry once it passes).
+Full docs in `QA.md`; the open findings are `BUG_SPRINT.md`.
+
 REMAINING:
-- **C9** (auction set restructure — the last major item). UNBLOCKED: real IPL
-  structure researched (marquee = 2 sets of 6, then capped-by-role, uncapped-by-role,
-  round-2, accelerated). JS-only via getDynamicSetCategory + AUCTION_SETS (EngineUtils)
-  + SET_ORDER (App.jsx); verify nothing reads player.setCat directly, then no Data.js
-  regen needed. Ready to implement.
+- **BUG-1 (P0): the data pipeline is a landmine.** `Data_js_generation.py:779` and
+  `update_data_js.py` still emit the pre-A3/A4 P() signature — regenerating Data.js
+  today wipes metrics + ipl26 stats + fileKey for all 250 players. DO NOT RUN THEM
+  until fixed. Guarded by `00-SOURCE/pipeline-signature`.
+- **BUG-3 (P1): squad rating decides matches.** Strongest XI beats weakest **94%**
+  (MI 82.2 avg vs KKR 76.3); CSK beats MI only 13%. Near-deterministic, which
+  invalidates the PART 9 tactics design — no phase plan or matchup can be felt against
+  a 94% baseline. Fix by widening per-match variance (rollFormFactor / the duel's random
+  term), NOT by weakening the metric duel. Target band encoded in `05-ENGINE`.
+- **BUG-4: 141/202 bowlers have no spin-vs-pace signal** (47 no bowling metrics, 94 flat
+  archetype profiles) → they all default to PACE, so C9's Capped Spinners set is
+  under-populated. `isSpinBowler` already reads `player.bowlStyle` first, so the data
+  pipeline can fix this without touching set logic. Ties to the planned bowlStyle scrape.
+- See `BUG_SPRINT.md` for BUG-2/5/6/7/8 and the six already fixed (BUG-A…F, incl. the
+  B1 🔁 role-hue regression in JerseyHeroCard and the fileKey double-dash bug).
 - **D6 matchup-suggest + tactics-screen build**: DEFERRED per PART 7.4 — but see the
   PART 9 design proposal below (agreed direction pending Manan's sign-off). D2 captain
   DONE (interim: set-once, locked).

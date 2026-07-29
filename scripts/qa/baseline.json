@@ -1,0 +1,26 @@
+{
+  "00-SOURCE/pipeline-signature": {
+    "reason": "scripts/Data_js_generation.py emits a P() with the pre-A3/A4 signature (no fileKey, metrics, ipl26Runs, ipl26Wkts, ipl26Mat). Running the generator today would silently wipe all metrics and 2026 stats.",
+    "sprint": "BUG-1",
+    "added": "2026-07-29",
+    "note": "DO NOT run the data pipeline until this is fixed. The check is baselined, not resolved — it is the guard that stops someone regenerating Data.js and repeating the A4 catastrophe."
+  },
+  "02-ASSETS/headshot-present-squad": {
+    "reason": "6 squad players have no headshot on disk: RS Ghosh, RS Sharma, DV Malewar, Y Prithvi Raj, J Edwards, MD Choudhary. They render the placeholder silhouette.",
+    "sprint": "BUG-2",
+    "added": "2026-07-29",
+    "note": "Needs images sourced or the Data.js name reconciled with an existing file (danish-malewar.png / mukul-choudhary.png look related but are NOT confirmed to be the same player — do not guess, see context.md §1.6)."
+  },
+  "05-ENGINE/win-rate-not-degenerate": {
+    "reason": "CSK wins only 13% of matches against MI on a neutral pitch over 160 seeded simulations.",
+    "sprint": "BUG-3",
+    "added": "2026-07-29",
+    "note": "Same root cause as squad-quality-matters — squad rating dominates the result. Needs a design decision on how much variance a T20 match should carry."
+  },
+  "05-ENGINE/squad-quality-matters": {
+    "reason": "The strongest XI (MI, 82.2 avg rating) beats the weakest (KKR, 76.3 avg) 94% of the time. A 6-point rating gap should not be near-deterministic; real IPL sides in that band win roughly 60-70%.",
+    "sprint": "BUG-3",
+    "added": "2026-07-29",
+    "note": "Directly undermines PART 9 — if squad quality decides 94% of matches, tactics cannot meaningfully matter. Fix by widening per-match variance, not by weakening the metric duel."
+  }
+}
