@@ -122,10 +122,14 @@ export function MetricBadges({ player }) {
   );
 }
 
+// Same normalisation as P() in Data.js — collapse RUNS of punctuation, or
+// "T. Natarajan" asks for t--natarajan.png and silently 404s to the placeholder.
+const imgKey = name => (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
 export function PlayerImg({ player, style }) {
   return (
     <img
-      src={`/players/${player.fileKey || player.name?.toLowerCase().replace(/[^a-z0-9]/g, '-') || 'placeholder'}.png`}
+      src={`/players/${player.fileKey || imgKey(player.name) || 'placeholder'}.png`}
       alt={player.name}
       style={style}
       onError={(e) => {
@@ -502,8 +506,15 @@ function Meter({ label, pct, value, color }) {
   );
 }
 
-export function JerseyHeroCard({ player, onRelease, released, onClick }) {
-  const teamColor = TEAM_META[player.team]?.color || ROLE_COLORS[player.role] || 'var(--brand)';
+export function JerseyHeroCard({ player, team, onRelease, released, onClick }) {
+  // B1 🔁 GUARD: the hue and the logo must follow the player's FRANCHISE, never
+  // their role. Players in SQUADS_BASE_DATA carry no `team` field, so reading
+  // player.team alone silently fell through to ROLE_COLORS (reintroducing the
+  // role-coloured cards B1 fixed) and rendered <img src={undefined}> for the
+  // logo. The owning screen passes `team` down; player.team covers pool cards.
+  const teamCode  = player.team || team;
+  const teamMeta  = TEAM_META[teamCode];
+  const teamColor = teamMeta?.color || 'var(--brand)';
   const strength = getStrength(player);
   const weakness = getWeakness(player);
   const form = getFormPct(player), fat = getFatiguePct(player);
@@ -519,7 +530,9 @@ export function JerseyHeroCard({ player, onRelease, released, onClick }) {
         opacity: released ? 0.55 : 1, display: 'flex', flexDirection: 'column' }}>
       {/* ── HERO: image + logo + price only, as large as possible ── */}
       <div style={{ position: 'relative', height: 168, background: `linear-gradient(180deg, ${teamColor} 0%, color-mix(in srgb, ${teamColor} 55%, #0e131b) 55%, #0e131b 100%)` }}>
-        <img src={TEAM_META[player.team]?.logo} alt="" style={{ position: 'absolute', top: 10, left: 12, width: 34, height: 34, objectFit: 'contain', zIndex: 2, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))' }} onError={e => { e.target.style.display = 'none'; }} />
+        {teamMeta?.logo && (
+          <img src={teamMeta.logo} alt="" style={{ position: 'absolute', top: 10, left: 12, width: 34, height: 34, objectFit: 'contain', zIndex: 2, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))' }} onError={e => { e.target.style.display = 'none'; }} />
+        )}
         {player.overseas && <span style={{ position: 'absolute', top: 14, right: 12, fontSize: 11, zIndex: 2 }} title="Overseas">✈️</span>}
         <PlayerImg player={player} style={{ position: 'absolute', right: 6, bottom: 0, height: 158, width: '68%', objectFit: 'cover', objectPosition: 'top center', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.5))' }} />
         <div style={{ position: 'absolute', left: 14, bottom: 12, zIndex: 2 }}>
@@ -586,7 +599,7 @@ export function JerseyHeroCard({ player, onRelease, released, onClick }) {
   );
 }
 
-export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, showWeaknesses, activeModeConfig, xi, onXIChange, brand }) => {
+export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, showWeaknesses, activeModeConfig, xi, onXIChange, brand, team }) => {
   const kept    = squad.filter(p => !p.dropped);
   const osCount = kept.filter(p => p.overseas).length;
   // B3: aggregate weaknesses over the CURRENT XI when an XI is being planned,
@@ -649,6 +662,7 @@ export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, showW
                 <JerseyHeroCard
                   key={p.id}
                   player={p}
+                  team={team}
                   released={p.dropped}
                   onRelease={onReleaseToggle ? onReleaseToggle : undefined}
                 />
@@ -659,14 +673,16 @@ export const SquadDashboard = ({ squad, purse, onReleaseToggle, onProceed, showW
       })}
 
       {onProceed && (
-        <button
-          className="btn btn-primary btn-full mt-16"
-          style={{ height: 56, fontSize: 16 }}
-          disabled={kept.length < 11 || kept.length > 25 || osCount > 8}
-          onClick={onProceed}
-        >
-          Confirm Roster &amp; Generate Season Schedule
-        </button>
+        <div className="sticky-cta">
+          <button
+            className="btn btn-primary btn-full"
+            style={{ height: 56, fontSize: 16 }}
+            disabled={kept.length < 11 || kept.length > 25 || osCount > 8}
+            onClick={onProceed}
+          >
+            Confirm Roster &amp; Generate Season Schedule
+          </button>
+        </div>
       )}
     </div>
   );

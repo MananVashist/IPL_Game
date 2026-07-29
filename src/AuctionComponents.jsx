@@ -1,6 +1,9 @@
 // src/AuctionComponents.jsx
 import React, { useMemo, useState } from 'react';
-import { TEAM_META, AUCTION_SETS } from './Data';
+import { TEAM_META } from './Data';
+// C9: set definitions live in EngineUtils (Data.js still exports a stale
+// AUCTION_SETS, but Data.js is pipeline-generated and must not be hand-edited).
+import { compareBySet, setDisplayName } from './EngineUtils';
 import { TLogo, TraitBadges, PlayerImg, MetricBadges } from './SharedComponents';
 
 const cr = n => `₹${Number(n || 0).toFixed(2)}Cr`;
@@ -34,17 +37,16 @@ function SetPoolPanel({ pool, currentIdx = 0 }) {
     return map;
   }, [pool]);
 
-  const setOrder = AUCTION_SETS?.map(s => s.id) || Object.keys(bySet);
-  const orderedSets = [
-    ...setOrder.filter(id => bySet[id]),
-    ...Object.keys(bySet).filter(k => !setOrder.includes(k)),
-  ];
+  // Order the headers the same way the pool itself is ordered, so round-2 sets
+  // (BA2, AL2 …) land after every round-1 set rather than falling off the end.
+  const orderedSets = Object.keys(bySet).sort((a, b) =>
+    compareBySet({ setCategory: a }, { setCategory: b }));
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
       {orderedSets.map(setId => {
         const players = bySet[setId] || [];
-        const setName = AUCTION_SETS?.find(s => s.id === setId)?.name || setId;
+        const setName = setDisplayName(setId);
         const isCurrentSet = players.some(p => p._poolIdx === 0);
         return (
           <div key={setId} style={{ borderBottom: "1px solid var(--border2)" }}>
@@ -229,7 +231,7 @@ export const AuctionUI = ({
   const nextBid     = (!currentBid || currentBid < base) ? base : currentBid + getBidIncrement(currentBid);
   const canBid      = (purseRegistry[myTeam] || 0) >= nextBid;
   const myPurse     = purseRegistry[myTeam] || 0;
-  const setLabel    = AUCTION_SETS?.find(s => s.id === lot.setCategory)?.name?.toUpperCase() || lot.setCategory || "AUCTION";
+  const setLabel    = setDisplayName(lot.setCategory).toUpperCase();
 
   const getHammerStyle = () => {
     if (auctionPhase === "going_once")  return { color: "#FFFFFF", background: "rgba(0,0,0,0.82)", border: "2px solid #FFFFFF" };

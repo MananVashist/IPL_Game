@@ -69,8 +69,14 @@ export function getSquadWeaknesses(squad) {
 // masked it with bracket defaults). Headshots come from /players/{fileKey}.png,
 // never an imageUrl arg — so imageUrl stays null. Do NOT reintroduce the param.
 function P(id,name,role,salary,overseas,setCat,rating,traits,basePrice,projectedSalary,metrics,ipl26Runs,ipl26Wkts,ipl26Mat){
-  // Generate the fileKey automatically based on the name
-  const fileKey = name.toLowerCase().replace(/[^a-z0-9]/g, '-');
+  // Generate the fileKey automatically based on the name.
+  // Collapse RUNS of non-alphanumerics into one dash and trim the ends —
+  // "T. Natarajan" must key to t-natarajan.png, not t--natarajan.png. The old
+  // per-character replace broke every name containing punctuation, and the
+  // failure was invisible because the img onError silently swapped in the
+  // placeholder. Keep this in step with normalise_filekey() in
+  // scripts/Data_js_generation.py.
+  const fileKey = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   return {
     id, name, fileKey, role, salary, overseas, setCat, rating, traits,
     basePrice, projectedSalary: projectedSalary || salary,

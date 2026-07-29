@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import { TEAM_META, VENUES, SQUADS_BASE_DATA, FREE_AGENTS, DEFAULT_LINEUPS, getSquadWeaknesses } from "./Data";
 import { simulateFullMatch, resumeMatch, simulateLeagueStageBackplane, preMatchFitnessCheck, postMatchFatigueUpdate } from "./MatchEngine";
-import { computeFormMultiplier, generateMatchConditions, AUCTION_SETS, getDynamicSetCategory, getAuctionBasePrice } from "./EngineUtils";
+import { computeFormMultiplier, generateMatchConditions, assignAuctionSets, getAuctionBasePrice } from "./EngineUtils";
 import { MainMenu, FranchiseSelector, PointsTableUI, SquadDashboard, TopBar, HelpBanner, PageBackground } from "./SharedComponents";
 import { AuctionUI } from "./AuctionComponents";
 import { MatchdayTacticsUI, BallByBallVisualizer, BetweenInningsScreen, MatchResultUI, TimeoutModal } from "./MatchComponents";
@@ -72,6 +72,15 @@ const CSS = `
   .btn-danger    { background:var(--red-dim); color:var(--red); border:1px solid var(--red); }
   .btn-full      { width:100%; }
   .btn:disabled  { opacity:0.4; cursor:not-allowed; transform:none; }
+
+  /* Primary screen CTA that stays reachable on very long scroll pages (the
+     pre-auction / post-auction squad screens run to ~13,000px on mobile, which
+     buried the "enter auction" button ~16 viewports down). */
+  .sticky-cta {
+    position:sticky; bottom:0; z-index:150;
+    margin:20px -16px 0; padding:14px 16px;
+    background:linear-gradient(to top, var(--bg) 62%, transparent 100%);
+  }
 
   .card    { background:var(--surface); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid var(--border); border-radius:16px; padding:20px; margin-bottom:16px; box-shadow:var(--shadow); }
   .card-sm { background:var(--surface2); border:1px solid var(--border2); border-radius:12px; padding:12px; }
@@ -549,35 +558,11 @@ export default function App() {
         }
       }
     });
-    // ── Assign setCategory using runtime logic (not stale Data.js setCat) ──
+    // ── C9: assign sets (marquee ×2 → capped by role → uncapped by role →
+    // round-2 overflow) and order the pool for bidding. Runtime logic — the
+    // stale Data.js `setCat` field is not read anywhere.
     // C6a: mini auctions have no marquee set (M1/M2 stay empty → no marquee lots).
-    const noMarquee = gameMode === "mini";
-    pool.forEach(p => { p.setCategory = getDynamicSetCategory(p, { noMarquee }); });
-
-    // ── Enforce 10-per-set cap with round overflow (CB1→CB2→CB3 etc.) ──
-    const SET_ORDER = ["M1","M2","CB1","CW1","CA1","CP1","CS1","OB1","OW1","OA1","OP1","OS1","UB1","UW1","UA1","UP1","US1"];
-    const MAX_PER_SET = 10;
-    const setCounts = {};
-    pool.forEach(p => {
-      const base = p.setCategory; // e.g. "CB1"
-      const baseKey = base.replace(/\d+$/, ""); // e.g. "CB"
-      const suffix  = parseInt(base.replace(/^\D+/, ""), 10) || 1;
-      setCounts[base] = (setCounts[base] || 0) + 1;
-      if (setCounts[base] > MAX_PER_SET) {
-        // Overflow: bump to next round (CB1 → CB2, CB2 → CB3 …)
-        const nextRound = suffix + Math.floor((setCounts[base] - 1) / MAX_PER_SET);
-        p.setCategory = baseKey + nextRound;
-      }
-    });
-
-    // ── Sort pool by AUCTION_SETS order, then by rating within each set ──
-    pool.sort((a, b) => {
-      const ai = SET_ORDER.indexOf(a.setCategory.replace(/\d+$/, "") + "1");
-      const bi = SET_ORDER.indexOf(b.setCategory.replace(/\d+$/, "") + "1");
-      const setDiff = (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-      if (setDiff !== 0) return setDiff;
-      return (b.rating || 60) - (a.rating || 60); // within set: best first
-    });
+    assignAuctionSets(pool, { noMarquee: gameMode === "mini" });
     // Store exact values so the useEffect can start the first lot after state settles
     pendingAuctionStart.current = { pool, squads: updSq, purses: sysP };
     unsoldRef.current = []; acceleratedDone.current = false;   // C5: reset per auction
@@ -916,7 +901,7 @@ export default function App() {
           />
         ) : (
           <img
-            src="/logos/IPL.png"
+            src="/TeamLogos/IPL.png"
             alt=""
             style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", width: "44vw", maxWidth: 580, opacity: 0.03, pointerEvents: "none" }}
             onError={e => { e.target.style.display = "none"; }}
@@ -966,14 +951,17 @@ export default function App() {
       {phase === "preauction" && (
         <div className="screen">
           <SquadDashboard
-            squad={mySquad} 
+            squad={mySquad}
+            team={myTeam}
             purse={preAuctionPurse} // <-- Pass the derived variable here instead of purseRegistry[myTeam]
             activeModeConfig={activeModeConfig}
             onReleaseToggle={id => setMySquad(s => s.map(p => p.id === id ? { ...p, dropped: !p.dropped } : p))}
           />
-          <button className="btn btn-primary btn-full mt-16" style={{ height: 60, fontSize: 16 }} onClick={lockPreAuction}>
-            Lock Retentions &amp; Enter Auction
-          </button>
+          <div className="sticky-cta">
+            <button className="btn btn-primary btn-full" style={{ height: 60, fontSize: 16 }} onClick={lockPreAuction}>
+              Lock Retentions &amp; Enter Auction
+            </button>
+          </div>
         </div>
       )}
 
@@ -1023,7 +1011,7 @@ export default function App() {
               </div>
             );
           })()}
-          <SquadDashboard squad={mySquad} purse={purseRegistry[myTeam]} onProceed={initSeason} showWeaknesses
+          <SquadDashboard squad={mySquad} team={myTeam} purse={purseRegistry[myTeam]} onProceed={initSeason} showWeaknesses
             xi={squadXI} onXIChange={setSquadXI} brand={TEAM_META[myTeam]?.color} />
         </div>
       )}

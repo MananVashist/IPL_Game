@@ -31,59 +31,172 @@ export const getAuctionBasePrice = (player) => {
 
 // ─── AUCTION SETS ─────────────────────────────────────────────────────────────
 
+// C9: real IPL auction set structure (ESPNcricinfo / myKhel, Nov 2025 auction):
+//   Marquee Set 1 (6) → Marquee Set 2 (6)
+//   → capped by role: Batters → All-rounders → Wicket-keepers → Fast bowlers → Spinners
+//   → uncapped by role (same order)
+//   → round-2 sets (BA2, AL2 …) → accelerated round (handled in App.jsx, C5).
+// NOTE: overseas is NOT a set dimension. The old OB1/OW1/OA1/OP1/OS1 sets were
+// invented — in the real auction overseas players sit inside the capped sets.
+export const MARQUEE_SET_SIZE = 6;
+export const MAX_PER_SET = 10;
+
 export const AUCTION_SETS = [
-  { id: "M1",  name: "Marquee Elite (₹15Cr+)" },
-  { id: "M2",  name: "Marquee Premium (₹10-15Cr)" },
-  { id: "CB1", name: "Capped Batters" },
-  { id: "CW1", name: "Capped Wicket-Keepers" },
-  { id: "CA1", name: "Capped All-Rounders" },
-  { id: "CP1", name: "Capped Pace Bowlers" },
-  { id: "CS1", name: "Capped Spin Bowlers" },
-  { id: "OB1", name: "Overseas Batters" },
-  { id: "OW1", name: "Overseas Wicket-Keepers" },
-  { id: "OA1", name: "Overseas All-Rounders" },
-  { id: "OP1", name: "Overseas Pace Bowlers" },
-  { id: "OS1", name: "Overseas Spin Bowlers" },
-  { id: "UB1", name: "Uncapped Batters" },
-  { id: "UW1", name: "Uncapped Wicket-Keepers" },
-  { id: "UA1", name: "Uncapped All-Rounders" },
-  { id: "UP1", name: "Uncapped Pace Bowlers" },
-  { id: "US1", name: "Uncapped Spin Bowlers" },
-  // Legacy IDs from Data.js setCat field
-  { id: "BA1", name: "Capped Batters" },
-  { id: "AR1", name: "Capped All-Rounders" },
-  { id: "WK1", name: "Capped Wicket-Keepers" },
-  { id: "FA1", name: "Capped Pace Bowlers" },
-  { id: "SP1", name: "Capped Spin Bowlers" },
+  { id: "M1",   name: "Marquee Set 1" },
+  { id: "M2",   name: "Marquee Set 2" },
+  { id: "BA1",  name: "Capped Batters" },
+  { id: "AL1",  name: "Capped All-Rounders" },
+  { id: "WK1",  name: "Capped Wicket-Keepers" },
+  { id: "FA1",  name: "Capped Fast Bowlers" },
+  { id: "SP1",  name: "Capped Spinners" },
+  { id: "UBA1", name: "Uncapped Batters" },
+  { id: "UAL1", name: "Uncapped All-Rounders" },
+  { id: "UWK1", name: "Uncapped Wicket-Keepers" },
+  { id: "UFA1", name: "Uncapped Fast Bowlers" },
+  { id: "USP1", name: "Uncapped Spinners" },
 ];
 
-export const getDynamicSetCategory = (player, opts = {}) => {
-  // M1: Genuine marquee — salary ₹15Cr+ or elite rating 91+
-  // M2: Premium — salary ₹10-15Cr or rating 87-90
-  // C6a: mini auctions have NO marquee set — pass { noMarquee: true } so top
-  // players fall into their capped role set instead.
-  const sal = player.projectedSalary || player.salary || 0;
-  if (!opts.noMarquee) {
-    if (sal >= 15 || player.rating >= 91) return "M1";
-    if (sal >= 10 || player.rating >= 87) return "M2";
+export const SET_ORDER = AUCTION_SETS.map(s => s.id);
+
+/**
+ * Display name for a set id, including overflow rounds ("BA2" → "Capped
+ * Batters — Round 2"). Used by the auction UI so round-2 sets don't render as
+ * a bare code.
+ */
+export function setDisplayName(setId) {
+  if (!setId) return "Auction";
+  const entry = AUCTION_SETS.find(s => s.id === setId);
+  if (entry) return entry.name;
+  const key   = setId.replace(/\d+$/, "");
+  const round = parseInt(setId.replace(/^\D+/, ""), 10) || 1;
+  const base  = AUCTION_SETS.find(s => s.id === key + "1");
+  return base ? `${base.name} — Round ${round}` : setId;
+}
+
+// Traits that imply the player bowls pace. SLOW_CUTTER_SPECIALIST is a slower-
+// ball cutter and CONTAINER is style-neutral — the old set logic read both as
+// "spin", which is why pacers kept landing in the spinners' set.
+const PACE_TRAITS = ["SWING_PRODIGY", "YORKER_MACHINIST", "SHORT_BALL_SPECIALIST",
+                     "SLOW_CUTTER_SPECIALIST"];
+
+/**
+ * Spin or pace? Used to split bowlers into the FA (fast) and SP (spin) sets.
+ *
+ * ⚠ DATA GAP: there is no `bowlStyle` field in Data.js, so this is inferred.
+ * Of 202 bowlers/ARs, 47 have no bowling metrics and a further 94 have flat
+ * archetype-default profiles (every metric identical) — i.e. ~141 carry no
+ * bowl-style signal at all and fall through to the weak trait hints below.
+ * Genuine spinners with flat profiles (Akeal Hosein, Sai Kishore) will be filed
+ * as pacers until the pipeline provides bowlStyle. Do NOT hand-patch names here
+ * (context.md §1.6) — fix it at the data source.
+ *
+ * Signal priority:
+ *  1. player.bowlStyle, if the pipeline ever fills it — always wins.
+ *  2. metrics.bowling.turn. The pipeline stamps `turn: 1` on pacers and gives
+ *     genuine spinners 7+. The OTHER spin metrics are useless as discriminators
+ *     (Bumrah is googly_doosra_bowl 8) — only `turn` separates the two.
+ *  3. trait hints.
+ */
+export function isSpinBowler(player) {
+  if (player?.bowlStyle) {
+    return /spin|orthodox|break|googly|chinaman|slow/i.test(player.bowlStyle);
   }
 
-  // Overseas players — separate from capped Indians
-  const isOverseas = player.overseas;
-  // Uncapped: basePrice < 1Cr AND not overseas AND rating < 80
-  const isUncapped = !isOverseas && (player.basePrice || 0) < 1.0 && (player.rating || 0) < 80;
+  const b = player?.metrics?.bowling;
+  if (b) {
+    const turn = b.turn ?? 0;
+    if (turn === 1) return false;                     // explicit "cannot turn it" stamp
+    const paceMax = Math.max(b.swing ?? 0, b.bouncer ?? 0, b.yorker ?? 0, b.slower_ball ?? 0);
+    if (turn >= 7 && turn >= paceMax) return true;    // genuine turn
+    // Anything else is a flat archetype profile — no signal, fall through.
+  }
 
-  const pre = isUncapped ? "U" : (isOverseas ? "O" : "C");
-  // Distinguish pace vs spin for bowlers
-  const isSpin = player.traits?.some(t =>
-    t.startsWith("MYSTERY_WEAPON") || t.startsWith("CONTAINER") || t.startsWith("SLOW_CUTTER")
-  );
+  const traits = player?.traits || [];
+  if (traits.some(t => t.startsWith("MYSTERY_WEAPON"))) return true;
+  if (traits.some(t => PACE_TRAITS.some(pt => t.startsWith(pt)))) return false;
+  return false;                                       // default: pace
+}
 
-  if (player.role === "WK")   return pre + "W1";
-  if (player.role === "AR")   return pre + "A1";
-  if (player.role === "BOWL") return isSpin ? pre + "S1" : pre + "P1";
-  return pre + "B1";  // BAT
+/**
+ * Role set for one player (capped/uncapped × role). Marquee is NOT decided here
+ * — it is pool-relative (top 12 by rating) and lives in assignAuctionSets.
+ *
+ * Capped/uncapped proxy: we have no "has played international cricket" flag, so
+ * we use the base-price tiers from context.md §1.3 (₹2.00Cr capped vs
+ * ₹0.75/₹0.30Cr uncapped). Overseas players are treated as capped — uncapped
+ * overseas players effectively don't exist in the IPL auction.
+ */
+export const getDynamicSetCategory = (player) => {
+  const isUncapped = !player.overseas
+    && (player.basePrice || 0) < 1.0
+    && (player.rating || 0) < 80;
+  const pre = isUncapped ? "U" : "";
+
+  if (player.role === "WK")   return pre + "WK1";
+  if (player.role === "AR")   return pre + "AL1";
+  if (player.role === "BOWL") return pre + (isSpinBowler(player) ? "SP1" : "FA1");
+  return pre + "BA1";  // BAT
 };
+
+// Sort key for a set id: which round it belongs to, and its position in
+// SET_ORDER. Marquee is always round 1 — "M2" is the real Marquee Set 2, not an
+// overflow round of M1, so it must not be parsed as round 2.
+function setRank(setId) {
+  if (setId === "M1") return { round: 1, idx: 0 };
+  if (setId === "M2") return { round: 1, idx: 1 };
+  const key = setId.replace(/\d+$/, "");
+  const idx = SET_ORDER.indexOf(key + "1");
+  return {
+    round: parseInt(setId.replace(/^\D+/, ""), 10) || 1,
+    idx: idx === -1 ? 99 : idx,
+  };
+}
+
+export function compareBySet(a, b) {
+  const ra = setRank(a.setCategory || ""), rb = setRank(b.setCategory || "");
+  if (ra.round !== rb.round) return ra.round - rb.round;   // all round-1 sets, then round-2 …
+  if (ra.idx !== rb.idx)     return ra.idx - rb.idx;
+  return (b.rating || 60) - (a.rating || 60);              // within a set: best first
+}
+
+/**
+ * Assign every player in the auction pool to a set, then order the pool for
+ * bidding. Mutates and returns `pool`.
+ *
+ * opts.noMarquee — C6a: mini auctions run no marquee lots, so the top players
+ * fall into their capped role set instead.
+ */
+export function assignAuctionSets(pool, opts = {}) {
+  // ── Marquee: the 12 highest-rated players in the pool, split into two sets of
+  // six. Pool-relative by design — for a mega auction the pool IS the released
+  // players, so this is "highest rated among the released" (context.md 7.7).
+  const marquee = new Map();
+  if (!opts.noMarquee) {
+    [...pool]
+      .sort((a, b) => (b.rating || 60) - (a.rating || 60)
+                   || (b.projectedSalary || b.salary || 0) - (a.projectedSalary || a.salary || 0))
+      .slice(0, MARQUEE_SET_SIZE * 2)
+      .forEach((p, i) => marquee.set(p.id, i < MARQUEE_SET_SIZE ? "M1" : "M2"));
+  }
+
+  pool.forEach(p => { p.setCategory = marquee.get(p.id) || getDynamicSetCategory(p); });
+
+  // ── 10-per-set cap with round overflow (BA1 → BA2 → BA3). Walk in rating
+  // order so the best players stay in round 1. Marquee sets are fixed-size by
+  // construction and are never bumped (M1 → M2 would collide with Marquee Set 2).
+  const counts = {};
+  [...pool]
+    .sort((a, b) => (b.rating || 60) - (a.rating || 60))
+    .forEach(p => {
+      if (marquee.has(p.id)) return;
+      const key = p.setCategory.replace(/\d+$/, "");
+      counts[key] = (counts[key] || 0) + 1;
+      p.setCategory = key + (Math.floor((counts[key] - 1) / MAX_PER_SET) + 1);
+    });
+
+  pool.sort(compareBySet);
+  return pool;
+}
 
 // ─── CAMPAIGN HELPERS ─────────────────────────────────────────────────────────
 
