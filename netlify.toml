@@ -1,0 +1,38 @@
+# Netlify deployment for the IPL 2027 simulator.
+#
+# Serves from the domain ROOT on purpose: the app uses root-absolute asset paths
+# (/players/{fileKey}.png, /TeamLogos/{CODE}.png — context.md §1.8), which 404 on
+# a subpath deployment. If this ever needs to move under a sub-path, those paths
+# must first be routed through import.meta.env.BASE_URL.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# No client-side router — every phase is React state on one page — but this keeps
+# a stray deep link from serving a 404 instead of the app.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Hashed bundles are safe to cache forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Headshots and logos are content-stable but NOT hashed, so cache them for a day
+# rather than forever — a re-run of optimize_player_images.mjs should propagate.
+[[headers]]
+  for = "/players/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/TeamLogos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

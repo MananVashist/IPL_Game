@@ -61,9 +61,11 @@ async function startPreview(port) {
 
 async function ensureBuild() {
   return new Promise((resolve, reject) => {
+    // `npm run build`, not a bare `vite build` — the build script also prunes
+    // pipeline source data out of dist/, so this exercises exactly what ships.
     const proc = spawn(
-      process.platform === "win32" ? "npx.cmd" : "npx",
-      ["vite", "build"],
+      process.platform === "win32" ? "npm.cmd" : "npm",
+      ["run", "build"],
       { cwd: ROOT, stdio: "ignore", shell: process.platform === "win32" },
     );
     proc.on("exit", code => (code === 0 ? resolve() : reject(new Error(`vite build failed (exit ${code})`))));
