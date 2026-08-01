@@ -14,9 +14,20 @@ const MARKERS = [
   { file: "src/AuctionComponents.jsx", must: ["isHot ? myColor"],          why: "card hue must follow the bidder's colour (isHot ? activeColor is the bug)" },
   { file: "src/AuctionComponents.jsx", must: ["height: 300"],              why: "auction cards are fixed-height" },
   { file: "src/AuctionComponents.jsx", mustNot: [">AI</div>", '"AI BID"'], why: "AI bid labels were removed from the auction card" },
-  { file: "src/MatchEngine.js",        must: ["function phaseSuitabilityScore"], why: "E1 bowler phase-suitability scoring" },
-  { file: "src/MatchEngine.js",        must: ["tactics?.bowlXI"],          why: "E1 pickBowler must honour the user's bowling order" },
-  { file: "src/MatchEngine.js",        must: ["tactics?.matchupTargets?.find"], why: "E2 resolveBall must read matchup targets" },
+  // E1's original "pickBowler must honour tactics.bowlXI ordering" marker is
+  // retired (tactics automation, 2026-07-29): that preference was
+  // deliberately removed — bowling changes are fully automated, no per-user
+  // ordering input. Do NOT reintroduce a `must: ["tactics?.bowlXI"]` marker
+  // expecting a bowler-order preference; the string still appears in
+  // MatchEngine.js for an unrelated reason (padding the bowling XI array),
+  // which would make a naive marker a false pass on dead intent.
+  { file: "src/EngineUtils.js",        must: ["function phaseSuitabilityScore"], why: "E1 bowler phase-suitability scoring — relocated from MatchEngine.js (tactics automation, 2026-07-29) as a phase-fit tiebreak inside selectAutoBowler; a pure metric helper, same category as the other relocated matchup functions" },
+  { file: "src/MatchEngine.js",        mustNot: ["function phaseSuitabilityScore"], why: "must not be duplicated back into MatchEngine.js once relocated to EngineUtils.js" },
+  { file: "src/MatchEngine.js",        must: ["tactics?.matchupTargets?.find"], why: "E2 resolveBall must read matchup targets — still fed by the surviving TimeoutModal insight system (App.jsx handleApplyInsight), not by the removed MatchdayTacticsUI assignment panel" },
+  { file: "src/EngineUtils.js",        must: ["export function selectAutoBowler", "export function canBowlerBowlOver", "export function getSquadCoverage"], why: "tactics automation (2026-07-29) — automated bowler selection and squad threat-coverage summary" },
+  { file: "src/MatchEngine.js",        mustNot: ["function pickBowler("],   why: "pickBowler was replaced by selectBowlerForOver (wraps EngineUtils' selectAutoBowler) — tactics automation, 2026-07-29" },
+  { file: "src/MatchComponents.jsx",   mustNot: ["function MatchupPlanner", "matchupTargets, onUpdate", "ASSIGN</button>"], why: "the manual per-over bowler-assignment panel was removed (tactics automation, 2026-07-29) — replaced by Threat Coverage (getSquadCoverage)" },
+  { file: "src/MatchComponents.jsx",   must: ["useCallback"],              why: "BallByBallVisualizer calls useCallback but it was missing from the React import — a pre-existing bug (predates this session) that blanked the entire app on every live match; found and fixed 2026-07-29" },
   { file: "src/App.jsx",               must: ["simulateLeagueStageBackplane"],  why: "E3 — dropped in a refactor once already" },
   { file: "src/App.jsx",               must: ["Math.max(0,"],             why: "A1 purse guards in the SOLD handler" },
   { file: "src/MatchComponents.jsx",   must: ["TossDecisionOverlay", "deriveTossRecos"], why: "D3 toss overlay" },

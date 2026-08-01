@@ -1,148 +1,26 @@
 // src/MatchComponents.jsx
-import React, { useState, useMemo, useEffect, useRef } from 'react';
+// useCallback: pre-existing gap, not from tactics automation — confirmed via
+// `git show HEAD` that this import was already missing while BallByBallVisualizer
+// already called useCallback (line ~678), a latent crash on every live match.
+// Found while playtesting this task; fixed here since it blocked verification.
+import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
 import { TEAM_META } from './Data';
-import { getMetricSafe } from './EngineUtils';
+// TRAIT_COUNTERS / getSquadCoverage relocated here from this file (tactics
+// automation, 2026-07-29 — see STATUS.md). MatchupPlanner's manual per-over
+// bowler assignment is gone — the automated engine now uses the equivalent
+// metric-based scoring (weakestDefence/bowlersFor, also relocated) directly;
+// this file only needs the trait-based threat model for display.
+import { TRAIT_COUNTERS, getSquadCoverage } from './EngineUtils';
+import { getFormPct, formLabel, getFatiguePct, fatigueLabel } from './tactics';
 
 const cr = n => `₹${Number(n || 0).toFixed(2)}Cr`;
 
 // ─── MATCHDAY TACTICS UI ─────────────────────────────────────────────────────
-// ─── TRAIT MATCHUP HELPERS ───────────────────────────────────────────────────
-const TRAIT_COUNTERS = {
-  SHORT_BALL_VULNERABLE: { counter: 'SHORT_BALL_SPECIALIST', tip: 'Bowl short — exploits this weakness' },
-  SPIN_BASH:             { counter: null,                     tip: 'Avoid spin — batter dominates spinners' },
-  PACE_BASH:             { counter: null,                     tip: 'Avoid pace — batter dominates pacers' },
-  ANCHOR:                { counter: 'MYSTERY_WEAPON',         tip: 'Use mystery weapon — unsettles anchors' },
-  PP_EXPLOSIVE:          { counter: 'SWING_PRODIGY',          tip: 'New ball swing in PP — limits explosiveness' },
-  DEATH_FINISHER:        { counter: 'YORKER_MACHINIST',       tip: 'Yorkers at death — neutralises finisher' },
-  CAMEO_SPECIALIST:      { counter: 'CONTAINER',              tip: 'Container bowler — dries up quick cameos' },
-};
 
 function getTraitLevelLocal(player, prefix) {
   if (!player?.traits) return 0;
   const t = player.traits.find(x => x.startsWith(prefix));
   return t ? (parseInt(t.split('_').pop(), 10) || 0) : 0;
-}
-
-const BOWLING_TYPES = [
-  { id: 'spin',       label: 'Spin',       desc: 'Off-spin, leg-spin, mystery' },
-  { id: 'pace',       label: 'Pace',       desc: 'Fast bowlers, swing' },
-  { id: 'short_ball', label: 'Short Ball', desc: 'Bouncers, short-pitched' },
-  { id: 'yorker',     label: 'Yorkers',    desc: 'Full-length, death overs' },
-  { id: 'container',  label: 'Container',  desc: 'Dry up runs, line & length' },
-];
-
-// Batter defence metric → { instruction type, the bowling metric that exploits it, label }
-const WEAKNESS_MAP = {
-  'pace_vs.swing':           { type: 'pace',       bowlMetric: 'bowling.swing',              label: 'Swing' },
-  'pace_vs.bouncer':         { type: 'short_ball', bowlMetric: 'bowling.bouncer',            label: 'Short ball' },
-  'pace_vs.line_and_length': { type: 'container',  bowlMetric: 'bowling.line_and_length',    label: 'Line & length' },
-  'pace_vs.yorker':          { type: 'yorker',     bowlMetric: 'bowling.yorker',             label: 'Yorkers' },
-  'pace_vs.slower_ball':     { type: 'pace',       bowlMetric: 'bowling.slower_ball',        label: 'Slower balls' },
-  'spin_vs.turn':            { type: 'spin',       bowlMetric: 'bowling.turn',               label: 'Turn' },
-  'spin_vs.bounce':          { type: 'spin',       bowlMetric: 'bowling.bounce_bowl',        label: 'Spin bounce' },
-  'spin_vs.googly_doosra':   { type: 'spin',       bowlMetric: 'bowling.googly_doosra_bowl', label: 'Googly / doosra' },
-  'spin_vs.drift':           { type: 'spin',       bowlMetric: 'bowling.drift_bowl',         label: 'Drift' },
-  'spin_vs.topspin':         { type: 'spin',       bowlMetric: 'bowling.topspin_bowl',       label: 'Topspin' },
-};
-// A batter's single biggest weakness (lowest defence metric).
-function weakestDefence(batter) {
-  let worst = null;
-  for (const key in WEAKNESS_MAP) {
-    const v = getMetricSafe(batter, key);
-    if (worst === null || v < worst.value) worst = { key, value: v, ...WEAKNESS_MAP[key] };
-  }
-  return worst;
-}
-// Rank our bowlers for exploiting a given weakness (highest matching bowling metric).
-function bowlersFor(weakness, myBowlers) {
-  return [...myBowlers]
-    .map(b => ({ bowler: b, value: getMetricSafe(b, weakness.bowlMetric) }))
-    .sort((a, b) => b.value - a.value);
-}
-const isBowlerRole = p => p.role === 'BOWL' || p.role === 'AR';
-const isBatterRole = p => p.role === 'BAT' || p.role === 'WK' || p.role === 'AR';
-
-// ─── MATCHUP PLANNER (side-by-side) ──────────────────────────────────────────
-// LEFT: our attack vs their batting — per opposition batter, their weakness + a
-//   recommended bowler to bring on (assignable). RIGHT: their attack vs our
-//   batting — scouting, which of their bowlers threatens each of our batters.
-function MatchupPlanner({ myXI, oppSquad, matchupTargets, onUpdate }) {
-  const myBowlers  = (myXI || []).filter(isBowlerRole);
-  const oppBatters = useMemo(() => (oppSquad || []).filter(isBatterRole).sort((a, b) => (b.rating || 60) - (a.rating || 60)).slice(0, 7), [oppSquad]);
-  const oppBowlers = useMemo(() => (oppSquad || []).filter(isBowlerRole), [oppSquad]);
-  const myBatters  = (myXI || []).filter(isBatterRole);
-
-  const assignedFor = (bid) => matchupTargets.find(t => t.batterId === bid);
-  const assign = (batter, bowlerId, type) => {
-    const bowler = myBowlers.find(b => b.id === bowlerId);
-    const next = matchupTargets.filter(t => t.batterId !== batter.id);
-    onUpdate([...next, { batterId: batter.id, batterName: batter.name, bowlerId, bowlerName: bowler?.name, bowlingType: type }]);
-  };
-  const clear = (bid) => onUpdate(matchupTargets.filter(t => t.batterId !== bid));
-
-  const colStyle = { flex: 1, minWidth: 260, display: 'flex', flexDirection: 'column', gap: 8 };
-  const head = (t) => <div style={{ fontSize: 11, fontWeight: 900, letterSpacing: 0.5, textTransform: 'uppercase', color: 'var(--text3)' }}>{t}</div>;
-  const sel  = { padding: '5px 8px', borderRadius: 6, background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--text)', fontSize: 11, fontWeight: 700, outline: 'none', cursor: 'pointer' };
-
-  return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
-      {/* LEFT — our attack vs their batting */}
-      <div style={colStyle}>
-        {head('Our attack → their batting')}
-        {oppBatters.map(bat => {
-          const w = weakestDefence(bat);
-          const ranked = bowlersFor(w, myBowlers);
-          const rec = ranked[0];
-          const cur = assignedFor(bat.id);
-          const chosen = cur?.bowlerId || rec?.bowler?.id || '';
-          return (
-            <div key={bat.id} style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--surface2)', border: `1px solid ${cur ? 'var(--brand)' : 'var(--border)'}` }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-                <span style={{ fontWeight: 800, fontSize: 13 }}>{bat.overseas && '✈️ '}{bat.name}</span>
-                <span style={{ fontSize: 10, color: 'var(--text3)' }}>R{bat.rating}</span>
-                <span style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--red)', fontWeight: 800 }}>⚠ {w.label} {w.value}/10</span>
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 6 }}>
-                <span style={{ fontSize: 10, color: 'var(--text3)' }}>Bring on</span>
-                <select value={chosen} onChange={e => assign(bat, e.target.value, w.type)} style={{ ...sel, flex: 1 }}>
-                  {ranked.map(({ bowler, value }) => (
-                    <option key={bowler.id} value={bowler.id}>{bowler.name} ({w.label} {value}/10)</option>
-                  ))}
-                </select>
-                {cur
-                  ? <button onClick={() => clear(bat.id)} style={{ ...sel, background: 'var(--brand)', color: '#000', border: 'none', fontWeight: 900 }}>✓ SET</button>
-                  : <button onClick={() => assign(bat, chosen, w.type)} disabled={!rec} style={{ ...sel, background: 'transparent', color: 'var(--brand)', border: '1px solid var(--brand)' }}>ASSIGN</button>}
-              </div>
-              {rec && !cur && <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>Suggested: {rec.bowler.name} — {w.label.toLowerCase()} vs their {w.value}/10</div>}
-            </div>
-          );
-        })}
-        {myBowlers.length === 0 && <div style={{ fontSize: 11, color: 'var(--text3)', fontStyle: 'italic' }}>Pick your XI first to see matchups.</div>}
-      </div>
-
-      {/* RIGHT — their attack vs our batting (scouting, read-only) */}
-      <div style={colStyle}>
-        {head('Their attack → our batting')}
-        {myBatters.map(bat => {
-          const w = weakestDefence(bat);
-          const threat = bowlersFor(w, oppBowlers)[0];
-          return (
-            <div key={bat.id} style={{ padding: '8px 10px', borderRadius: 8, background: 'var(--surface2)', border: '1px solid var(--border)' }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-                <span style={{ fontWeight: 800, fontSize: 13 }}>{bat.overseas && '✈️ '}{bat.name}</span>
-                <span style={{ fontSize: 10, color: 'var(--text3)' }}>R{bat.rating}</span>
-                <span style={{ marginLeft: 'auto', fontSize: 10, color: 'var(--amber)', fontWeight: 800 }}>⚠ {w.label} {w.value}/10</span>
-              </div>
-              {threat && threat.value >= 6
-                ? <div style={{ fontSize: 10, color: 'var(--text3)', marginTop: 4 }}>Watch {threat.bowler.name} — {w.label.toLowerCase()} {threat.value}/10 vs your {w.value}/10</div>
-                : <div style={{ fontSize: 10, color: 'var(--green)', marginTop: 4 }}>No standout threat to this weakness</div>}
-            </div>
-          );
-        })}
-        {myBatters.length === 0 && <div style={{ fontSize: 11, color: 'var(--text3)', fontStyle: 'italic' }}>Pick your XI first.</div>}
-      </div>
-    </div>
-  );
 }
 
 // ─── TOSS DECISION ANALYSIS ──────────────────────────────────────────────────
@@ -370,6 +248,37 @@ function PitchConditionsCard({ conditions, toss, userWonToss, userBatsFirst }) {
 // basics: exactly 11, max 4 overseas (impact sub counts), ≥1 wicket-keeper, and a
 // nominated captain. selectedIds is the batting order (index 0 = opener).
 const MAX_XI_OS = 4;
+
+/**
+ * Form / fatigue / niggle flags for one Playing XI row (tactics automation,
+ * 2026-07-29 — see STATUS.md). Form uses tactics.js's getFormPct — a
+ * rating-derived proxy, not real simulated form (no per-player form exists
+ * pre-match; STATUS.md Flag C). Fatigue/niggle are the real fields that
+ * already affect simulation (STATUS.md §4: evalBatter/evalBowler/
+ * postMatchFatigueUpdate) — surfaced here as display-only, matching this
+ * task's scope (no new simulation wiring).
+ */
+function XIRowFlags({ player }) {
+  const formPct = getFormPct(player);
+  const formColor = formPct >= 80 ? 'var(--green)' : formPct >= 62 ? 'var(--brand)' : formPct >= 45 ? 'var(--amber)' : 'var(--red)';
+  const fatiguePct = getFatiguePct(player);
+  // Icon threshold matches evalBatter's real in-sim degradation point (>60),
+  // so "the icon is showing" tracks "this actually affects the match" rather
+  // than an arbitrary display cutoff.
+  const showFatigue = fatiguePct > 60;
+  return (
+    <span style={{ display: 'flex', alignItems: 'center', gap: 4, flexShrink: 0 }}>
+      <span title={`Form: ${formLabel(formPct)}`} style={{ width: 7, height: 7, borderRadius: '50%', background: formColor, display: 'inline-block' }} />
+      {showFatigue && (
+        <span title={`Fatigue: ${fatigueLabel(fatiguePct)} (${fatiguePct}%)`} style={{ fontSize: 10, color: fatiguePct > 75 ? 'var(--red)' : 'var(--amber)' }}>⚡</span>
+      )}
+      {player.niggle && (
+        <span title="Niggle — elevated injury risk" style={{ fontSize: 10, color: 'var(--red)' }}>🩹</span>
+      )}
+    </span>
+  );
+}
+
 function MatchXIPanel({ squad, xiIds, onChange, impactId, onImpact, captainId, onSetCaptain, brand = 'var(--brand)' }) {
   const [sel, setSel]   = useState(null); // { area:'xi'|'bench', idx?, id }
   const [warn, setWarn] = useState('');
@@ -462,6 +371,7 @@ function MatchXIPanel({ squad, xiIds, onChange, impactId, onImpact, captainId, o
                       <span style={{ flex: 1, minWidth: 0, fontWeight: 700, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{p.overseas && '✈️ '}{p.name}</span>
                       {p.role === 'WK' && <span style={{ fontSize: 9, background: 'rgba(255,215,0,0.16)', color: 'var(--gold)', padding: '1px 4px', borderRadius: 3, fontWeight: 800 }}>WK</span>}
                       <span style={{ fontSize: 9, color: 'var(--text3)', fontWeight: 800, flexShrink: 0 }}>{p.role}</span>
+                      <XIRowFlags player={p} />
                       {isCap
                         ? <span title="Season captain" style={{ fontSize: 10, background: 'var(--gold)', color: '#000', width: 17, height: 17, borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 900, flexShrink: 0 }}>©</span>
                         : <span onClick={(e) => nominateCap(id, e)} title={captainId ? 'Captain locked for season' : 'Nominate captain'} style={{ fontSize: 12, color: captainId ? 'var(--border2)' : 'var(--text3)', width: 17, textAlign: 'center', cursor: captainId ? 'default' : 'pointer', flexShrink: 0 }}>©</span>}
@@ -523,7 +433,6 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
   const captain = seasonCaptain || null;
   const [impactPlayerId, setImpactPlayerId] = useState(tactics?.impactPlayerId || null);
   const [toss, setToss]               = useState(tactics?.toss || 'bat');
-  const [matchupTargets, setMatchupTargets] = useState(tactics?.matchupTargets || []); // array of { batterId, bowlingType }
   const [showOppSidebar, setShowOppSidebar] = useState(true);
   const [tossResult, setTossResult] = useState(null); // { userWon, userBatsFirst } once rolled
 
@@ -536,6 +445,14 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
   const wkInXI          = selectedPlayers.some(p => p.role === 'WK');
   const canConfirm      = selectedIds.length === 11 && wkInXI;
 
+  // Squad-level coverage against the opponent's known threats (tactics
+  // automation, 2026-07-29, Flag A: TRAIT_COUNTERS is the canonical threat
+  // model — same taxonomy as the sidebar below). Plain recompute (not
+  // useMemo — selectedPlayers is a fresh array every render regardless, so
+  // memoizing on it wouldn't actually skip work) every render the XI
+  // changes, per the task's "coverage is computed, not stored" rule.
+  const coverage = getSquadCoverage(selectedPlayers, sortedOpp);
+
   const buildFinalTactics = (userBatsFirst, tossWon) => {
     const sortedBowl = [...selectedIds].sort((a, b) => {
       const ra = (squad || []).find(p => p.id === a)?.role;
@@ -543,7 +460,7 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
       const w = r => r === 'BOWL' ? 0 : r === 'AR' ? 1 : 2;
       return w(ra) - w(rb);
     });
-    return { batXI: selectedIds, bowlXI: sortedBowl, toss, captain, impactPlayerId, matchupTargets, userBatsFirst, tossWon };
+    return { batXI: selectedIds, bowlXI: sortedBowl, toss, captain, impactPlayerId, userBatsFirst, tossWon };
   };
 
   // Confirm: roll the toss now, show result + (if won) bat/bowl decision overlay
@@ -612,19 +529,41 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
           </div>
         )}
 
-        {/* Matchups — our attack vs their batting (assignable) + their attack vs ours (scouting) */}
+        {/* Threat Coverage — replaces the old manual per-over bowler assignment
+            (tactics automation, 2026-07-29). In-match bowling changes are now
+            fully automated; this is the pre-match question that's left: does
+            this XI have an answer for the opponent's known threats? */}
         <div className="card" style={{ margin: 0 }}>
-          <div className="label" style={{ marginBottom: 4 }}>Matchups</div>
-          <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 10, lineHeight: 1.5 }}>
-            Assign a bowler to a weak opposition batter (e.g. Bumrah yorkers at Pant) — we bring
-            them on when that batter is in. It's a form &amp; morale-based edge, not a guarantee.
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
+            <div className="label">Threat Coverage</div>
+            {coverage.length > 0 && (
+              <div style={{ fontSize: 10, fontWeight: 800 }}>
+                <span style={{ color: 'var(--brand)' }}>{coverage.filter(c => c.status === 'covered').length} covered</span>
+                {' · '}
+                <span style={{ color: 'var(--red)' }}>{coverage.filter(c => c.status === 'exposed').length} exposed</span>
+              </div>
+            )}
           </div>
-          <MatchupPlanner
-            myXI={selectedPlayers}
-            oppSquad={sortedOpp}
-            matchupTargets={matchupTargets}
-            onUpdate={setMatchupTargets}
-          />
+          <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 10, lineHeight: 1.5 }}>
+            Bowling changes are automatic in-match — this is what's left to plan:
+            does your XI counter what {opponent || 'the opposition'} is known for?
+          </div>
+          {coverage.length > 0 ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 260, overflowY: 'auto' }}>
+              {coverage.map(c => (
+                <div key={c.threatId} style={{ display: 'flex', alignItems: 'flex-start', gap: 7, padding: '6px 9px', borderRadius: 8, background: c.status === 'covered' ? 'rgba(34,224,163,0.08)' : 'rgba(248,113,113,0.08)' }}>
+                  <span style={{ fontSize: 11, fontWeight: 900, color: c.status === 'covered' ? 'var(--brand)' : 'var(--red)', flexShrink: 0, marginTop: 1 }}>
+                    {c.status === 'covered' ? '✓' : '⚠'}
+                  </span>
+                  <span style={{ fontSize: 11, lineHeight: 1.4 }}>{c.reason}</span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div style={{ fontSize: 11, color: 'var(--text3)', fontStyle: 'italic' }}>
+              {selectedPlayers.length ? 'No specific counterable threats detected in their squad.' : 'Pick your XI to see coverage.'}
+            </div>
+          )}
         </div>
 
         <button className="btn btn-primary btn-full" style={{ height: 54, fontSize: 15 }} disabled={!canConfirm} onClick={handleConfirm}>

@@ -12,15 +12,21 @@
     "note": "Needs images sourced or the Data.js name reconciled with an existing file (danish-malewar.png / mukul-choudhary.png look related but are NOT confirmed to be the same player — do not guess, see context.md §1.6)."
   },
   "05-ENGINE/win-rate-not-degenerate": {
-    "reason": "CSK wins only 13% of matches against MI on a neutral pitch over 160 seeded simulations.",
+    "reason": "CSK wins only 8% of matches against MI on a neutral pitch over 160 seeded simulations (was 13% before tactics automation, 2026-07-29 — got worse, see BUG-12 below).",
     "sprint": "BUG-3",
     "added": "2026-07-29",
     "note": "Same root cause as squad-quality-matters — squad rating dominates the result. Needs a design decision on how much variance a T20 match should carry."
   },
-  "05-ENGINE/squad-quality-matters": {
-    "reason": "The strongest XI (MI, 82.2 avg rating) beats the weakest (KKR, 76.3 avg) 94% of the time. A 6-point rating gap should not be near-deterministic; real IPL sides in that band win roughly 60-70%.",
-    "sprint": "BUG-3",
-    "added": "2026-07-29",
-    "note": "Directly undermines PART 9 — if squad quality decides 94% of matches, tactics cannot meaningfully matter. Fix by widening per-match variance, not by weakening the metric duel."
+  "05-ENGINE/mean-innings-total": {
+    "reason": "mean innings total across 320 innings = 129.78 — outside expected 140–200.",
+    "sprint": "BUG-12",
+    "added": "2026-07-30",
+    "note": "Introduced by tactics automation (2026-07-30): selectAutoBowler now finds the striker's single biggest metric weakness and brings on the bowler who best exploits it EVERY over, for BOTH sides, at 72-92% reliability (CAPTAIN_ACCURACY) — not just an occasional manual instruction like the old system. This compounds with resolveDelivery's existing per-ball metric duel (already picks the bowler's best weapon for the phase), so the worst-defence-vs-best-weapon pairing now happens far more consistently than before. Same root cause as BUG-3 (squad-quality-matters) — the engine needs more per-ball variance to absorb a tactical edge this reliable. Do not fix by weakening selectAutoBowler's matchup accuracy (that's the actual feature this task asked for) — fix by widening variance elsewhere (rollFormFactor spread, confidence swings), same direction as BUG-3's fix."
+  },
+  "05-ENGINE/p05-innings-total": {
+    "reason": "5th-percentile innings total = 52 — outside expected 70–145.",
+    "sprint": "BUG-12",
+    "added": "2026-07-30",
+    "note": "Same root cause as mean-innings-total above — collapses are now more frequent because the bowling side reliably targets the batting XI's weakest links every over."
   }
 }

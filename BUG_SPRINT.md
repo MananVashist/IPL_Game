@@ -1,13 +1,14 @@
 # Bug Sprint — opened 2026-07-29
 
 Findings from the first `npm run qa` sweep (156 automated checks across 8
-suites) plus the manual pass that accompanied it, and a second manual pass on
-2026-07-29 specifically auditing the Tactics screen and squad/roster
-navigability at the user's request.
+suites) plus the manual pass that accompanied it, a second manual pass on
+2026-07-29 auditing the Tactics screen and squad/roster navigability, and a
+third pass on 2026-07-30 auditing the tactics-automation rebuild (see
+`STATUS.md` for that task's full Phase 0 audit).
 
 **Fixed — round 1:** BUG-A … BUG-F (bottom of the file).
 **Fixed — round 2 (2026-07-29, tactics/squad audit):** BUG-9, BUG-11.
-**Open:** BUG-1 … BUG-8, BUG-10.
+**Open:** BUG-1 … BUG-8, BUG-10, BUG-12.
 
 Priority is by user impact × blast radius, not by effort.
 
@@ -86,6 +87,45 @@ confirmed by grep and a live playthrough before fixing:
 All three verified live end-to-end (mobile + desktop) after the fix: XI
 selection → toss → match sim still completes with `targetBowler` gone from the
 tactics object.
+
+## P1 — tactics automation (round 3, 2026-07-30)
+
+Per a separate, detailed spec: the tactics screen's manual per-over bowler
+assignment was replaced with automated in-match bowling changes (full audit
+in `STATUS.md`). One genuine game-balance side effect surfaced by the QA
+gate, not fixed in that pass:
+
+### BUG-12 · Automated bowling made scores drop and BUG-3's imbalance worse
+`src/EngineUtils.js` → `selectAutoBowler`
+
+Not a crash or logic bug — a real, measurable, explainable consequence of
+what was built. Over 320 seeded innings:
+
+| Metric | Before | After |
+|---|---|---|
+| Mean innings total | ~150s | **129.78** (target 140–200) |
+| 5th-percentile total | — | **52** (target 70–145) |
+| CSK vs MI win rate (BUG-3) | 13% | **8%** (target 15–85%) |
+
+`selectAutoBowler` finds the striker's single biggest metric weakness and
+brings on the bowler who best exploits it, at 72–92% reliability
+(`CAPTAIN_ACCURACY`), for **both sides, every over** — not an occasional
+manual instruction like the old system, which only nudged probabilities for
+one user-picked batter when explicitly set. This compounds with
+`resolveDelivery`'s existing per-ball metric duel (already picks the
+bowler's best weapon for the phase), so the worst-defence-vs-best-weapon
+pairing now happens far more consistently than before.
+
+- **Guarded by** `05-ENGINE/mean-innings-total`,
+  `05-ENGINE/p05-innings-total` (both new, baselined) and
+  `05-ENGINE/win-rate-not-degenerate` (pre-existing BUG-3 baseline, number
+  updated).
+- **Same root cause as BUG-3** — the engine needs more per-ball/per-match
+  variance to absorb a tactical edge this reliable. **Fix direction:** widen
+  variance elsewhere (`rollFormFactor` spread, bowler confidence swings), not
+  by weakening `selectAutoBowler`'s matchup accuracy — accurate matchup
+  exploitation is the feature that was asked for; the fix belongs in the
+  same place as BUG-3's.
 
 ---
 

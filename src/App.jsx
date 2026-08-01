@@ -683,8 +683,10 @@ export default function App() {
       return row;
     });
 
-    // Apply fatigue from match day
-    const updatedMySquad = postMatchFatigueUpdate(mySquad, matchTactics.batXI || [], matchTactics.bowlXI || []);
+    // Apply fatigue from match day. seasonCaptain (4th arg, tactics automation
+    // 2026-07-29): a proven captain in the XI mitigates the fatigue-gain rate
+    // — see postMatchFatigueUpdate's Flag B doc in MatchEngine.js.
+    const updatedMySquad = postMatchFatigueUpdate(mySquad, matchTactics.batXI || [], matchTactics.bowlXI || [], seasonCaptain);
     setMySquad(updatedMySquad);
     setAllSquads(prev => ({ ...prev, [myTeam]: updatedMySquad }));
 
@@ -721,7 +723,7 @@ export default function App() {
     } else {
       setPhase("season");
     }
-  }, [matchScorecard, currentMatch, myTeam, mySquad, matchTactics, schedule, standings, allSquads]);
+  }, [matchScorecard, currentMatch, myTeam, mySquad, matchTactics, schedule, standings, allSquads, seasonCaptain]);
 
   // Advance to next season cycle — with transition animation
   const handleNextSeason = useCallback(() => {
@@ -1184,7 +1186,7 @@ export default function App() {
       {/* ── MATCHDAY TACTICS ── */}
       {phase === "tactics" && (
         <div className="screen" style={{ maxWidth: "1400px" }}>
-          <HelpBanner text="Set your Playing XI and batting order, then the toss. Assign a bowler to exploit a specific opposition batter in Matchups — the system suggests the biggest metric gap; you can accept it or pick your own." />
+          <HelpBanner text="Set your Playing XI, batting order and captain, then the toss. In-match bowling changes are automatic — check Threat Coverage to see whether this XI answers the opposition's known threats before you confirm." />
           <div style={{ marginBottom: 20 }}>
             <div className="display" style={{ fontSize: 36, fontWeight: 900 }}>MATCH DAY {currentMatch?.id}</div>
             <div style={{ fontSize: 14, color: "var(--text3)", marginTop: 4 }}>

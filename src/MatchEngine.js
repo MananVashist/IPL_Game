@@ -2,7 +2,7 @@
 // Ball-by-ball match simulation. All match logic lives here.
 // Imports shared utilities from EngineUtils.js.
 
-import { getTraitLevel, getMetricSafe } from './EngineUtils';
+import { getTraitLevel, getMetricSafe, getPhaseForOver, selectAutoBowler } from './EngineUtils';
 
 // ─── WEATHER & PITCH ──────────────────────────────────────────────────────────
 
@@ -380,76 +380,29 @@ function isEligibleBowler(player) {
 }
 
 /**
- * Score how well-suited a bowler is to the current phase, using their metric
- * profile. Used to break ties when multiple bowlers have bowled the same
- * number of overs — ensures swing bowlers actually get the new ball, death
- * specialists actually bowl at the death, etc.
+ * Pick the bowler for this over — fully automated (tactics automation,
+ * 2026-07-29; see STATUS.md). Replaces the old pickBowler, which additionally
+ * respected tactics.bowlXI ordering as a soft user preference and a manual
+ * per-batter matchup assignment; both are gone by design — the only pre-match
+ * lever left for bowling is who's in the XI and who's captain.
+ *
+ * Wraps EngineUtils' selectAutoBowler (matchup-scoring against the striker,
+ * phase-fit tiebreak, captain-accuracy-gated pick vs. next-best) with the
+ * pre-existing role/PART_TIME_SNIPER eligibility filter and a final fallback
+ * for the case selectAutoBowler can't find anyone genuinely eligible this
+ * over (a short bowling attack can exhaust the 4-over cap + no-consecutive
+ * rule) — the innings must never stall with no bowler at all.
  */
-function phaseSuitabilityScore(bowler, phase) {
-  const isSpin = bowler.traits?.some(t =>
-    t.startsWith('SPIN') || t.startsWith('MYSTERY_WEAPON') || t.startsWith('SLOW_CUTTER') || t.startsWith('CONTAINER'));
-  if (phase === 'POWERPLAY') {
-    return isSpin
-      ? getMetricSafe(bowler, 'bowling.turn') * 0.6 // spin less preferred in PP, still possible
-      : Math.max(getMetricSafe(bowler, 'bowling.swing'), getMetricSafe(bowler, 'bowling.bouncer'));
-  }
-  if (phase === 'DEATH') {
-    return isSpin
-      ? getMetricSafe(bowler, 'bowling.turn') * 0.5 // spin weakest preference at death
-      : Math.max(getMetricSafe(bowler, 'bowling.yorker'), getMetricSafe(bowler, 'bowling.bouncer'));
-  }
-  // MIDDLE — spin and containment both valued
-  return isSpin
-    ? getMetricSafe(bowler, 'bowling.turn')
-    : Math.max(getMetricSafe(bowler, 'bowling.line_and_length'), getMetricSafe(bowler, 'bowling.slower_ball'));
-}
-
-/**
- * Pick the bowler for this over.
- * - Respects the user's bowlXI order as a soft preference: earlier-listed
- *   bowlers (who were sorted bowlers-first by role in MatchdayTacticsUI) get
- *   first claim on overs, but the 4-over cap and phase suitability still apply.
- * - When no user tactics are supplied (AI side), falls back to picking the
- *   bowler whose metric profile best suits the current phase among those
- *   with the fewest overs bowled — so AI sides also use specialists sensibly.
- */
-function pickBowler(bowlers, oversBowled, phase, tactics, striker, prevBowlerId) {
-  const underLimit = bowlers.filter(b => (oversBowled[b.id] || 0) < 4);
-  const eligible   = underLimit.filter(isEligibleBowler);
-  const pool = eligible.length ? eligible : underLimit;
+function selectBowlerForOver(bowlers, oversUsed, overNum, striker, captainTier, lastOverBowlerId) {
+  const eligible = bowlers.filter(isEligibleBowler);
+  const pool = eligible.length ? eligible : bowlers;
   if (!pool.length) return bowlers[0];
 
-  // Matchup preference (user's "bring Bumrah on when Pant is in"): if the batter
-  // on strike has an assigned matchup bowler who is available this over (under
-  // their 4-over limit, not bowling consecutive overs), bring them on.
-  const mt = tactics?.matchupTargets?.find(t => t.bowlerId && t.batterId === striker?.id);
-  if (mt && mt.bowlerId !== prevBowlerId) {
-    const assigned = pool.find(b => b.id === mt.bowlerId);
-    if (assigned) return assigned;
-  }
+  const chosen = selectAutoBowler({ overNum, availableBowlers: pool, striker, captainTier, lastOverBowlerId, oversUsed });
+  if (chosen) return chosen;
 
-  const min   = Math.min(...pool.map(b => oversBowled[b.id] || 0));
-  const least = pool.filter(b => (oversBowled[b.id] || 0) === min);
-  if (least.length === 1) return least[0];
-
-  // User-specified bowling order: prefer whoever appears earliest in tactics.bowlXI
-  const userOrder = tactics?.bowlXI;
-  if (userOrder?.length) {
-    const ordered = [...least].sort((a, b) => {
-      const ai = userOrder.indexOf(a.id), bi = userOrder.indexOf(b.id);
-      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
-    });
-    // Among the top-ranked (lowest index) tied bowlers, still let phase suitability
-    // break further ties so a death specialist isn't forced into the powerplay
-    // purely because they were listed first.
-    const topRank = userOrder.indexOf(ordered[0].id);
-    const topTied = ordered.filter(b => userOrder.indexOf(b.id) === topRank);
-    if (topTied.length === 1) return topTied[0];
-    return topTied.sort((a, b) => phaseSuitabilityScore(b, phase) - phaseSuitabilityScore(a, phase))[0];
-  }
-
-  // No explicit user order (AI side): pick by phase suitability among tied bowlers
-  return least.sort((a, b) => phaseSuitabilityScore(b, phase) - phaseSuitabilityScore(a, phase))[0];
+  const min = Math.min(...pool.map(b => oversUsed[b.id] || 0));
+  return pool.find(b => (oversUsed[b.id] || 0) === min) || pool[0];
 }
 
 // ─── INNINGS LOOP ─────────────────────────────────────────────────────────────
@@ -457,6 +410,18 @@ function pickBowler(bowlers, oversBowled, phase, tactics, striker, prevBowlerId)
 function simulateInningsCore(batters, bowlers, venue, tactics, inningsNum, targetScore, conditions, fm, syn, pauseAt, resumeFrom) {
   const bats = batters.filter(Boolean), bwls = bowlers.filter(Boolean);
   if (!bats.length || !bwls.length) return { runs: 130, wickets: 10, overs: 20, playerStats: [], bowlerStats: [], paused: false };
+
+  // Fielding captain's skill tier — only meaningful when the USER's side is
+  // bowling this innings. `tactics` is non-null exactly then (see
+  // simulateFullMatch/resumeMatch: `userBatsFirst ? null : tactics` /
+  // `userBatsFirst ? tacs : null` — an existing convention this reuses rather
+  // than adding a new parameter). AI opponents have no captain concept
+  // anywhere in the codebase (STATUS.md §5/§6 found none), so their bowling
+  // captain always defaults to 'developing' — not a fabricated skill level,
+  // just the neutral default per STATUS.md's Data model additions rule.
+  const captainTier = tactics
+    ? (bwls.find(p => p.id === tactics.captain)?.captainTier || 'developing')
+    : 'developing';
 
   let runs = resumeFrom?.runs || 0, wickets = resumeFrom?.wickets || 0, ballsBowled = resumeFrom?.ballsBowled || 0;
   let si = resumeFrom?.strikerIdx || 0, nsi = resumeFrom?.nonStrikerIdx || 1;
@@ -482,9 +447,9 @@ function simulateInningsCore(batters, bowlers, venue, tactics, inningsNum, targe
     }
     if (targetScore !== null && runs >= targetScore) break;
 
-    const phase = over < 6 ? 'POWERPLAY' : over >= 16 ? 'DEATH' : 'MIDDLE';
+    const phase = getPhaseForOver(over);
     const wv    = applyWeather(venue || { paceMod: 1, spinMod: 1 }, conditions, over, inningsNum);
-    const ab    = pickBowler(bwls, ob, phase, tactics, bats[si], prevBowlerId) || bwls[0];
+    const ab    = selectBowlerForOver(bwls, ob, over, bats[si], captainTier, prevBowlerId);
     prevBowlerId = ab.id;
     const bStat = bStats.find(b => b.id === ab.id) || bStats[0];
     ob[ab.id]   = (ob[ab.id] || 0) + 1;
@@ -550,12 +515,17 @@ export function preMatchFitnessCheck(squad, batXI, bowlXI) {
   return events;
 }
 
-export function postMatchFatigueUpdate(squad, batXI, bowlXI) {
-  const playing   = new Set([...(batXI || []), ...(bowlXI || [])]);
-  const hasLeader = (squad || []).some(p =>
-    playing.has(p.id) && (getTraitLevel(p, 'LEADERSHIP') > 0 || getTraitLevel(p, 'CAPTAIN_MATERIAL') > 0)
-  );
-  const gain    = hasLeader ? 10 : 15;
+export function postMatchFatigueUpdate(squad, batXI, bowlXI, captainId) {
+  const playing = new Set([...(batXI || []), ...(bowlXI || [])]);
+  // Fatigue-gain mitigation from a strong captain in the XI. Previously
+  // checked for LEADERSHIP/CAPTAIN_MATERIAL traits, which no player in
+  // Data.js has ever carried (STATUS.md §4/§6) — always false, dead code.
+  // Now checks the real season captain's captainTier instead (tactics
+  // automation, 2026-07-29, Flag B). Falls back to the old (worse) rate if no
+  // captain is nominated yet, or the captain isn't in this match's XI.
+  const captain = captainId ? (squad || []).find(p => p.id === captainId) : null;
+  const hasProvenCaptain = playing.has(captainId) && captain?.captainTier === 'proven';
+  const gain    = hasProvenCaptain ? 10 : 15;
   const recover = 20;
   return (squad || []).map(p => ({
     ...p,
@@ -596,7 +566,14 @@ export function simulateFullMatch(mySquad, oppTeam, allSquads, tactics, venue, o
   const oppBat = oppSq.slice(0, 11), oppBowl = oppSq.slice(0, 11);
 
   const { tossWon, userBatsFirst } = preRolledToss || rollToss(tactics?.toss);
-  const mentorInXI   = myBat.some(p => getTraitLevel(p, 'LEADERSHIP') > 0 || getTraitLevel(p, 'CAPTAIN_MATERIAL') > 0);
+  // Flag B (STATUS.md): real captain signal instead of the dead LEADERSHIP/
+  // CAPTAIN_MATERIAL trait check — true when the nominated captain is
+  // actually in this match's Playing XI and rated "proven". mentorInXI itself
+  // is still only threaded through to the result object (STATUS.md §6) with
+  // no consumer — fixing what feeds it, not adding a new consumer, since
+  // that's a separate, unscoped decision.
+  const captainInXI = myBat.find(p => p.id === tactics?.captain);
+  const mentorInXI  = captainInXI?.captainTier === 'proven';
 
   const [i1Bat, i1Bowl, i2Bat, i2Bowl] = userBatsFirst
     ? [myBat, oppBowl, oppBat, myBowl]

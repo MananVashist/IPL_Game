@@ -309,3 +309,250 @@ export function getAuctionBadges(player) {
     weaknesses: sorted.slice(-2).reverse(), // worst first
   };
 }
+
+// ─── MATCHUP SCORING (relocated from MatchComponents.jsx) ─────────────────────
+// Moved here — not duplicated — from MatchComponents.jsx's MatchupPlanner, per
+// the tactics-automation task (STATUS.md Phase 0 §2). This is genuinely a pure
+// helper (a function of player metrics/traits, no component state), so per
+// file ownership it belongs here, not in a UI file. MatchComponents.jsx now
+// imports these instead of defining local copies — used by (a) the read-only
+// "their attack vs our batting" scouting column that survives the removal of
+// the manual assignment UI, and (b) selectAutoBowler below, which replaces
+// that manual assignment with automated in-match selection.
+
+// Batter defence metric → { instruction type, the bowling metric that exploits
+// it, display label }. Metric-based — see STATUS.md §2 for why this is a
+// different (and separate, intentionally not merged) taxonomy from
+// TRAIT_COUNTERS below.
+export const WEAKNESS_MAP = {
+  'pace_vs.swing':           { type: 'pace',       bowlMetric: 'bowling.swing',              label: 'Swing' },
+  'pace_vs.bouncer':         { type: 'short_ball', bowlMetric: 'bowling.bouncer',            label: 'Short ball' },
+  'pace_vs.line_and_length': { type: 'container',  bowlMetric: 'bowling.line_and_length',    label: 'Line & length' },
+  'pace_vs.yorker':          { type: 'yorker',     bowlMetric: 'bowling.yorker',             label: 'Yorkers' },
+  'pace_vs.slower_ball':     { type: 'pace',       bowlMetric: 'bowling.slower_ball',        label: 'Slower balls' },
+  'spin_vs.turn':            { type: 'spin',       bowlMetric: 'bowling.turn',               label: 'Turn' },
+  'spin_vs.bounce':          { type: 'spin',       bowlMetric: 'bowling.bounce_bowl',        label: 'Spin bounce' },
+  'spin_vs.googly_doosra':   { type: 'spin',       bowlMetric: 'bowling.googly_doosra_bowl', label: 'Googly / doosra' },
+  'spin_vs.drift':           { type: 'spin',       bowlMetric: 'bowling.drift_bowl',         label: 'Drift' },
+  'spin_vs.topspin':         { type: 'spin',       bowlMetric: 'bowling.topspin_bowl',       label: 'Topspin' },
+};
+
+/** A batter's single biggest weakness (lowest defence metric). */
+export function weakestDefence(batter) {
+  let worst = null;
+  for (const key in WEAKNESS_MAP) {
+    const v = getMetricSafe(batter, key);
+    if (worst === null || v < worst.value) worst = { key, value: v, ...WEAKNESS_MAP[key] };
+  }
+  return worst;
+}
+
+/** Rank a set of bowlers for exploiting a given weakness (highest matching bowling metric first). */
+export function bowlersFor(weakness, bowlers) {
+  return [...(bowlers || [])]
+    .map(b => ({ bowler: b, value: getMetricSafe(b, weakness.bowlMetric) }))
+    .sort((a, b) => b.value - a.value);
+}
+
+// Trait → { counter trait, display tip }. Trait-based — this is the "opposition
+// key threats" taxonomy already shown on the tactics screen's opposition
+// sidebar (STATUS.md Flag A). Entries with counter:null (SPIN_BASH/PACE_BASH)
+// are "avoid bowling that type" advice, not a specific-player counter, and are
+// intentionally excluded from getSquadCoverage below for that reason.
+export const TRAIT_COUNTERS = {
+  SHORT_BALL_VULNERABLE: { counter: 'SHORT_BALL_SPECIALIST', tip: 'Bowl short — exploits this weakness' },
+  SPIN_BASH:             { counter: null,                     tip: 'Avoid spin — batter dominates spinners' },
+  PACE_BASH:             { counter: null,                     tip: 'Avoid pace — batter dominates pacers' },
+  ANCHOR:                { counter: 'MYSTERY_WEAPON',         tip: 'Use mystery weapon — unsettles anchors' },
+  PP_EXPLOSIVE:          { counter: 'SWING_PRODIGY',          tip: 'New ball swing in PP — limits explosiveness' },
+  DEATH_FINISHER:        { counter: 'YORKER_MACHINIST',       tip: 'Yorkers at death — neutralises finisher' },
+  CAMEO_SPECIALIST:      { counter: 'CONTAINER',              tip: 'Container bowler — dries up quick cameos' },
+};
+
+// ─── AUTOMATED BOWLER SELECTION (tactics automation) ───────────────────────────
+// Replaces the manual per-over "assign bowler to batter" UI (MatchupPlanner's
+// left column, removed from MatchComponents.jsx) — in-match bowling changes
+// are now fully automated. See STATUS.md for the Phase 0 audit this was built
+// against, and its Flag resolutions for the design decisions baked in here.
+
+/**
+ * Match phase for a given over. `overNum` is 0-indexed, matching the existing
+ * simulateInningsCore loop convention (`for (let over = 0; over < 20; over++)`
+ * — over 0 is the first over of the innings). This is a same-behavior
+ * extraction of the ternary that was previously inlined at the pickBowler
+ * call site (`over < 6 ? 'POWERPLAY' : over >= 16 ? 'DEATH' : 'MIDDLE'`).
+ */
+export function getPhaseForOver(overNum) {
+  if (overNum < 6)   return 'POWERPLAY';
+  if (overNum >= 16) return 'DEATH';
+  return 'MIDDLE';
+}
+
+/**
+ * Score how well-suited a bowler is to a match phase, using their metric
+ * profile. Relocated from MatchEngine.js's old pickBowler (2026-07-29,
+ * tactics automation) — selectAutoBowler needs it as a phase-fit tiebreak
+ * (design decision made after Flag A–F: pure matchup-scoring alone could pick
+ * a phase-inappropriate bowler, e.g. a death specialist in the powerplay,
+ * whenever the matchup math favoured it). Same body as before; only the
+ * location and export changed.
+ */
+export function phaseSuitabilityScore(bowler, phase) {
+  const isSpin = bowler.traits?.some(t =>
+    t.startsWith('SPIN') || t.startsWith('MYSTERY_WEAPON') || t.startsWith('SLOW_CUTTER') || t.startsWith('CONTAINER'));
+  if (phase === 'POWERPLAY') {
+    return isSpin
+      ? getMetricSafe(bowler, 'bowling.turn') * 0.6 // spin less preferred in PP, still possible
+      : Math.max(getMetricSafe(bowler, 'bowling.swing'), getMetricSafe(bowler, 'bowling.bouncer'));
+  }
+  if (phase === 'DEATH') {
+    return isSpin
+      ? getMetricSafe(bowler, 'bowling.turn') * 0.5 // spin weakest preference at death
+      : Math.max(getMetricSafe(bowler, 'bowling.yorker'), getMetricSafe(bowler, 'bowling.bouncer'));
+  }
+  // MIDDLE — spin and containment both valued
+  return isSpin
+    ? getMetricSafe(bowler, 'bowling.turn')
+    : Math.max(getMetricSafe(bowler, 'bowling.line_and_length'), getMetricSafe(bowler, 'bowling.slower_ball'));
+}
+
+/**
+ * Eligibility for one bowler on one specific over: the 4-overs-per-bowler cap,
+ * plus no bowling consecutive overs. Per STATUS.md Flag F, no-consecutive-overs
+ * is NEW behavior in the general selection path — the old pickBowler only
+ * enforced it inside the (now-removed) manual matchup-assignment special case.
+ *
+ * Does NOT check role/PART_TIME_SNIPER eligibility (bowling-capable at all) —
+ * that's the pre-existing, separate isEligibleBowler check in MatchEngine.js;
+ * the caller filters to bowling-capable players before this.
+ *
+ * @param bowlerId
+ * @param lastOverBowlerId  id of whoever bowled the immediately preceding
+ *                          over, or null before the innings' first over
+ * @param oversUsed         { [bowlerId]: overs already bowled this innings }
+ */
+export function canBowlerBowlOver(bowlerId, lastOverBowlerId, oversUsed) {
+  if (bowlerId === lastOverBowlerId) return false;
+  if ((oversUsed[bowlerId] || 0) >= 4) return false;
+  return true;
+}
+
+/**
+ * How often the automated selection picks the statistically-best bowler for
+ * the over vs. settles for the next-best eligible one. Placeholder values —
+ * tune once real matches have been played against them.
+ *
+ * Every player defaults to "developing" until a real captaincy rating exists
+ * (STATUS.md's Data model additions note — no player currently carries a
+ * captainTier field in Data.js; callers should read
+ * `player.captainTier || 'developing'`). Do NOT hand-assign "proven" to
+ * specific named players here or anywhere else without a cited source — that
+ * is a pipeline decision, not something to fabricate in-app (context.md §1.6).
+ */
+export const CAPTAIN_ACCURACY = { proven: 0.92, developing: 0.72 };
+
+/**
+ * Automated bowler selection for one over. Ranks eligible bowlers using the
+ * same matchup-scoring logic that powered the removed manual "Assign"
+ * suggestion (weakestDefence + bowlersFor, above): find the striker's biggest
+ * metric gap, then rank the bowling attack against it. Bowlers tied on that
+ * matchup value (common — metrics are 1–10 integers) are then ordered by
+ * phase-fit (phaseSuitabilityScore), so a death specialist doesn't get pulled
+ * into the powerplay purely because of a striker-specific coincidence — a
+ * design decision made after the four original flags, not part of the
+ * original prompt's spec (see STATUS.md). captainTier then decides whether
+ * the resulting top pick actually comes on, or whether selection settles for
+ * the next-ranked eligible option instead — this is what makes captaincy
+ * matter, without making bowler choice deterministic.
+ *
+ * Returns null if no bowler is eligible this over (4-over cap / consecutive-
+ * over rule exhausts the pool) — the caller is responsible for a final
+ * fallback, mirroring the old pickBowler's `if (!pool.length) return
+ * bowlers[0]` at the call site (MatchEngine.js), since "there is truly no one
+ * left to bowl" needs a match-level decision this function shouldn't make.
+ *
+ * @param overNum          0-indexed over number (see getPhaseForOver)
+ * @param availableBowlers bowlers already filtered for role/PART_TIME_SNIPER
+ *                         eligibility by the caller (isEligibleBowler)
+ * @param striker          the batter on strike — needs .metrics for
+ *                          weakestDefence (STATUS.md Flag naming: the prompt
+ *                          named this `strikerTraits`, but the real scoring
+ *                          logic found in Phase 0 is metric-based, not
+ *                          trait-based, so it needs the whole player object)
+ * @param captainTier      'proven' | 'developing' — the fielding team's captain
+ * @param lastOverBowlerId id of whoever bowled the previous over, or null
+ * @param oversUsed        { [bowlerId]: overs already bowled this innings }
+ */
+export function selectAutoBowler({ overNum, availableBowlers, striker, captainTier, lastOverBowlerId, oversUsed }) {
+  const eligible = (availableBowlers || []).filter(b => canBowlerBowlOver(b.id, lastOverBowlerId, oversUsed));
+  if (!eligible.length) return null;
+
+  const phase    = getPhaseForOver(overNum ?? 0);
+  const weakness = striker ? weakestDefence(striker) : null;
+  const ranked   = weakness ? bowlersFor(weakness, eligible) : null;
+
+  // No exploitable weakness found (shouldn't happen in practice — every
+  // batter has a lowest metric — but stay defensive): fall back to
+  // fewest-overs-bowled with a phase-fit tiebreak.
+  if (!ranked || !ranked.length) {
+    const min   = Math.min(...eligible.map(b => oversUsed[b.id] || 0));
+    const least = eligible.filter(b => (oversUsed[b.id] || 0) === min);
+    return least.sort((a, b) => phaseSuitabilityScore(b, phase) - phaseSuitabilityScore(a, phase))[0];
+  }
+
+  // Phase-fit tiebreak among bowlers tied on matchup value.
+  const topValue = ranked[0].value;
+  const topTier  = ranked.filter(r => r.value === topValue)
+    .sort((a, b) => phaseSuitabilityScore(b.bowler, phase) - phaseSuitabilityScore(a.bowler, phase));
+  const reranked = [...topTier, ...ranked.filter(r => r.value !== topValue)];
+
+  const accuracy = CAPTAIN_ACCURACY[captainTier] ?? CAPTAIN_ACCURACY.developing;
+  const pickTop  = Math.random() < accuracy;
+  const chosen   = pickTop ? reranked[0] : (reranked[1] || reranked[0]);
+  return chosen.bowler;
+}
+
+/**
+ * Squad-level coverage summary against an opponent's known threats, for the
+ * pre-match Playing XI screen. Per STATUS.md Flag A, "key threats" =
+ * TRAIT_COUNTERS — the same taxonomy already shown on the tactics screen's
+ * opposition sidebar, so this panel and that sidebar agree rather than
+ * introducing a fourth threat model on top of the three Phase 0 already found.
+ *
+ * One threat instance per (opposition player, TRAIT_COUNTERS entry they
+ * trigger) — e.g. "MS Dhoni has ANCHOR" is one instance. "covered" if any
+ * Playing XI player has the counter trait at level >= 3; else "exposed".
+ * Entries with no counter defined (SPIN_BASH / PACE_BASH) are excluded — see
+ * TRAIT_COUNTERS' doc comment above for why.
+ *
+ * Computed at render time, never persisted, per the "coverage is derived, not
+ * stored" data-model rule.
+ *
+ * @param playingXI        array of the user's selected Playing XI players
+ * @param oppositionSquad  the opposition's squad (STATUS.md Flag naming: the
+ *                         prompt named this `oppositionKeyThreats` as if a
+ *                         flat threat list existed elsewhere already — Phase 0
+ *                         found threats are derived per-opponent-player via
+ *                         TRAIT_COUNTERS, so this takes the actual squad and
+ *                         derives them here, matching how the sidebar does it)
+ * @returns [{ threatId, status: 'covered'|'exposed', reason }]
+ */
+export function getSquadCoverage(playingXI, oppositionSquad) {
+  const xi  = playingXI || [];
+  const out = [];
+  for (const opp of (oppositionSquad || [])) {
+    for (const [trait, info] of Object.entries(TRAIT_COUNTERS)) {
+      if (!info.counter) continue;                    // not counterable — see TRAIT_COUNTERS doc
+      if (getTraitLevel(opp, trait) <= 0) continue;
+      const counterer = xi.find(p => getTraitLevel(p, info.counter) >= 3);
+      out.push({
+        threatId: `${opp.id}-${trait}`,
+        status:   counterer ? 'covered' : 'exposed',
+        reason:   counterer
+          ? `${opp.name} (${info.tip}) — countered by ${counterer.name}`
+          : `${opp.name} (${info.tip}) — no counter in the XI`,
+      });
+    }
+  }
+  return out;
+}
