@@ -357,8 +357,11 @@ export function bowlersFor(weakness, bowlers) {
 // Trait → { counter trait, display tip }. Trait-based — this is the "opposition
 // key threats" taxonomy already shown on the tactics screen's opposition
 // sidebar (STATUS.md Flag A). Entries with counter:null (SPIN_BASH/PACE_BASH)
-// are "avoid bowling that type" advice, not a specific-player counter, and are
-// intentionally excluded from getSquadCoverage below for that reason.
+// are "avoid bowling that type" advice, not a specific-player counter — there
+// is no XI member who fixes this by being in the squad, only a pitch that
+// makes that type of bowling unavoidable. getSquadCoverage below surfaces
+// these only when the venue actually amplifies them (spinMod/paceMod > 1.05),
+// since otherwise "the plan is just don't bowl X at them" isn't worth a line.
 export const TRAIT_COUNTERS = {
   SHORT_BALL_VULNERABLE: { counter: 'SHORT_BALL_SPECIALIST', tip: 'Bowl short — exploits this weakness' },
   SPIN_BASH:             { counter: null,                     tip: 'Avoid spin — batter dominates spinners' },
@@ -512,6 +515,35 @@ export function selectAutoBowler({ overNum, availableBowlers, striker, captainTi
   return chosen.bowler;
 }
 
+// Which phase a threat trait inherently belongs to — used to drop implausible
+// pairings (a #5/#6 batter's powerplay-swing "exposure" isn't a real concern;
+// a top-order batter's death-finishing gap isn't either). ANY = the threat is
+// about bowling TYPE (spin/pace), not timing, so it applies regardless of
+// when the batter comes in.
+const THREAT_PHASE = {
+  PP_EXPLOSIVE:           'POWERPLAY',
+  ANCHOR:                 'MIDDLE',
+  DEATH_FINISHER:         'DEATH',
+  CAMEO_SPECIALIST:       'DEATH',
+  SHORT_BALL_VULNERABLE:  'ANY',
+  SPIN_BASH:              'ANY',
+  PACE_BASH:              'ANY',
+};
+
+/**
+ * Which threat phases are plausible for a batter at this position in the
+ * order. Approximate on purpose — there is no tracked "opposition batting
+ * order" in this app (see STATUS.md's Opposition XI mismatch finding), only
+ * their squad list. `idx` is the position within oppXI as passed to
+ * getSquadCoverage — see that function's doc for why that must be the
+ * engine-consistent array-order top 11, not a rating-sorted list.
+ */
+function plausiblePhasesForPosition(idx) {
+  if (idx <= 2) return new Set(['POWERPLAY', 'MIDDLE', 'ANY']);   // openers / first drop
+  if (idx <= 6) return new Set(['MIDDLE', 'DEATH', 'ANY']);       // middle order
+  return new Set(['DEATH', 'ANY']);                                // finishers / tail
+}
+
 /**
  * Squad-level coverage summary against an opponent's known threats, for the
  * pre-match Playing XI screen. Per STATUS.md Flag A, "key threats" =
@@ -519,40 +551,141 @@ export function selectAutoBowler({ overNum, availableBowlers, striker, captainTi
  * opposition sidebar, so this panel and that sidebar agree rather than
  * introducing a fourth threat model on top of the three Phase 0 already found.
  *
- * One threat instance per (opposition player, TRAIT_COUNTERS entry they
- * trigger) — e.g. "MS Dhoni has ANCHOR" is one instance. "covered" if any
- * Playing XI player has the counter trait at level >= 3; else "exposed".
- * Entries with no counter defined (SPIN_BASH / PACE_BASH) are excluded — see
- * TRAIT_COUNTERS' doc comment above for why.
+ * Redesigned 2026-07-30 after user feedback that the first version was
+ * noisy and misleading: it flagged threats regardless of when in the innings
+ * they'd matter (a #5 batter's powerplay-swing gap isn't real), scanned the
+ * opponent's whole ~25-man squad instead of their actual top 11, and reused
+ * one strong all-rounder as "the counter" for every unrelated threat with no
+ * signal that a bowler can't be in two phases at once. Three changes:
  *
- * Computed at render time, never persisted, per the "coverage is derived, not
- * stored" data-model rule.
+ *  1. Only the opponent's top 11, in ARRAY order — not oppSquad.sort(rating).
+ *     Array order is what simulateFullMatch actually slices for the match
+ *     (oppSq.slice(0,11) in MatchEngine.js), so this stays consistent with
+ *     what will really happen, and position within that order is the batting-
+ *     order proxy used for phase plausibility (see plausiblePhasesForPosition
+ *     — this is a heuristic, not real tracked batting-order data).
+ *  2. Each threat is tagged with its inherent phase (THREAT_PHASE) and
+ *     dropped if implausible for that batter's position band.
+ *  3. `stretched`: if the same XI player is the ONLY counter for threats in
+ *     two different real phases, that's flagged rather than hidden — they
+ *     can't bowl the powerplay and the death. Selection stays fully
+ *     automated (selectAutoBowler decides in-match); this only surfaces the
+ *     tension so it's visible pre-match, per the user's explicit choice not
+ *     to add a manual phase-assignment board (that was tried once already —
+ *     see the tactics-automation prompt — and discarded as not a real
+ *     decision; a pure warning keeps automation intact).
+ *  4. SPIN_BASH/PACE_BASH threats get a venue note when the pitch amplifies
+ *     them (spinMod/paceMod > 1.05) and the XI has no counter — reuses the
+ *     venue mods already in VENUES/MatchEngine, not a new pitch model.
  *
- * @param playingXI        array of the user's selected Playing XI players
- * @param oppositionSquad  the opposition's squad (STATUS.md Flag naming: the
- *                         prompt named this `oppositionKeyThreats` as if a
- *                         flat threat list existed elsewhere already — Phase 0
- *                         found threats are derived per-opponent-player via
- *                         TRAIT_COUNTERS, so this takes the actual squad and
- *                         derives them here, matching how the sidebar does it)
- * @returns [{ threatId, status: 'covered'|'exposed', reason }]
+ * @param playingXI  array of the user's selected Playing XI players
+ * @param oppXI      the opponent's top 11 in array order (NOT rating-sorted —
+ *                   pass allSquads[opponent].slice(0,11), matching what the
+ *                   engine will actually simulate; the sidebar's rating-sorted
+ *                   list is fine for browsing but wrong here)
+ * @param venue      optional venue object ({ paceMod, spinMod, parScore, ... })
+ * @returns {
+ *   threats:   [{ threatId, phase, status:'covered'|'exposed', reason, counterer }],
+ *   stretched: [{ name, phases: string[] }],
+ * }
  */
-export function getSquadCoverage(playingXI, oppositionSquad) {
+export function getSquadCoverage(playingXI, oppXI, venue) {
   const xi  = playingXI || [];
-  const out = [];
-  for (const opp of (oppositionSquad || [])) {
+  const top = (oppXI || []).slice(0, 11);
+  const v   = venue || {};
+  const threats = [];
+  const counterUsage = {}; // counterer id -> { name, phases: Set }
+
+  top.forEach((opp, idx) => {
+    if (!opp) return;
+    const plausible = plausiblePhasesForPosition(idx);
     for (const [trait, info] of Object.entries(TRAIT_COUNTERS)) {
-      if (!info.counter) continue;                    // not counterable — see TRAIT_COUNTERS doc
       if (getTraitLevel(opp, trait) <= 0) continue;
+      const phase = THREAT_PHASE[trait] || 'ANY';
+      if (phase !== 'ANY' && !plausible.has(phase)) continue; // implausible for this batting slot
+
+      if (!info.counter) {
+        // SPIN_BASH / PACE_BASH: no specific-player counter exists — the only
+        // lever is bowling less of that type at them. Only worth a line when
+        // the pitch makes that type hard to avoid.
+        const amplified = (trait === 'SPIN_BASH' && (v.spinMod || 1) > 1.05)
+                        || (trait === 'PACE_BASH' && (v.paceMod || 1) > 1.05);
+        if (!amplified) continue;
+        threats.push({
+          threatId: `${opp.id}-${trait}`, phase, status: 'exposed', counterer: null,
+          reason: `${opp.name} (${info.tip}) — this pitch favours that bowling type, so it's hard to avoid`,
+        });
+        continue;
+      }
+
       const counterer = xi.find(p => getTraitLevel(p, info.counter) >= 3);
-      out.push({
-        threatId: `${opp.id}-${trait}`,
+      if (counterer) {
+        (counterUsage[counterer.id] ||= { name: counterer.name, phases: new Set() }).phases.add(phase);
+      }
+      threats.push({
+        threatId: `${opp.id}-${trait}`, phase,
         status:   counterer ? 'covered' : 'exposed',
+        counterer: counterer?.id || null,
         reason:   counterer
           ? `${opp.name} (${info.tip}) — countered by ${counterer.name}`
           : `${opp.name} (${info.tip}) — no counter in the XI`,
       });
     }
+  });
+
+  const stretched = Object.values(counterUsage)
+    .filter(u => u.phases.size > 1 && !u.phases.has('ANY'))
+    .map(u => ({ name: u.name, phases: [...u.phases] }));
+
+  return { threats, stretched };
+}
+
+/**
+ * How much genuine spin vs pace bowling the XI actually has — a separate,
+ * squad-level question from per-threat coverage ("do we have enough of each
+ * type", not "does someone counter this specific batter"). Reuses
+ * isSpinBowler (the same classifier that drives the C9 auction set split).
+ */
+export function getBowlingMixSummary(playingXI) {
+  const bowlers = (playingXI || []).filter(p => p.role === 'BOWL' || p.role === 'AR');
+  const spin = bowlers.filter(isSpinBowler);
+  const pace = bowlers.filter(p => !isSpinBowler(p));
+  const avgRating = list => list.length ? Math.round(list.reduce((s, p) => s + (p.rating || 60), 0) / list.length) : 0;
+  return {
+    spinCount: spin.length, paceCount: pace.length,
+    spinAvgRating: avgRating(spin), paceAvgRating: avgRating(pace),
+    spinNames: spin.map(p => p.name), paceNames: pace.map(p => p.name),
+  };
+}
+
+/**
+ * Does the XI's batter/bowler split suit this pitch? A flat, high-scoring
+ * pitch rewards batting depth; a genuinely bowler-friendly one rewards an
+ * extra specialist. Reuses VENUES' existing parScore/paceMod/spinMod — no new
+ * pitch model, and this is a heuristic nudge, not a simulated recommendation.
+ */
+export function getPitchGuidance(playingXI, venue) {
+  const v = venue || { paceMod: 1, spinMod: 1, parScore: 175 };
+  const xi = playingXI || [];
+  const batters = xi.filter(p => p.role === 'BAT' || p.role === 'WK' || p.role === 'AR').length;
+  const bowlers = xi.filter(p => p.role === 'BOWL' || p.role === 'AR').length;
+  const isFlat           = (v.parScore || 175) >= 185;
+  const isBowlerFriendly = (v.parScore || 175) <= 168;
+  const isSpinTrack = (v.spinMod || 1) > 1.05;
+  const isPaceTrack = (v.paceMod || 1) > 1.05;
+
+  let pitchLabel = 'Balanced pitch';
+  if (isFlat)           pitchLabel = 'Flat, high-scoring pitch';
+  else if (isBowlerFriendly) pitchLabel = 'Bowler-friendly pitch';
+  if (isSpinTrack) pitchLabel += ' · turns';
+  if (isPaceTrack) pitchLabel += ' · seams';
+
+  let suggestion = null;
+  if (isFlat && batters < 6) {
+    suggestion = `Flat pitch (par ${v.parScore || 175}) — an extra batter for depth may pay off more than a 5th/6th bowling option here.`;
+  } else if (isBowlerFriendly && bowlers < 6) {
+    suggestion = `Bowler-friendly pitch (par ${v.parScore || 175}) — an extra bowling option could restrict better than an extra batter.`;
   }
-  return out;
+
+  return { pitchLabel, isSpinTrack, isPaceTrack, batters, bowlers, suggestion };
 }

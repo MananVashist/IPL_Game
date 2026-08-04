@@ -2,9 +2,68 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { TEAM_META, getSquadWeaknesses } from './Data';
 import { getAuctionBadges } from './EngineUtils';
-import { getStrength, getWeakness, getFormPct, getFatiguePct, formLabel, fatigueLabel } from './tactics';
+import { getFormPct, getFatiguePct, formLabel, fatigueLabel } from './tactics';
 
 const cr = n => `₹${Number(n || 0).toFixed(2)}Cr`;
+
+// ─── FRANCHISE-COLOUR ACCENT ──────────────────────────────────────────────────
+// Raw TEAM_META colours (e.g. CSK yellow #facc15) are tuned for logos and
+// crests on a dark surface — used directly as --brand on the light theme, most
+// fail WCAG AA text contrast against white. Darken toward a 4.5:1-safe shade,
+// preserving hue and boosting saturation so the accent still reads as "that
+// team's colour" rather than a desaturated grey. Same value covers both
+// text-on-white and white-text-on-fill, since both are contrast(colour, white).
+function hexToHsl(hex) {
+  const r = parseInt(hex.slice(1, 3), 16) / 255, g = parseInt(hex.slice(3, 5), 16) / 255, b = parseInt(hex.slice(5, 7), 16) / 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0; const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h *= 60;
+  }
+  return [h, s * 100, l * 100];
+}
+function hslToHex(h, s, l) {
+  s /= 100; l /= 100;
+  const k = n => (n + h / 30) % 12;
+  const a = s * Math.min(l, 1 - l);
+  const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+  const toHex = x => Math.round(255 * x).toString(16).padStart(2, '0');
+  return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
+}
+function relativeLuminance(hex) {
+  const f = c => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  return 0.2126 * f(parseInt(hex.slice(1, 3), 16)) + 0.7152 * f(parseInt(hex.slice(3, 5), 16)) + 0.0722 * f(parseInt(hex.slice(5, 7), 16));
+}
+function contrastRatio(hexA, hexB) {
+  const [a, b] = [relativeLuminance(hexA), relativeLuminance(hexB)].sort((x, y) => y - x);
+  return (a + 0.05) / (b + 0.05);
+}
+const accentCache = new Map();
+function computeAccent(hex, target) {
+  const [h, rawS] = hexToHsl(hex);
+  const s = Math.max(rawS, 55);
+  let l = 45, out = hslToHex(h, s, l);
+  while (contrastRatio(out, '#ffffff') < target && l > 10) { l -= 1; out = hslToHex(h, s, l); }
+  return out;
+}
+export function getTeamAccent(hex) {
+  if (!hex) return hex;
+  const key = `4.5:${hex}`;
+  if (!accentCache.has(key)) accentCache.set(key, computeAccent(hex, 4.5));
+  return accentCache.get(key);
+}
+// Hover/active shade — one notch darker (7:1) than the base accent, same hue.
+export function getTeamAccentDeep(hex) {
+  if (!hex) return hex;
+  const key = `7:${hex}`;
+  if (!accentCache.has(key)) accentCache.set(key, computeAccent(hex, 7));
+  return accentCache.get(key);
+}
 
 // ─── TRAIT DESCRIPTIONS ───────────────────────────────────────────────────────
 const TRAIT_DESCRIPTIONS = {
@@ -77,7 +136,7 @@ export function TraitBadges({ traits }) {
               {shortName} <span style={{ opacity: 0.6 }}>L{lvl}</span>
             </span>
             {tooltip === t && desc && (
-              <div style={{ position: 'absolute', bottom: '100%', left: 0, zIndex: 999, background: '#1a1f2e', border: `1px solid ${color}60`, borderRadius: 8, padding: '8px 10px', width: 200, fontSize: 11, color: '#e2e8f0', lineHeight: 1.5, marginBottom: 4, boxShadow: '0 8px 24px rgba(0,0,0,0.6)', pointerEvents: 'none' }}>
+              <div style={{ position: 'absolute', bottom: '100%', left: 0, zIndex: 999, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '8px 10px', width: 200, fontSize: 11, color: 'var(--text2)', lineHeight: 1.5, marginBottom: 4, boxShadow: 'var(--shadow)', pointerEvents: 'none' }}>
                 <div style={{ fontWeight: 800, color, marginBottom: 3, fontSize: 10, textTransform: 'uppercase' }}>{shortName} · Level {lvl}</div>
                 {desc}
               </div>
@@ -97,7 +156,7 @@ export function MetricBadges({ player }) {
   if (!badges) {
     return (
       <div style={{ display: 'flex', marginTop: 6 }}>
-        <span style={{ fontSize: 9, fontWeight: 700, padding: '3px 8px', borderRadius: 4, background: 'rgba(255,255,255,0.06)', color: 'var(--text3)', border: '1px solid var(--border)' }}>
+        <span style={{ fontSize: 9, fontWeight: 700, padding: '3px 8px', borderRadius: 4, background: 'var(--surface2)', color: 'var(--text3)', border: '1px solid var(--border)' }}>
           Limited data
         </span>
       </div>
@@ -106,9 +165,9 @@ export function MetricBadges({ player }) {
   const pill = (b, good) => (
     <span key={(good ? 's' : 'w') + b.label} style={{
       fontSize: 9, fontWeight: 800, padding: '3px 7px', borderRadius: 4,
-      background: good ? 'rgba(74,222,128,0.14)' : 'rgba(248,113,113,0.12)',
-      color: good ? 'var(--green)' : 'var(--red)',
-      border: `1px solid ${good ? 'rgba(74,222,128,0.35)' : 'rgba(248,113,113,0.28)'}`,
+      background: good ? 'var(--brand-dim)' : 'var(--red-dim)',
+      color: good ? 'var(--brand-deep)' : 'var(--red)',
+      border: `1px solid ${good ? '#d3e0d8' : '#ecd8d6'}`,
       whiteSpace: 'nowrap',
     }}>
       {good ? '✦' : '⚠'} {b.label} {b.value}/10
@@ -146,7 +205,7 @@ export function PlayerImg({ player, style }) {
 
 export function HelpBanner({ text }) {
   return (
-    <div style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.10)', borderRadius: 8, padding: '10px 16px', marginBottom: 16, fontSize: 13, color: '#94a3b8', lineHeight: 1.6 }}>
+    <div style={{ background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 8, padding: '10px 16px', marginBottom: 16, fontSize: 13, color: 'var(--text2)', lineHeight: 1.6 }}>
       💡 {text}
     </div>
   );
@@ -184,31 +243,14 @@ export const TopBar = ({ phase, myTeam, onBack, onHome, instruction }) => (
 
 // ─── MAIN MENU ────────────────────────────────────────────────────────────────
 
-// Shared background — clean, sporty "Kinetic" surface: flat charcoal + a faint
-// dot grid + soft teal/blue glows. NO blurred player photos (dropped per user).
-export function PageBackground({ isMenu = false }) {
-  const dot = isMenu ? 'rgba(255,255,255,0.05)' : 'rgba(255,255,255,0.03)';
-  return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden', pointerEvents: 'none' }}>
-      <div style={{ position: 'absolute', inset: 0, background: '#0c0f14' }} />
-      <div style={{
-        position: 'absolute', inset: 0,
-        backgroundImage: `radial-gradient(${dot} 1px, transparent 1px)`,
-        backgroundSize: '22px 22px',
-      }} />
-      {isMenu && (
-        <>
-          <div style={{ position: 'absolute', top: '-10%', left: '-8%', width: 460, height: 460, borderRadius: '50%', background: 'radial-gradient(circle, rgba(34,224,163,0.12) 0%, transparent 70%)' }} />
-          <div style={{ position: 'absolute', bottom: '-12%', right: '-6%', width: 420, height: 420, borderRadius: '50%', background: 'radial-gradient(circle, rgba(106,169,255,0.10) 0%, transparent 70%)' }} />
-        </>
-      )}
-    </div>
-  );
-}
+// The page background (paper + dot grid + team watermark) is painted once by
+// `.dynamic-bg` in App.jsx, which sits at z-index -1 behind all content.
 
 // Minimal inline SVG icons (bundled — work offline in the APK, no icon webfont).
 function MenuIcon({ name, color }) {
-  const common = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', stroke: color, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
+  // stroke goes through `style` (not the presentation attribute) so callers can
+  // pass a CSS custom property such as var(--brand).
+  const common = { width: 22, height: 22, viewBox: '0 0 24 24', fill: 'none', style: { stroke: color }, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
   const paths = {
     gavel:   <><path d="m14 13-7.5 7.5a2.12 2.12 0 0 1-3-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></>,
     stadium: <><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M7 7V5a5 5 0 0 1 10 0v2"/><path d="M8 12h8"/></>,
@@ -219,100 +261,176 @@ function MenuIcon({ name, color }) {
 }
 
 const GAME_MODES = [
-  { mode: 'mini',  label: 'Mini Auction',  sub: 'IPL 2027 · retain your core, bid the released pool', color: 'var(--brand)',  icon: 'gavel' },
-  { mode: 'mega',  label: 'Mega Auction',  sub: 'Full squad reset · every star in the pool',           color: 'var(--gold)',   icon: 'stadium' },
-  { mode: 'fresh', label: 'Fresh Slate',   sub: 'No retentions · build from zero',                     color: 'var(--accent2)', icon: 'sparkle' },
+  { mode: 'mini',  label: 'Mini auction',  short: 'Mini',  sub: 'Retain your core, bid the released pool', icon: 'gavel' },
+  { mode: 'mega',  label: 'Mega auction',  short: 'Mega',  sub: 'Full squad reset, every star in the pool', icon: 'stadium' },
+  { mode: 'fresh', label: 'Fresh slate',   short: 'Fresh', sub: 'No retentions, build from zero',           icon: 'sparkle' },
 ];
 
+// "Poster" menu: soft tinted masthead over a plain list of modes. No dark fills.
 export const MainMenu = ({ onStart, hasSave, onContinue }) => (
-  <div style={{ minHeight: '100vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '40px 22px', overflow: 'hidden' }}>
-    <PageBackground isMenu />
-
-    <div style={{ position: 'relative', zIndex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: 460 }}>
-      {/* Header */}
-      <img src="/TeamLogos/IPL.png" alt="IPL" style={{ height: 62, objectFit: 'contain', marginBottom: 12 }} onError={e => { e.target.style.display = 'none'; }} />
-      <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 46, fontWeight: 800, color: '#fff', letterSpacing: '-0.5px', lineHeight: 0.95 }}>
-        IPL<span style={{ color: 'var(--brand)' }}>27</span>
+  <div style={{ minHeight: '100vh', position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', overflow: 'hidden' }}>
+    <div style={{ width: '100%', maxWidth: 460, display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      {/* Masthead — soft tint block, dark type */}
+      <div style={{ background: 'var(--surface2)', padding: '34px 22px 28px' }}>
+        <img src="/TeamLogos/IPL.png" alt="IPL" style={{ height: 40, objectFit: 'contain', marginBottom: 14, display: 'block' }} onError={e => { e.target.style.display = 'none'; }} />
+        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, color: 'var(--text3)', letterSpacing: '0.26em', textTransform: 'uppercase' }}>
+          Indian Premier League
+        </div>
+        <div className="display" style={{ fontSize: 56, fontWeight: 700, color: 'var(--text)', letterSpacing: '-2.5px', lineHeight: 0.92, margin: '10px 0 0' }}>
+          2027
+        </div>
+        <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 14, color: 'var(--text2)', marginTop: 9 }}>
+          Own it. Build it. Win it.
+        </div>
       </div>
-      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, color: '#6b7684', letterSpacing: '0.3em', textTransform: 'uppercase', marginTop: 8, marginBottom: 26 }}>
-        Own it. Build it. Win it.
-      </div>
 
-      {/* Mode cards */}
-      <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 13 }}>
-        {hasSave && onContinue && (
-          <ModeCard color="#b98bff" icon="play" label="Continue" sub="Resume your 2027 campaign" onClick={onContinue} />
-        )}
+      {/* Mode list */}
+      <div style={{ background: 'var(--surface)', flex: 1, borderTop: '1px solid var(--border)' }}>
         {GAME_MODES.map(m => (
-          <ModeCard key={m.mode} color={m.color} icon={m.icon} label={m.label} sub={m.sub} onClick={() => onStart(m.mode)} />
+          <ModeRow key={m.mode} icon={m.icon} label={m.label} sub={m.sub} onClick={() => onStart(m.mode)} />
         ))}
-      </div>
 
-      {/* Franchise logo footer */}
-      <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexWrap: 'wrap', marginTop: 30, maxWidth: 300 }}>
-        {Object.keys(TEAM_META).map(code => (
-          <img key={code} src={TEAM_META[code].logo} alt="" style={{ width: 24, height: 24, objectFit: 'contain', opacity: 0.8 }} onError={e => { e.target.style.display = 'none'; }} />
-        ))}
+        {hasSave && onContinue && (
+          <div style={{ padding: '16px 20px 20px' }}>
+            <button
+              onClick={onContinue}
+              style={{
+                width: '100%', padding: 13, borderRadius: 8, cursor: 'pointer',
+                background: 'var(--brand-dim)', border: '1px solid #c3d3c9',
+                fontFamily: "'Inter', sans-serif", fontSize: 13, fontWeight: 700, color: 'var(--brand-deep)',
+                transition: 'background 0.16s',
+              }}
+              onMouseEnter={e => { e.currentTarget.style.background = '#e2eae5'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = 'var(--brand-dim)'; }}
+            >
+              Continue campaign
+            </button>
+          </div>
+        )}
+
+        {/* Franchise logo footer */}
+        <div style={{ display: 'flex', gap: 9, justifyContent: 'center', flexWrap: 'wrap', padding: '6px 20px 30px' }}>
+          {Object.keys(TEAM_META).map(code => (
+            <img key={code} src={TEAM_META[code].logo} alt="" style={{ width: 24, height: 24, objectFit: 'contain', opacity: 0.55 }} onError={e => { e.target.style.display = 'none'; }} />
+          ))}
+        </div>
       </div>
     </div>
   </div>
 );
 
-// ── Kinetic mode card: icon tile + team-colour left spine + arrow ──
-function ModeCard({ onClick, color, icon, label, sub }) {
+// ── Mode row: soft icon tile + label + chevron. Flat, no spine, no dark tint. ──
+function ModeRow({ onClick, icon, label, sub }) {
   return (
     <button
       onClick={onClick}
       style={{
-        position: 'relative', width: '100%', display: 'flex', alignItems: 'center', gap: 15,
-        padding: '17px 18px 17px 20px', borderRadius: 16, cursor: 'pointer', textAlign: 'left',
-        background: '#141922', border: '1px solid rgba(255,255,255,0.06)', overflow: 'hidden',
-        transition: 'all 0.16s',
+        width: '100%', display: 'flex', alignItems: 'center', gap: 13,
+        padding: '15px 20px', cursor: 'pointer', textAlign: 'left',
+        background: 'transparent', border: 'none', borderBottom: '1px solid var(--border2)',
+        transition: 'background 0.16s',
       }}
-      onMouseEnter={e => { e.currentTarget.style.background = `color-mix(in srgb, ${color} 12%, #141922)`; e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.borderColor = `${color}66`; }}
-      onMouseLeave={e => { e.currentTarget.style.background = '#141922'; e.currentTarget.style.transform = 'none'; e.currentTarget.style.borderColor = 'rgba(255,255,255,0.06)'; }}
+      onMouseEnter={e => { e.currentTarget.style.background = 'var(--brand-dim)'; }}
+      onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
     >
-      <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 5, background: color }} />
-      <span style={{ width: 44, height: 44, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `color-mix(in srgb, ${color} 16%, transparent)`, flexShrink: 0 }}>
-        <MenuIcon name={icon} color={color} />
+      <span style={{ width: 34, height: 34, borderRadius: 9, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--brand-dim)', flexShrink: 0 }}>
+        <MenuIcon name={icon} color="var(--brand)" />
       </span>
       <span style={{ flex: 1 }}>
-        <span style={{ display: 'block', fontFamily: "'Sora', sans-serif", fontSize: 18, fontWeight: 700, color: '#fff' }}>{label}</span>
-        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 12, color: '#8a94a2', marginTop: 2 }}>{sub}</span>
+        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 15, fontWeight: 700, color: 'var(--text)' }}>{label}</span>
+        <span style={{ display: 'block', fontFamily: "'Inter', sans-serif", fontSize: 11, color: 'var(--text3)', marginTop: 2 }}>{sub}</span>
       </span>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b7684" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b7bfbb" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><path d="m9 18 6-6-6-6"/></svg>
     </button>
   );
 }
 
 // ─── FRANCHISE SELECTOR ───────────────────────────────────────────────────────
-// Logo fills the whole card — no name label (per user).
-export const FranchiseSelector = ({ onSelect }) => (
-  <div style={{ padding: '20px', maxWidth: 900, margin: '0 auto' }}>
-    <div className="display" style={{ fontSize: 34, fontWeight: 800, textAlign: 'center', marginBottom: 6 }}>Choose your franchise</div>
-    <div style={{ textAlign: 'center', fontSize: 13, color: 'var(--text3)', marginBottom: 28 }}>You will own, build and manage this franchise for the entire 2027 campaign.</div>
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 16 }}>
-      {Object.entries(TEAM_META).map(([code, meta]) => (
-        <div
-          key={code}
-          onClick={() => onSelect(code)}
-          title={meta.name}
-          style={{
-            cursor: 'pointer', aspectRatio: '1/1', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            padding: 14, borderRadius: 18,
-            border: `1.5px solid ${meta.color}33`,
-            background: `color-mix(in srgb, ${meta.color} 10%, #10141b)`,
-            transition: 'all 0.2s',
-          }}
-          onMouseEnter={e => Object.assign(e.currentTarget.style, { transform: 'translateY(-6px)', borderColor: meta.color, boxShadow: `0 14px 44px ${meta.color}55`, background: `color-mix(in srgb, ${meta.color} 20%, #10141b)` })}
-          onMouseLeave={e => Object.assign(e.currentTarget.style, { transform: 'none', borderColor: `${meta.color}33`, boxShadow: 'none', background: `color-mix(in srgb, ${meta.color} 10%, #10141b)` })}
-        >
-          <img src={meta.logo} alt={meta.name} style={{ width: '100%', height: '100%', objectFit: 'contain', filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.5))' }} onError={e => { e.target.style.display = 'none'; }} />
+// "Franchise first": the mode picked on the menu shows as a segmented toggle
+// (still changeable here), then the crest grid. Logo fills the whole card — no
+// name label (per user). Tap a crest to select, then confirm — selection is a
+// season-long commitment, so it is deliberately two-step.
+export const FranchiseSelector = ({ onSelect, gameMode, onModeChange }) => {
+  const [picked, setPicked] = useState(null);
+  const pickedName = picked ? TEAM_META[picked]?.name : null;
+
+  // No horizontal padding — `.screen` already insets by 16px, and stacking a
+  // second 20px inset pushed the crest grid below the 3-column threshold.
+  return (
+    <div style={{ padding: '4px 0 20px', maxWidth: 560, margin: '0 auto' }}>
+      <div style={{ fontFamily: "'Inter', sans-serif", fontSize: 10, fontWeight: 600, color: 'var(--text3)', letterSpacing: '0.26em', textTransform: 'uppercase' }}>
+        Season
+      </div>
+      <div className="display" style={{ fontSize: 42, fontWeight: 700, color: 'var(--text)', letterSpacing: '-2px', lineHeight: 0.95, marginBottom: 18 }}>
+        2027
+      </div>
+
+      {/* Mode toggle — reflects the menu choice, still changeable */}
+      {gameMode && onModeChange && (
+        <div style={{ display: 'flex', background: 'var(--surface2)', borderRadius: 9, padding: 3, marginBottom: 22 }}>
+          {GAME_MODES.map(m => {
+            const on = m.mode === gameMode;
+            return (
+              <button
+                key={m.mode}
+                onClick={() => onModeChange(m.mode)}
+                style={{
+                  flex: 1, padding: 7, borderRadius: 6, cursor: 'pointer', border: 'none',
+                  background: on ? 'var(--surface)' : 'transparent',
+                  fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: on ? 700 : 500,
+                  color: on ? 'var(--text)' : 'var(--text2)',
+                  boxShadow: on ? '0 1px 2px rgba(30,37,35,0.06)' : 'none',
+                  transition: 'all 0.16s',
+                }}
+              >
+                {m.short}
+              </button>
+            );
+          })}
         </div>
-      ))}
+      )}
+
+      <div className="label" style={{ marginBottom: 11 }}>Choose your franchise</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 8 }}>
+        {Object.entries(TEAM_META).map(([code, meta]) => {
+          const on = picked === code;
+          return (
+            <div
+              key={code}
+              onClick={() => setPicked(code)}
+              title={meta.name}
+              style={{
+                cursor: 'pointer', aspectRatio: '1/1', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                padding: 12, borderRadius: 9, background: 'var(--surface)',
+                border: on ? '2px solid var(--brand)' : '1px solid var(--border)',
+                transition: 'border-color 0.16s, transform 0.16s',
+              }}
+              onMouseEnter={e => { if (!on) e.currentTarget.style.borderColor = '#c3d3c9'; }}
+              onMouseLeave={e => { if (!on) e.currentTarget.style.borderColor = 'var(--border)'; }}
+            >
+              <img src={meta.logo} alt={meta.name} style={{ width: '100%', height: '100%', objectFit: 'contain' }} onError={e => { e.target.style.display = 'none'; }} />
+            </div>
+          );
+        })}
+      </div>
+
+      <button
+        onClick={() => picked && onSelect(picked)}
+        disabled={!picked}
+        style={{
+          width: '100%', marginTop: 18, padding: 14, borderRadius: 8, border: 'none',
+          cursor: picked ? 'pointer' : 'not-allowed',
+          background: picked ? 'var(--brand)' : 'var(--surface2)',
+          color: picked ? '#fff' : 'var(--text3)',
+          fontFamily: "'Inter', sans-serif", fontSize: 14, fontWeight: 700,
+          transition: 'background 0.16s',
+        }}
+      >
+        {picked ? `Start with ${pickedName}` : 'Select a franchise'}
+      </button>
     </div>
-  </div>
-);
+  );
+};
 
 // ─── POINTS TABLE ─────────────────────────────────────────────────────────────
 export const PointsTableUI = ({ standings, myTeam }) => {
@@ -320,36 +438,57 @@ export const PointsTableUI = ({ standings, myTeam }) => {
   // from a match).
   const rowRef = useRef(null);
   useEffect(() => { rowRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [standings]);
+  const sorted = [...standings].sort((a, b) => b.pts - a.pts || (b.nrr || 0) - (a.nrr || 0));
   return (
   <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
-    <table className="tbl">
+    <table className="tbl" style={{ borderCollapse: 'separate', borderSpacing: 0 }}>
       <thead>
         <tr>
-          <th>Team</th>
+          <th style={{ paddingLeft: 16 }}>Team</th>
           <th className="text-center">P</th>
           <th className="text-center">W</th>
+          <th className="text-center">L</th>
           <th className="text-center">NRR</th>
           <th className="text-center" style={{ color: 'var(--gold)' }}>PTS</th>
         </tr>
       </thead>
       <tbody>
-        {[...standings].sort((a, b) => b.pts - a.pts || (b.nrr || 0) - (a.nrr || 0)).map((row, i) => (
-          <tr key={row.team} ref={row.team === myTeam ? rowRef : null} style={{ background: row.team === myTeam ? 'var(--brand-dim)' : 'transparent' }}>
-            <td>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontWeight: row.team === myTeam ? 800 : 600 }}>
-                <span className="mono" style={{ color: 'var(--text3)', width: 16 }}>{i + 1}</span>
-                <TLogo team={row.team} size={24} />
-                <span className="display" style={{ fontSize: 20, color: row.team === myTeam ? 'var(--brand)' : '#fff' }}>{row.team}</span>
-                {i < 4 && <span style={{ fontSize: 9, background: 'var(--brand-dim)', color: 'var(--brand)', padding: '1px 5px', borderRadius: 4, fontWeight: 800 }}>Q</span>}
-              </div>
-            </td>
-            <td className="mono text-center" style={{ fontSize: 16 }}>{row.played}</td>
-            <td className="mono text-center text-green" style={{ fontSize: 16 }}>{row.won}</td>
-            <td className="mono text-center" style={{ color: (row.nrr || 0) >= 0 ? 'var(--green)' : 'var(--red)', fontSize: 14 }}>
-              {(row.nrr || 0) >= 0 ? '+' : ''}{(row.nrr || 0).toFixed(3)}
-            </td>
-            <td className="mono text-center" style={{ fontWeight: 900, color: 'var(--gold)', fontSize: 18 }}>{row.pts}</td>
-          </tr>
+        {sorted.map((row, i) => (
+          <React.Fragment key={row.team}>
+            <tr ref={row.team === myTeam ? rowRef : null} style={{ background: row.team === myTeam ? 'var(--brand-dim)' : 'transparent' }}>
+              <td style={{ paddingLeft: 16, paddingTop: 12, paddingBottom: 12 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontWeight: row.team === myTeam ? 800 : 600 }}>
+                  <span className="mono" style={{
+                    width: 22, height: 22, borderRadius: '50%', flexShrink: 0,
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                    fontSize: 11, fontWeight: 800,
+                    background: i < 4 ? 'var(--brand-dim)' : 'var(--surface2)',
+                    color: i < 4 ? 'var(--brand)' : 'var(--text3)',
+                  }}>{i + 1}</span>
+                  <TLogo team={row.team} size={26} />
+                  <span className="display" style={{ fontSize: 18, color: row.team === myTeam ? 'var(--brand)' : '#fff' }}>{row.team}</span>
+                </div>
+              </td>
+              <td className="mono text-center" style={{ fontSize: 15, color: 'var(--text2)' }}>{row.played}</td>
+              <td className="mono text-center text-green" style={{ fontSize: 15 }}>{row.won}</td>
+              <td className="mono text-center" style={{ fontSize: 15, color: 'var(--text2)' }}>{row.lost || 0}</td>
+              <td className="mono text-center" style={{ color: (row.nrr || 0) >= 0 ? 'var(--green)' : 'var(--red)', fontSize: 13 }}>
+                {(row.nrr || 0) >= 0 ? '+' : ''}{(row.nrr || 0).toFixed(3)}
+              </td>
+              <td className="mono text-center" style={{ fontWeight: 900, color: 'var(--gold)', fontSize: 18 }}>{row.pts}</td>
+            </tr>
+            {/* Playoff cutoff line — the qualification boundary is a much clearer
+                signal as a divider than a small per-row "Q" badge. */}
+            {i === 3 && (
+              <tr>
+                <td colSpan={6} style={{ padding: 0, borderTop: '2px dashed var(--brand)', position: 'relative' }}>
+                  <span style={{ position: 'absolute', right: 16, top: -9, fontSize: 9, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--brand)', background: 'var(--surface)', padding: '0 8px' }}>
+                    Playoff line
+                  </span>
+                </td>
+              </tr>
+            )}
+          </React.Fragment>
         ))}
       </tbody>
     </table>
@@ -499,7 +638,7 @@ function Meter({ label, pct, value, color }) {
         <span style={{ fontSize: 10, fontWeight: 600, color: 'var(--text2)' }}>{label}</span>
         <span style={{ fontSize: 10, fontWeight: 700, color }}>{value}</span>
       </div>
-      <div style={{ height: 6, borderRadius: 3, background: 'rgba(255,255,255,0.1)', overflow: 'hidden' }}>
+      <div style={{ height: 6, borderRadius: 3, background: 'var(--surface2)', overflow: 'hidden' }}>
         <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: 3 }} />
       </div>
     </div>
@@ -515,8 +654,6 @@ export function JerseyHeroCard({ player, team, onRelease, released, onClick }) {
   const teamCode  = player.team || team;
   const teamMeta  = TEAM_META[teamCode];
   const teamColor = teamMeta?.color || 'var(--brand)';
-  const strength = getStrength(player);
-  const weakness = getWeakness(player);
   const form = getFormPct(player), fat = getFatiguePct(player);
   const isBowler = player.role === 'BOWL';
   const stat1 = isBowler
@@ -526,57 +663,50 @@ export function JerseyHeroCard({ player, team, onRelease, released, onClick }) {
     <div
       onClick={onClick}
       style={{ borderRadius: 18, overflow: 'hidden', position: 'relative', cursor: onClick ? 'pointer' : 'default',
-        background: '#0e131b', border: released ? '2px solid var(--red)' : '1px solid rgba(255,255,255,0.09)',
+        background: 'var(--surface)', border: released ? '2px solid var(--red)' : '1px solid var(--border)',
         opacity: released ? 0.55 : 1, display: 'flex', flexDirection: 'column' }}>
-      {/* ── HERO: image + logo + price only, as large as possible ── */}
-      <div style={{ position: 'relative', height: 168, background: `linear-gradient(180deg, ${teamColor} 0%, color-mix(in srgb, ${teamColor} 55%, #0e131b) 55%, #0e131b 100%)` }}>
+      {/* ── HERO: franchise-colour band with image + logo only. Price lives in
+           the body — on a light card there is no team colour that reads with
+           both light and dark price text. ── */}
+      <div style={{ position: 'relative', height: 168, background: `linear-gradient(180deg, ${teamColor} 0%, color-mix(in srgb, ${teamColor} 72%, #ffffff) 100%)` }}>
         {teamMeta?.logo && (
-          <img src={teamMeta.logo} alt="" style={{ position: 'absolute', top: 10, left: 12, width: 34, height: 34, objectFit: 'contain', zIndex: 2, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.5))' }} onError={e => { e.target.style.display = 'none'; }} />
+          <img src={teamMeta.logo} alt="" style={{ position: 'absolute', top: 10, left: 12, width: 34, height: 34, objectFit: 'contain', zIndex: 2, filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.28))' }} onError={e => { e.target.style.display = 'none'; }} />
         )}
         {player.overseas && <span style={{ position: 'absolute', top: 14, right: 12, fontSize: 11, zIndex: 2 }} title="Overseas">✈️</span>}
-        <PlayerImg player={player} style={{ position: 'absolute', right: 6, bottom: 0, height: 158, width: '68%', objectFit: 'cover', objectPosition: 'top center', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.5))' }} />
-        <div style={{ position: 'absolute', left: 14, bottom: 12, zIndex: 2 }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', color: 'rgba(255,255,255,0.85)', textTransform: 'uppercase' }}>Price</div>
-          <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 26, fontWeight: 800, color: '#fff', lineHeight: 1, textShadow: '0 2px 6px rgba(0,0,0,0.5)' }}>{cr2(player.salary || player.basePrice)}</div>
-        </div>
+        <PlayerImg player={player} style={{ position: 'absolute', right: 6, bottom: 0, height: 158, width: '68%', objectFit: 'cover', objectPosition: 'top center', filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.28))' }} />
       </div>
 
       {/* ── BODY ── */}
       <div style={{ padding: '12px 14px 14px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
-        <div>
-          <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 17, fontWeight: 700, color: '#fff', lineHeight: 1.1 }}>{player.name}</div>
-          <div style={{ fontSize: 11, color: 'var(--text2)', marginTop: 2 }}>{ROLE_LABELS[player.role]}{player.overseas ? ' · Overseas' : ''}</div>
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 }}>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 17, fontWeight: 700, color: 'var(--text)', lineHeight: 1.1 }}>{player.name}</div>
+            <div style={{ fontSize: 11, color: 'var(--text2)', marginTop: 2 }}>{ROLE_LABELS[player.role]}{player.overseas ? ' · Overseas' : ''}</div>
+          </div>
+          <div style={{ textAlign: 'right', flexShrink: 0 }}>
+            <div className="label" style={{ fontSize: 9 }}>Price</div>
+            <div style={{ fontFamily: "'Sora', sans-serif", fontSize: 18, fontWeight: 800, color: 'var(--gold)', lineHeight: 1.1 }}>{cr2(player.salary || player.basePrice)}</div>
+          </div>
         </div>
 
-        {(strength || weakness) && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {strength && (
-              <div style={{ display: 'flex', gap: 7, alignItems: 'flex-start', padding: '7px 9px', borderRadius: 9, background: 'rgba(34,224,163,0.08)' }}>
-                <span style={{ color: 'var(--brand)', fontSize: 13, marginTop: 1, fontWeight: 800 }}>↑</span>
-                <span style={{ fontSize: 11.5, lineHeight: 1.4, color: '#cfe9df' }}><b style={{ color: 'var(--brand)' }}>Strength</b> — {strength}</span>
-              </div>
-            )}
-            {weakness && (
-              <div style={{ display: 'flex', gap: 7, alignItems: 'flex-start', padding: '7px 9px', borderRadius: 9, background: 'rgba(248,113,113,0.08)' }}>
-                <span style={{ color: 'var(--red)', fontSize: 13, marginTop: 1, fontWeight: 800 }}>↓</span>
-                <span style={{ fontSize: 11.5, lineHeight: 1.4, color: '#f0d0d0' }}><b style={{ color: 'var(--red)' }}>Weakness</b> — {weakness}</span>
-              </div>
-            )}
-          </div>
-        )}
+        {/* Traits, not tactics_db prose: traits are what MatchEngine.resolveTraitAndRatingMatchups
+             actually reads (91% pool coverage, 20/21 wired); the old strength/weakness
+             text was tactics_db.json prose — 45% of the pool shared one of 3 sentences,
+             and the trigger taxonomy it referenced is dead code the engine never calls. */}
+        <TraitBadges traits={player.traits} />
 
         {/* IPL 2026 stat line */}
-        <div style={{ display: 'flex', gap: 8, borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '9px 0' }}>
+        <div style={{ display: 'flex', gap: 8, borderTop: '1px solid var(--border2)', borderBottom: '1px solid var(--border2)', padding: '9px 0' }}>
           <div style={{ flex: 1, textAlign: 'center' }}>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16, fontWeight: 700, color: '#fff' }}>{stat1.v}</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{stat1.v}</div>
             <div style={{ fontSize: 8.5, color: 'var(--text3)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{stat1.l}</div>
           </div>
           <div style={{ flex: 1, textAlign: 'center' }}>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16, fontWeight: 700, color: '#fff' }}>{player.ipl26Mat ?? '—'}</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16, fontWeight: 700, color: 'var(--text)' }}>{player.ipl26Mat ?? '—'}</div>
             <div style={{ fontSize: 8.5, color: 'var(--text3)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Matches</div>
           </div>
           <div style={{ flex: 1, textAlign: 'center' }}>
-            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16, fontWeight: 700, color: isBowler ? '#fff' : 'var(--brand)' }}>{isBowler ? (player.ipl26Runs ?? '—') : (player.ipl26Wkts ?? '—')}</div>
+            <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 16, fontWeight: 700, color: isBowler ? 'var(--text)' : 'var(--brand-deep)' }}>{isBowler ? (player.ipl26Runs ?? '—') : (player.ipl26Wkts ?? '—')}</div>
             <div style={{ fontSize: 8.5, color: 'var(--text3)', letterSpacing: '0.05em', textTransform: 'uppercase' }}>{isBowler ? "Runs '26" : "Wkts '26"}</div>
           </div>
         </div>
@@ -590,7 +720,7 @@ export function JerseyHeroCard({ player, team, onRelease, released, onClick }) {
         {onRelease && (
           <button onClick={e => { e.stopPropagation(); onRelease(player.id); }}
             style={{ width: '100%', marginTop: 2, padding: '7px 0', fontSize: 10, fontWeight: 800, borderRadius: 7, border: 'none', cursor: 'pointer', textTransform: 'uppercase', letterSpacing: '0.06em',
-              background: released ? 'rgba(248,113,113,0.15)' : 'rgba(255,255,255,0.07)', color: released ? 'var(--red)' : 'var(--text2)' }}>
+              background: released ? 'var(--red-dim)' : 'var(--surface2)', color: released ? 'var(--red)' : 'var(--text2)' }}>
             {released ? '✕ Released' : 'Release'}
           </button>
         )}

@@ -294,7 +294,7 @@ export const SeasonTransitionOverlay = ({ year, winnerTeam, onComplete }) => {
   return (
     <div style={{
       position: 'fixed', inset: 0, zIndex: 9999,
-      background: `radial-gradient(ellipse at center, ${winColor}22 0%, #0a0c10 65%)`,
+      background: `radial-gradient(ellipse at center, ${winColor}1f 0%, var(--bg) 65%)`,
       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
       transition: 'opacity 0.5s ease',
       opacity,

@@ -2,12 +2,15 @@
 
 Findings from the first `npm run qa` sweep (156 automated checks across 8
 suites) plus the manual pass that accompanied it, a second manual pass on
-2026-07-29 auditing the Tactics screen and squad/roster navigability, and a
-third pass on 2026-07-30 auditing the tactics-automation rebuild (see
-`STATUS.md` for that task's full Phase 0 audit).
+2026-07-29 auditing the Tactics screen and squad/roster navigability, a third
+pass on 2026-07-30 auditing the tactics-automation rebuild (see `STATUS.md`
+for that task's full Phase 0 audit), and a fourth round on 2026-07-30 from
+direct user playtesting feedback (season simulation, threat coverage quality,
+auction/UI polish).
 
 **Fixed — round 1:** BUG-A … BUG-F (bottom of the file).
 **Fixed — round 2 (2026-07-29, tactics/squad audit):** BUG-9, BUG-11.
+**Fixed — round 4 (2026-07-30, playtest feedback):** BUG-13, BUG-14, BUG-15.
 **Open:** BUG-1 … BUG-8, BUG-10, BUG-12.
 
 Priority is by user impact × blast radius, not by effort.
@@ -126,6 +129,96 @@ pairing now happens far more consistently than before.
   by weakening `selectAutoBowler`'s matchup accuracy — accurate matchup
   exploitation is the feature that was asked for; the fix belongs in the
   same place as BUG-3's.
+
+## P0 — season simulation broken (round 4, 2026-07-30)
+
+### BUG-13 · The season ended after match 1, every time
+`src/App.jsx` → `handleMatchComplete`
+
+`handleMatchComplete` called `simulateLeagueStageBackplane` on every unplayed
+fixture after **every single match** — including the user's own remaining 13
+fixtures, since `schedule` only ever holds the user's fixtures (there is no
+separate AI-vs-AI schedule in this data model). That function unconditionally
+force-pads every team's `played` to 14 (its "gap" padding block runs on every
+call, no guard). Net effect: after playing match 1, the entire rest of the
+season was instantly randomly resolved and the app moved straight to
+playoffs/elimination. The points table looked "frozen/broken" because the
+season was, in fact, already over — reported as "points are not being
+recorded after win or loss and table is not updating. No season simulation."
+
+**Fixed:** removed the call entirely from `handleMatchComplete`. Only the
+match actually played now updates standings. `simulateLeagueStageBackplane`
+is still correctly used by the explicit "SIM TO PLAYOFFS" skip-ahead
+(`handleSimulateSeason`), which is the only place it was ever meant to run.
+Verified live: after 1 match, only that match resolved (1 played, correct
+opponent updated, all other teams at 0 played); "SIM TO PLAYOFFS" still
+correctly resolves the remaining 13 and reaches playoffs.
+
+### BUG-14 · Threat Coverage was noisy and misleading
+`src/EngineUtils.js` → `getSquadCoverage`
+
+Three compounding issues, all from the same root cause: coverage was computed
+with no notion of *when* a threat matters or that a bowler is a scarce
+resource. Reported as "everything is countered by Bhuvi... why would Brevis
+care about swing in the PP coz he's number 5."
+
+1. Scanned the opponent's entire ~25-man squad, not their actual top 11 —
+   bench players who'd never play generated threats.
+2. No batting-position awareness — a death-over trait on a top-order player
+   (or a powerplay trait on a death-order batter) was shown as if equally
+   real, regardless of when that player would actually face the bowling.
+3. Each threat was scored independently ("does *any* XI player have the
+   counter trait"), so one genuinely multi-skilled bowler (Bhuvneshwar Kumar
+   — real `SWING_PRODIGY` + `YORKER_MACHINIST`) looked like the answer to
+   everything, with no signal that he can't bowl the powerplay and the death
+   in the same match.
+
+**Fixed** (see `getSquadCoverage`'s doc comment in `EngineUtils.js` for full
+detail): threats now scoped to the opponent's actual array-order top 11
+(matching what `simulateFullMatch` really simulates, not the rating-sorted
+sidebar list); each `TRAIT_COUNTERS` entry tagged with an inherent phase
+(`PP_EXPLOSIVE`→powerplay, `ANCHOR`→middle, `DEATH_FINISHER`/
+`CAMEO_SPECIALIST`→death) and dropped when implausible for a batter's
+position band; a new `stretched` list flags when the same XI player is the
+only counter for threats in two different real phases, without adding a
+manual phase-assignment control (the user explicitly chose to keep bowling
+selection fully automatic and only surface the tension).
+
+Also added, from the same feedback:
+- `getBowlingMixSummary` — spin/pace count and average quality in the XI,
+  a squad-level question separate from per-threat coverage.
+- `getPitchGuidance` — reuses `VENUES`' existing `paceMod`/`spinMod`/
+  `parScore` to label the pitch and flag when the XI's batter/bowler split
+  doesn't suit it (e.g. too few batters for a flat, high-scoring ground).
+- `SPIN_BASH`/`PACE_BASH` threats (no specific-player counter exists — the
+  advice is "avoid bowling that type") now surface when the venue actually
+  amplifies them (`spinMod`/`paceMod` > 1.05), instead of being silently
+  dropped always.
+
+Verified live and via targeted unit tests: a PP-tagged trait at batting
+position 8 (tail) is correctly dropped (0 threats), the same trait at
+position 1 (opener) is correctly kept; a bowler with both `SWING_PRODIGY` and
+`YORKER_MACHINIST` correctly triggers the stretched-thin warning
+("countered for threats in both powerplay and death"); swapping that bowler
+out live dropped the count from "4 covered · 2 exposed" to "5 covered · 1
+exposed" and cleared the warning — the panel is genuinely reactive to XI
+changes, not just re-rendering stale text. A real RCB-vs-CSK matchup at
+Chinnaswamy (spinMod 1.1) correctly surfaced the venue-amplified
+`SPIN_BASH` note for Dewald Brevis.
+
+### BUG-15 · Auction/UI polish
+`src/App.jsx`, `src/AuctionComponents.jsx`, `src/SharedComponents.jsx`
+
+Three small, independent fixes from the same feedback pass:
+- **Background too dark** — `--bg` `#0a0c10` → `#151a21`, `--surface`
+  correspondingly lightened.
+- **Auction pool progress unclear** — the set/remaining indicator was 10px
+  muted grey text; now a prominent brand-colored bar showing both "N left in
+  this set" and "N left in the auction" (previously only showed the auction
+  total, not per-set progress).
+- **Points table "could be sleeker"** — added a Losses column, rank badges,
+  and a clear dashed "PLAYOFF LINE" divider between rank 4 and 5, replacing
+  the small per-row "Q" tag.
 
 ---
 

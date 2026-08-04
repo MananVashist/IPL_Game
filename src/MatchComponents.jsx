@@ -10,7 +10,7 @@ import { TEAM_META } from './Data';
 // bowler assignment is gone — the automated engine now uses the equivalent
 // metric-based scoring (weakestDefence/bowlersFor, also relocated) directly;
 // this file only needs the trait-based threat model for display.
-import { TRAIT_COUNTERS, getSquadCoverage } from './EngineUtils';
+import { TRAIT_COUNTERS, getSquadCoverage, getBowlingMixSummary, getPitchGuidance } from './EngineUtils';
 import { getFormPct, formLabel, getFatiguePct, fatigueLabel } from './tactics';
 
 const cr = n => `₹${Number(n || 0).toFixed(2)}Cr`;
@@ -206,7 +206,7 @@ const CONDITIONS_INFO = {
     ],
   },
   'Heavy Dew': {
-    icon: '💧', color: '#4fc3f7',
+    icon: '💧', color: 'var(--accent2)',
     phases: [
       { label: 'PP (Inn 1)',    desc: 'Dry ball — normal conditions. Bowl first has an edge.' },
       { label: 'Middle Overs', desc: 'Dew setting in — grip reducing for spinners.' },
@@ -446,12 +446,18 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
   const canConfirm      = selectedIds.length === 11 && wkInXI;
 
   // Squad-level coverage against the opponent's known threats (tactics
-  // automation, 2026-07-29, Flag A: TRAIT_COUNTERS is the canonical threat
-  // model — same taxonomy as the sidebar below). Plain recompute (not
-  // useMemo — selectedPlayers is a fresh array every render regardless, so
-  // memoizing on it wouldn't actually skip work) every render the XI
-  // changes, per the task's "coverage is computed, not stored" rule.
-  const coverage = getSquadCoverage(selectedPlayers, sortedOpp);
+  // automation, redesigned 2026-07-30 after feedback the first version was
+  // noisy — see getSquadCoverage's doc in EngineUtils.js for the full list of
+  // fixes). Deliberately passes `oppSquad` (raw array order), NOT `sortedOpp`
+  // (rating-sorted) — array order is what simulateFullMatch actually slices
+  // to build the opponent's top 11, so that's the order this needs to agree
+  // with for position-based phase plausibility to mean anything. Plain
+  // recompute every render (not useMemo — selectedPlayers is a fresh array
+  // every render regardless, so memoizing on it wouldn't skip work), per the
+  // task's "coverage is computed, not stored" rule.
+  const coverage    = getSquadCoverage(selectedPlayers, oppSquad, venue);
+  const bowlingMix  = getBowlingMixSummary(selectedPlayers);
+  const pitchGuide  = getPitchGuidance(selectedPlayers, venue);
 
   const buildFinalTactics = (userBatsFirst, tossWon) => {
     const sortedBowl = [...selectedIds].sort((a, b) => {
@@ -532,28 +538,74 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
         {/* Threat Coverage — replaces the old manual per-over bowler assignment
             (tactics automation, 2026-07-29). In-match bowling changes are now
             fully automated; this is the pre-match question that's left: does
-            this XI have an answer for the opponent's known threats? */}
+            this XI have an answer for the opponent's known threats, does it
+            have enough of the right bowling types, and does it suit the pitch? */}
         <div className="card" style={{ margin: 0 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
             <div className="label">Threat Coverage</div>
-            {coverage.length > 0 && (
+            {coverage.threats.length > 0 && (
               <div style={{ fontSize: 10, fontWeight: 800 }}>
-                <span style={{ color: 'var(--brand)' }}>{coverage.filter(c => c.status === 'covered').length} covered</span>
+                <span style={{ color: 'var(--brand)' }}>{coverage.threats.filter(c => c.status === 'covered').length} covered</span>
                 {' · '}
-                <span style={{ color: 'var(--red)' }}>{coverage.filter(c => c.status === 'exposed').length} exposed</span>
+                <span style={{ color: 'var(--red)' }}>{coverage.threats.filter(c => c.status === 'exposed').length} exposed</span>
               </div>
             )}
           </div>
           <div style={{ fontSize: 11, color: 'var(--text3)', marginBottom: 10, lineHeight: 1.5 }}>
             Bowling changes are automatic in-match — this is what's left to plan:
-            does your XI counter what {opponent || 'the opposition'} is known for?
+            does your XI counter what {opponent || 'the opposition'} is known for, by phase?
           </div>
-          {coverage.length > 0 ? (
+
+          {/* Bowling mix — squad-level "do we have enough," not per-threat */}
+          <div style={{ display: 'flex', gap: 8, marginBottom: 8, fontSize: 11 }}>
+            <div style={{ flex: 1, padding: '6px 9px', borderRadius: 8, background: 'var(--surface2)' }}>
+              <span style={{ color: 'var(--text3)' }}>Spin: </span>
+              <span style={{ fontWeight: 800, color: bowlingMix.spinCount === 0 ? 'var(--red)' : 'var(--text)' }}>
+                {bowlingMix.spinCount === 0 ? 'None' : `${bowlingMix.spinCount} (avg R${bowlingMix.spinAvgRating})`}
+              </span>
+            </div>
+            <div style={{ flex: 1, padding: '6px 9px', borderRadius: 8, background: 'var(--surface2)' }}>
+              <span style={{ color: 'var(--text3)' }}>Pace: </span>
+              <span style={{ fontWeight: 800, color: bowlingMix.paceCount === 0 ? 'var(--red)' : 'var(--text)' }}>
+                {bowlingMix.paceCount === 0 ? 'None' : `${bowlingMix.paceCount} (avg R${bowlingMix.paceAvgRating})`}
+              </span>
+            </div>
+          </div>
+
+          {/* Pitch fit — batter/bowler split vs what this venue rewards */}
+          <div style={{ fontSize: 11, marginBottom: 10, padding: '6px 9px', borderRadius: 8, background: 'var(--surface2)' }}>
+            <span style={{ color: 'var(--text3)' }}>{pitchGuide.pitchLabel}</span>
+            {' · '}
+            <span style={{ fontWeight: 700 }}>{pitchGuide.batters} bat / {pitchGuide.bowlers} bowl</span>
+            {pitchGuide.suggestion && (
+              <div style={{ color: 'var(--amber)', marginTop: 4, lineHeight: 1.4 }}>⚠ {pitchGuide.suggestion}</div>
+            )}
+          </div>
+
+          {/* Stretched-thin warning — one XI player is the only counter for
+              threats in two different phases; they can't bowl both. Selection
+              stays automatic (selectAutoBowler decides in-match) — this only
+              surfaces the tension, per the explicit choice not to add a
+              manual phase-assignment board. */}
+          {coverage.stretched.length > 0 && (
+            <div style={{ marginBottom: 10, padding: '7px 9px', borderRadius: 8, background: 'rgba(245,158,11,0.10)', border: '1px solid var(--amber)' }}>
+              {coverage.stretched.map(s => (
+                <div key={s.name} style={{ fontSize: 11, color: 'var(--amber)', lineHeight: 1.4 }}>
+                  ⚠ <strong>{s.name}</strong> is your only counter for threats in both {s.phases.join(' and ').toLowerCase()} — they can't bowl both.
+                </div>
+              ))}
+            </div>
+          )}
+
+          {coverage.threats.length > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 260, overflowY: 'auto' }}>
-              {coverage.map(c => (
+              {coverage.threats.map(c => (
                 <div key={c.threatId} style={{ display: 'flex', alignItems: 'flex-start', gap: 7, padding: '6px 9px', borderRadius: 8, background: c.status === 'covered' ? 'rgba(34,224,163,0.08)' : 'rgba(248,113,113,0.08)' }}>
                   <span style={{ fontSize: 11, fontWeight: 900, color: c.status === 'covered' ? 'var(--brand)' : 'var(--red)', flexShrink: 0, marginTop: 1 }}>
                     {c.status === 'covered' ? '✓' : '⚠'}
+                  </span>
+                  <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--text3)', textTransform: 'uppercase', flexShrink: 0, marginTop: 2, width: 30 }}>
+                    {c.phase === 'POWERPLAY' ? 'PP' : c.phase === 'MIDDLE' ? 'MID' : c.phase === 'DEATH' ? 'DTH' : ''}
                   </span>
                   <span style={{ fontSize: 11, lineHeight: 1.4 }}>{c.reason}</span>
                 </div>
@@ -561,7 +613,7 @@ export const MatchdayTacticsUI = ({ squad, tactics, opponent, oppSquad, venue, c
             </div>
           ) : (
             <div style={{ fontSize: 11, color: 'var(--text3)', fontStyle: 'italic' }}>
-              {selectedPlayers.length ? 'No specific counterable threats detected in their squad.' : 'Pick your XI to see coverage.'}
+              {selectedPlayers.length ? 'No specific, phase-plausible threats detected in their top 11.' : 'Pick your XI to see coverage.'}
             </div>
           )}
         </div>
@@ -771,7 +823,7 @@ export const BallByBallVisualizer = ({
                     </td>
                     <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: 900, fontSize: 15, color: p.runs >= 50 ? 'var(--gold)' : '#fff' }}>{p.runs}</td>
                     <td style={{ padding: '9px 10px', textAlign: 'right', color: 'var(--text2)' }}>{p.balls}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'right', color: '#4fc3f7' }}>{p.fours}</td>
+                    <td style={{ padding: '9px 10px', textAlign: 'right', color: 'var(--accent2)' }}>{p.fours}</td>
                     <td style={{ padding: '9px 10px', textAlign: 'right', color: 'var(--gold)' }}>{p.sixes}</td>
                     <td className="mono" style={{ padding: '9px 10px', textAlign: 'right', fontSize: 12, color: p.sr > 150 ? batColor : p.sr > 120 ? 'var(--gold)' : 'var(--text3)' }}>{p.sr}</td>
                   </tr>
@@ -911,7 +963,7 @@ export const BetweenInningsScreen = ({ pausedState, myTeam, onTimeout, onResume,
             <div className="mono display" style={{ fontSize: 56, fontWeight: 900, lineHeight: 1 }}>{inn1.runs || 0}<span style={{ fontSize: 28, color: 'var(--text3)' }}>/{inn1.wickets || 0}</span></div>
             <div style={{ fontSize: 12, color: 'var(--text3)', marginTop: 2 }}>{inn1.overs || 0} overs</div>
           </div>
-          <div style={{ fontSize: 36, color: 'rgba(255,255,255,0.15)' }}>▶</div>
+          <div style={{ fontSize: 36, color: 'var(--border)' }}>▶</div>
           <div>
             <div className="label" style={{ color: 'var(--gold)', marginBottom: 4 }}>Target</div>
             <div className="mono display" style={{ fontSize: 56, fontWeight: 900, color: 'var(--gold)', lineHeight: 1 }}>{target}</div>
@@ -959,7 +1011,7 @@ export const BetweenInningsScreen = ({ pausedState, myTeam, onTimeout, onResume,
 
       {/* Conditions banner */}
       {conditions && conditions !== 'Clear' && (
-        <div style={{ padding: '10px 16px', borderRadius: 10, border: `1px solid ${conditions === 'Heavy Dew' ? '#4fc3f7' : 'var(--border)'}`, background: conditions === 'Heavy Dew' ? 'rgba(79,195,247,0.07)' : 'rgba(255,255,255,0.04)', fontSize: 13, fontWeight: 600, color: conditions === 'Heavy Dew' ? '#4fc3f7' : 'var(--text2)' }}>
+        <div style={{ padding: '10px 16px', borderRadius: 10, border: `1px solid ${conditions === 'Heavy Dew' ? 'var(--accent2)' : 'var(--border)'}`, background: conditions === 'Heavy Dew' ? '#eef2f7' : 'var(--surface2)', fontSize: 13, fontWeight: 600, color: conditions === 'Heavy Dew' ? 'var(--accent2)' : 'var(--text2)' }}>
           {conditions === 'Heavy Dew' ? '💧 Heavy Dew — seam grip lost, dew factor active in 2nd innings' : '☁️ Overcast — swing conditions possible'}
         </div>
       )}

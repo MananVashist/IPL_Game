@@ -108,7 +108,7 @@ function MySquadPanel({ squad, myTeam, allSquads }) {
         if (!rPlayers.length) return null;
         return (
           <div key={r.id}>
-            <div style={{ padding: "4px 12px", fontSize: 9, fontWeight: 800, color: ROLE_COLOR[r.id], textTransform: "uppercase", letterSpacing: 1, background: "rgba(255,255,255,0.02)" }}>{r.label} ({rPlayers.length})</div>
+            <div style={{ padding: "4px 12px", fontSize: 9, fontWeight: 800, color: ROLE_COLOR[r.id], textTransform: "uppercase", letterSpacing: 1, background: "var(--surface2)" }}>{r.label} ({rPlayers.length})</div>
             {rPlayers.map(p => (
               <div key={p.id} style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 12px", borderBottom: "1px solid var(--border2)" }}>
                 <PlayerImg player={p} style={{ width: 48, height: 48, borderRadius: 6, objectFit: "cover", objectPosition: "top center", flexShrink: 0 }} />
@@ -232,6 +232,10 @@ export const AuctionUI = ({
   const canBid      = (purseRegistry[myTeam] || 0) >= nextBid;
   const myPurse     = purseRegistry[myTeam] || 0;
   const setLabel    = setDisplayName(lot.setCategory).toUpperCase();
+  // How many players are left in THIS set specifically (pool.length alone is
+  // the whole remaining auction, which reads as "how much longer overall,"
+  // not "where am I in the current set" — the more useful number here).
+  const setRemaining = pool.filter(p => p.setCategory === lot.setCategory).length;
 
   const getHammerStyle = () => {
     if (auctionPhase === "going_once")  return { color: "#FFFFFF", background: "rgba(0,0,0,0.82)", border: "2px solid #FFFFFF" };
@@ -262,13 +266,16 @@ export const AuctionUI = ({
         {/* ── LEFT: Player Stage ── */}
         <div style={{ overflowY: "auto", padding: "16px 20px", position: "relative" }}>
 
-          {/* Set label + pool progress */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-            <div style={{ fontSize: 10, fontWeight: 900, letterSpacing: "0.12em", color: "var(--text3)", textTransform: "uppercase" }}>
+          {/* Set label + pool progress — bigger and higher-contrast: which set
+              is live, how many are left in it, and how much auction remains
+              overall, all in one glance. */}
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, padding: "8px 14px", background: "var(--brand-dim)", borderRadius: 10, border: "1px solid var(--brand)" }}>
+            <div style={{ fontSize: 15, fontWeight: 900, letterSpacing: "0.06em", color: "var(--brand)", textTransform: "uppercase" }}>
               {setLabel}
             </div>
-            <div style={{ fontSize: 10, color: "var(--text3)" }}>
-              {pool.length} players remaining
+            <div style={{ textAlign: "right" }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "var(--text)" }}>{setRemaining} left in this set</div>
+              <div style={{ fontSize: 10, color: "var(--text3)" }}>{pool.length} left in the auction</div>
             </div>
           </div>
 
@@ -317,7 +324,7 @@ export const AuctionUI = ({
                 <div className="display" style={{ fontSize: 28, lineHeight: 1, fontWeight: 900 }}>{lot.name}</div>
                 <div style={{ display: "flex", gap: 6, marginTop: 5, flexWrap: "wrap" }}>
                   {/* B1: role pill keeps its label but loses role colour (pool cards have no team yet; card border shows the highest-bidder hue). */}
-                  <span style={{ fontSize: 10, fontWeight: 800, padding: "2px 8px", borderRadius: 4, background: "rgba(255,255,255,0.06)", color: "var(--text2)", border: "1px solid var(--border)", textTransform: "uppercase" }}>
+                  <span style={{ fontSize: 10, fontWeight: 800, padding: "2px 8px", borderRadius: 4, background: "var(--surface2)", color: "var(--text2)", border: "1px solid var(--border)", textTransform: "uppercase" }}>
                     {ROLE_LABEL[lot.role]}
                   </span>
                   {lot.team && (

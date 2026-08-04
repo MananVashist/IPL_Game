@@ -11,7 +11,7 @@ function MicroBar({ label, value, max = 100, color }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 5, marginTop: 3 }}>
       <span style={{ fontSize: 9, fontWeight: 800, color: 'var(--text3)', textTransform: 'uppercase', width: 26, flexShrink: 0 }}>{label}</span>
-      <div style={{ flex: 1, height: 4, background: 'rgba(255,255,255,0.08)', borderRadius: 2, overflow: 'hidden' }}>
+      <div style={{ flex: 1, height: 4, background: 'var(--surface2)', borderRadius: 2, overflow: 'hidden' }}>
         <div style={{ width: `${pct}%`, height: '100%', background: color, borderRadius: 2, transition: 'width 0.4s ease' }} />
       </div>
       <span style={{ fontSize: 9, fontWeight: 700, color: 'var(--text3)', width: 22, textAlign: 'right' }}>{Math.round(value ?? 0)}</span>
@@ -540,7 +540,7 @@ export const BallByBallVisualizer = ({ innings, inningsNum, target, myTeam, oppo
                     </td>
                     <td style={{ padding: '9px 10px', textAlign: 'right', fontWeight: 900, fontSize: 15, color: p.runs >= 50 ? 'var(--gold)' : '#fff' }}>{p.runs}</td>
                     <td style={{ padding: '9px 10px', textAlign: 'right', color: 'var(--text2)' }}>{p.balls}</td>
-                    <td style={{ padding: '9px 10px', textAlign: 'right', color: '#4fc3f7' }}>{p.fours}</td>
+                    <td style={{ padding: '9px 10px', textAlign: 'right', color: 'var(--accent2)' }}>{p.fours}</td>
                     <td style={{ padding: '9px 10px', textAlign: 'right', color: 'var(--gold)' }}>{p.sixes}</td>
                     <td className="mono" style={{ padding: '9px 10px', textAlign: 'right', fontSize: 12, color: p.sr > 150 ? 'var(--brand)' : p.sr > 120 ? 'var(--gold)' : 'var(--text3)' }}>{p.sr}</td>
                   </tr>
@@ -643,7 +643,7 @@ export const BetweenInningsScreen = ({ pausedState, myTeam, onTimeout, onResume 
             <div className="mono display" style={{ fontSize: 56, fontWeight: 900, lineHeight: 1 }}>{inn1.runs || 0}<span style={{ fontSize: 28, color: 'var(--text3)' }}>/{inn1.wickets || 0}</span></div>
             <div style={{ fontSize: 12, color: 'var(--text3)', marginTop: 2 }}>{inn1.overs || 0} overs</div>
           </div>
-          <div style={{ fontSize: 36, color: 'rgba(255,255,255,0.15)' }}>▶</div>
+          <div style={{ fontSize: 36, color: 'var(--border)' }}>▶</div>
           <div>
             <div className="label" style={{ color: 'var(--gold)', marginBottom: 4 }}>Target</div>
             <div className="mono display" style={{ fontSize: 56, fontWeight: 900, color: 'var(--gold)', lineHeight: 1 }}>{target}</div>
@@ -691,7 +691,7 @@ export const BetweenInningsScreen = ({ pausedState, myTeam, onTimeout, onResume 
 
       {/* Conditions banner */}
       {conditions && conditions !== 'Clear' && (
-        <div style={{ padding: '10px 16px', borderRadius: 10, border: `1px solid ${conditions === 'Heavy Dew' ? '#4fc3f7' : 'var(--border)'}`, background: conditions === 'Heavy Dew' ? 'rgba(79,195,247,0.07)' : 'rgba(255,255,255,0.04)', fontSize: 13, fontWeight: 600, color: conditions === 'Heavy Dew' ? '#4fc3f7' : 'var(--text2)' }}>
+        <div style={{ padding: '10px 16px', borderRadius: 10, border: `1px solid ${conditions === 'Heavy Dew' ? 'var(--accent2)' : 'var(--border)'}`, background: conditions === 'Heavy Dew' ? '#eef2f7' : 'var(--surface2)', fontSize: 13, fontWeight: 600, color: conditions === 'Heavy Dew' ? 'var(--accent2)' : 'var(--text2)' }}>
           {conditions === 'Heavy Dew' ? '💧 Heavy Dew — seam grip lost, dew factor active in 2nd innings' : '☁️ Overcast — swing conditions possible'}
         </div>
       )}

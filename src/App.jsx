@@ -3,7 +3,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { TEAM_META, VENUES, SQUADS_BASE_DATA, FREE_AGENTS, DEFAULT_LINEUPS, getSquadWeaknesses } from "./Data";
 import { simulateFullMatch, resumeMatch, simulateLeagueStageBackplane, preMatchFitnessCheck, postMatchFatigueUpdate } from "./MatchEngine";
 import { computeFormMultiplier, generateMatchConditions, assignAuctionSets, getAuctionBasePrice } from "./EngineUtils";
-import { MainMenu, FranchiseSelector, PointsTableUI, SquadDashboard, TopBar, HelpBanner, PageBackground } from "./SharedComponents";
+import { MainMenu, FranchiseSelector, PointsTableUI, SquadDashboard, TopBar, HelpBanner, getTeamAccent, getTeamAccentDeep } from "./SharedComponents";
 import { AuctionUI } from "./AuctionComponents";
 import { MatchdayTacticsUI, BallByBallVisualizer, BetweenInningsScreen, MatchResultUI, TimeoutModal } from "./MatchComponents";
 import { PlayoffBracketUI, TrophyScreen, SeasonTransitionOverlay, EliminationPopup } from "./PlayoffComponents";
@@ -17,25 +17,29 @@ const CSS = `
     .hide-on-mobile { display: block; }
   }
 
+  /* Muted light theme. Franchise colours are deliberately NOT wired into --brand
+     (saturated team hues are unreadable as an accent on a light surface — CSK
+     yellow on white). Team colour appears only as crests, spines and badges. */
   :root {
-    --bg:#0a0c10;
-    --surface:rgba(20,25,30,0.65);
-    --surface2:rgba(255,255,255,0.08);
-    --border:rgba(255,255,255,0.12);
-    --border2:rgba(255,255,255,0.06);
-    --text:#ffffff;
-    --text2:#94a3b8;
-    --text3:#64748b;
-    --brand:#22e0a3;
-    --brand-dim:rgba(34,224,163,0.15);
-    --accent2:#6aa9ff;
-    --red:#f87171;
-    --red-dim:rgba(248,113,113,0.15);
-    --gold:#fbbf24;
-    --amber:#f59e0b;
-    --blue:#60a5fa;
-    --green:#4ade80;
-    --shadow:0 12px 32px rgba(0,0,0,0.4);
+    --bg:#f7f8f7;
+    --surface:#ffffff;
+    --surface2:#edf2ee;
+    --border:#e3e7e4;
+    --border2:#eff2f0;
+    --text:#1e2523;
+    --text2:#626c68;
+    --text3:#8a938f;
+    --brand:#5c8a73;
+    --brand-dim:#edf2ee;
+    --brand-deep:#456b58;
+    --accent2:#6b8cae;
+    --red:#b5544b;
+    --red-dim:#f7edec;
+    --gold:#a67c2e;
+    --amber:#b5822e;
+    --blue:#6b8cae;
+    --green:#5c8a73;
+    --shadow:0 1px 2px rgba(30,37,35,0.04), 0 8px 24px rgba(30,37,35,0.06);
     --max-width:1400px;
   }
 
@@ -45,11 +49,16 @@ const CSS = `
   .display-caps { font-family:'Sora',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.02em; }
   .app     { min-height:100vh; display:flex; flex-direction:column; position:relative; z-index:1; }
 
+  /* Single background layer for every phase: paper + dot grid + soft tints.
+     Must stay at z-index -1 — a fixed layer at z-index 0 paints ABOVE static
+     page content and blanks the screen. */
   .dynamic-bg {
     position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; overflow:hidden;
     background-image:
+      radial-gradient(rgba(30,37,35,0.05) 1px, transparent 1px),
       radial-gradient(circle at 15% 30%, var(--brand-dim) 0%, transparent 45%),
       radial-gradient(circle at 85% 70%, var(--brand-dim) 0%, transparent 45%);
+    background-size:22px 22px, auto, auto;
     background-color:var(--bg);
     transition:background-image 0.8s ease, background-color 0.8s ease;
   }
@@ -65,10 +74,10 @@ const CSS = `
   }
 
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 20px; border-radius:8px; font-size:14px; font-weight:700; font-family:'Inter',sans-serif; cursor:pointer; border:none; transition:all 0.2s; text-transform:uppercase; letter-spacing:0.04em; }
-  .btn-primary   { background:var(--brand); color:#000; }
-  .btn-primary:hover { filter:brightness(1.1); transform:translateY(-1px); }
+  .btn-primary   { background:var(--brand); color:#fff; }
+  .btn-primary:hover { background:var(--brand-deep); transform:translateY(-1px); }
   .btn-secondary { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
-  .btn-secondary:hover { background:rgba(255,255,255,0.12); }
+  .btn-secondary:hover { background:#e2eae5; }
   .btn-danger    { background:var(--red-dim); color:var(--red); border:1px solid var(--red); }
   .btn-full      { width:100%; }
   .btn:disabled  { opacity:0.4; cursor:not-allowed; transform:none; }
@@ -91,9 +100,9 @@ const CSS = `
   .mt-16       { margin-top:16px; }
 
   .badge        { display:inline-flex; align-items:center; padding:3px 8px; border-radius:6px; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; }
-  .badge-blue   { background:rgba(96,165,250,0.15);  color:#60a5fa; border:1px solid rgba(96,165,250,0.3); }
-  .badge-amber  { background:rgba(245,158,11,0.15);  color:#f59e0b; border:1px solid rgba(245,158,11,0.3); }
-  .badge-green  { background:rgba(74,222,128,0.15);  color:#4ade80; border:1px solid rgba(74,222,128,0.3); }
+  .badge-blue   { background:#eef2f7; color:#4a6b8c; border:1px solid #d5e0ea; }
+  .badge-amber  { background:#f7f1e6; color:#8c6520; border:1px solid #e9dcc4; }
+  .badge-green  { background:#edf2ee; color:#456b58; border:1px solid #d3e0d8; }
 
   .tbl { width:100%; border-collapse:collapse; }
   .tbl th { padding:10px 16px; text-align:left; font-size:11px; font-weight:700; color:var(--text3); text-transform:uppercase; letter-spacing:0.06em; background:var(--surface2); border-bottom:1px solid var(--border); }
@@ -264,14 +273,25 @@ export default function App() {
   // ── Scroll to top on every phase change ───────────────────────────────────
   useEffect(() => { window.scrollTo({ top: 0, behavior: "smooth" }); }, [phase]);
 
-  // ── Theming: update --brand when franchise changes ─────────────────────────
+  // ── Theming: franchise colour drives --brand once a team is picked ─────────
+  // Raw TEAM_META.color (tuned for logos on a dark surface) is exposed as
+  // --team unchanged, for crests/spines/logo chrome. --brand/--brand-dim/
+  // --brand-deep get the WCAG-AA-safe derivative from getTeamAccent so buttons
+  // and highlighted text stay readable on the light surface for every
+  // franchise, not just the ones whose raw colour happens to be dark already
+  // (CSK yellow, MI cyan, GT teal and LSG green all fail 4.5:1 unmodified).
   useEffect(() => {
-    if (myTeam && TEAM_META[myTeam]) {
-      document.documentElement.style.setProperty("--brand",     TEAM_META[myTeam].color);
-      document.documentElement.style.setProperty("--brand-dim", TEAM_META[myTeam].color + "33");
+    const meta = myTeam && TEAM_META[myTeam];
+    const rootStyle = document.documentElement.style;
+    if (meta) {
+      const accent = getTeamAccent(meta.color);
+      rootStyle.setProperty("--team",       meta.color);
+      rootStyle.setProperty("--team-dim",   meta.color + "1f");
+      rootStyle.setProperty("--brand",      accent);
+      rootStyle.setProperty("--brand-dim",  accent + "1a");
+      rootStyle.setProperty("--brand-deep", getTeamAccentDeep(meta.color));
     } else {
-      document.documentElement.style.setProperty("--brand",     "#4ade80");
-      document.documentElement.style.setProperty("--brand-dim", "rgba(74,222,128,0.15)");
+      ["--team", "--team-dim", "--brand", "--brand-dim", "--brand-deep"].forEach(v => rootStyle.removeProperty(v));
     }
   }, [myTeam]);
 
@@ -694,15 +714,17 @@ export default function App() {
     setCurrentMatch(null); setPausedMatchData(null); setMatchScorecard(null);
     setLiveInnings(null);  setLiveInningsNum(1); setTimeoutUsed(false);
 
-    // Advance all remaining AI fixtures for this round
-    let finalStandings = updatedStandingsBase;
-    try {
-      const aiFixtures = updatedSchedule.filter(m => !m.result);
-      if (aiFixtures.length > 0) {
-        const { updatedStandings } = simulateLeagueStageBackplane(aiFixtures, updatedStandingsBase, myTeam, allSquads);
-        finalStandings = updatedStandings;
-      }
-    } catch (_) {}
+    // BUG FIX (2026-07-30): this used to call simulateLeagueStageBackplane on
+    // every unplayed fixture after EVERY match. That function unconditionally
+    // force-pads every team's `played` to 14 (see its "gap" padding in
+    // MatchEngine.js) — it exists only for the explicit "SIM TO PLAYOFFS"
+    // skip-ahead (handleSimulateSeason, below), not for normal single-match
+    // play. Calling it here silently resolved the entire rest of the season
+    // after match 1, every time — the standings table looked frozen/broken
+    // because the season was actually already over. Only this one match's
+    // result should apply; the rest of the schedule stays untouched until the
+    // user plays it (or explicitly skips ahead).
+    const finalStandings = updatedStandingsBase;
     setStandings(finalStandings);
 
     // Check if all 14 matches done → enter playoffs or show season over
@@ -891,8 +913,7 @@ export default function App() {
     <div className="app">
       <style>{CSS}</style>
 
-      {/* Dynamic background — photo layer + team logo watermark */}
-      {phase !== "menu" && <PageBackground isMenu={false} />}
+      {/* Dynamic background — paper + dot grid + team logo watermark */}
       <div className="dynamic-bg" style={{ zIndex: -1 }}>
         {phase !== "menu" && teamLogoUrl ? (
           <img
@@ -946,7 +967,9 @@ export default function App() {
 
       {/* ── FRANCHISE SELECTION ── */}
       {phase === "franchise" && (
-        <div className="screen"><FranchiseSelector onSelect={selectFranchise} /></div>
+        <div className="screen">
+          <FranchiseSelector onSelect={selectFranchise} gameMode={gameMode} onModeChange={setGameMode} />
+        </div>
       )}
 
       {/* ── PRE-AUCTION SQUAD REVIEW ── */}
