@@ -46,6 +46,13 @@ async function gotoPhase(page, phase) {
   });
   if (!picked) return false;
   await settle();
+  if (phase === "franchise") return true;
+
+  // Franchise selection is deliberately two-step (pick, then confirm) since
+  // it's a season-long commitment — must click the confirm CTA before the
+  // app advances past the picker.
+  if (!(await clickText("Start with"))) return false;
+  await settle();
   if (phase === "preauction") return true;
 
   if (!(await clickText("Lock Retentions"))) return false;

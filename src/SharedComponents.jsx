@@ -375,7 +375,7 @@ export const FranchiseSelector = ({ onSelect, gameMode, onModeChange }) => {
                 key={m.mode}
                 onClick={() => onModeChange(m.mode)}
                 style={{
-                  flex: 1, padding: 7, borderRadius: 6, cursor: 'pointer', border: 'none',
+                  flex: 1, padding: '11px 7px', minHeight: 40, borderRadius: 6, cursor: 'pointer', border: 'none',
                   background: on ? 'var(--surface)' : 'transparent',
                   fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: on ? 700 : 500,
                   color: on ? 'var(--text)' : 'var(--text2)',
