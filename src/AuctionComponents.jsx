@@ -430,7 +430,7 @@ export const AuctionUI = ({
               <input
                 type="number" step="0.25" min={nextBid} max={myPurse} value={customVal}
                 onChange={e => setCustomVal(e.target.value)}
-                style={{ width: 90, fontSize: 15, fontWeight: 800, fontFamily: "'JetBrains Mono',monospace", padding: "6px 8px", borderRadius: 6, border: "1px solid var(--border)", background: "var(--bg)", color: "#fff" }}
+                style={{ width: 90, fontSize: 15, fontWeight: 800, fontFamily: "'JetBrains Mono',monospace", padding: "6px 8px", borderRadius: 6, border: "1px solid var(--border)", background: "var(--surface)", color: "var(--text)" }}
               />
               <span style={{ fontSize: 12, color: "var(--text3)" }}>Cr</span>
               {(() => {

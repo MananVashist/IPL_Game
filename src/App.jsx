@@ -29,16 +29,21 @@ const CSS = `
     --text:#1e2523;
     --text2:#626c68;
     --text3:#8a938f;
-    --brand:#5c8a73;
-    --brand-dim:#edf2ee;
-    --brand-deep:#456b58;
+    /* Default accent before a franchise is picked. Was #5c8a73 — only 20%
+       HSL saturation, effectively grey at small sizes. This is the same hue
+       run through getTeamAccent's contrast formula (see SharedComponents.jsx)
+       against a properly saturated seed, so it matches the post-selection
+       look rather than reading as a washed-out placeholder. */
+    --brand:#1a8457;
+    --brand-dim:#e9f7f1;
+    --brand-deep:#136240;
     --accent2:#6b8cae;
     --red:#b5544b;
     --red-dim:#f7edec;
     --gold:#a67c2e;
     --amber:#b5822e;
     --blue:#6b8cae;
-    --green:#5c8a73;
+    --green:#1a8457;
     --shadow:0 1px 2px rgba(30,37,35,0.04), 0 8px 24px rgba(30,37,35,0.06);
     --max-width:1400px;
   }
@@ -1128,9 +1133,9 @@ export default function App() {
               <div className="label" style={{ marginBottom: 12 }}>Your Campaign</div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 10 }}>
                 {[
-                  { label: "Position", value: myStanding?.played ? `#${leaguePos}` : "—", color: leaguePos <= 4 ? "var(--brand)" : "#fff" },
+                  { label: "Position", value: myStanding?.played ? `#${leaguePos}` : "—", color: leaguePos <= 4 ? "var(--brand)" : "var(--text)" },
                   { label: "Points",   value: myStanding?.pts   ?? 0,              color: "var(--gold)" },
-                  { label: "W / L",    value: `${myStanding?.won ?? 0}/${myStanding?.lost ?? 0}`, color: "#fff" },
+                  { label: "W / L",    value: `${myStanding?.won ?? 0}/${myStanding?.lost ?? 0}`, color: "var(--text)" },
                   { label: "NRR",      value: `${(myStanding?.nrr ?? 0) >= 0 ? "+" : ""}${(myStanding?.nrr ?? 0).toFixed(3)}`, color: (myStanding?.nrr ?? 0) >= 0 ? "var(--brand)" : "var(--red)" },
                 ].map(({ label, value, color }) => (
                   <div key={label} style={{ textAlign: "center", padding: "10px 4px", background: "var(--surface2)", borderRadius: 10 }}>

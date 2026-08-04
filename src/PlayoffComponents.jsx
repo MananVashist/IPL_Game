@@ -300,7 +300,7 @@ export const SeasonTransitionOverlay = ({ year, winnerTeam, onComplete }) => {
       opacity,
     }}>
       <div style={{ transform: `scale(${scale})`, transition: 'transform 0.5s ease', textAlign: 'center' }}>
-        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(72px, 18vw, 160px)', fontWeight: 900, color: '#fff', letterSpacing: 6, lineHeight: 0.9, textTransform: 'uppercase', textShadow: `0 0 80px ${winColor}88, 0 4px 48px rgba(0,0,0,0.9)` }}>
+        <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(72px, 18vw, 160px)', fontWeight: 900, color: 'var(--text)', letterSpacing: 6, lineHeight: 0.9, textTransform: 'uppercase', textShadow: `0 0 80px ${winColor}55` }}>
           IPL
         </div>
         <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontSize: 'clamp(60px, 15vw, 130px)', fontWeight: 900, color: winColor, letterSpacing: 4, lineHeight: 0.9, textTransform: 'uppercase', textShadow: `0 0 60px ${winColor}66` }}>

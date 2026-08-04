@@ -227,7 +227,7 @@ export const TopBar = ({ phase, myTeam, onBack, onHome, instruction }) => (
       )}
       {/* Back button for phases where it makes sense */}
       {(phase === 'preauction' || phase === 'franchise' || phase === 'tactics') && onBack && (
-        <button onClick={onBack} style={{ background: 'transparent', border: '1px solid var(--border)', color: '#fff', width: 34, height: 34, borderRadius: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>←</button>
+        <button onClick={onBack} style={{ background: 'transparent', border: '1px solid var(--border)', color: 'var(--text)', width: 34, height: 34, borderRadius: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>←</button>
       )}
       {myTeam && (
         <img src={TEAM_META[myTeam]?.logo} style={{ width: 32, height: 32, objectFit: 'contain' }} alt="" onError={e => { e.target.style.display = 'none'; }} />
@@ -466,7 +466,7 @@ export const PointsTableUI = ({ standings, myTeam }) => {
                     color: i < 4 ? 'var(--brand)' : 'var(--text3)',
                   }}>{i + 1}</span>
                   <TLogo team={row.team} size={26} />
-                  <span className="display" style={{ fontSize: 18, color: row.team === myTeam ? 'var(--brand)' : '#fff' }}>{row.team}</span>
+                  <span className="display" style={{ fontSize: 18, color: row.team === myTeam ? 'var(--brand)' : 'var(--text)' }}>{row.team}</span>
                 </div>
               </td>
               <td className="mono text-center" style={{ fontSize: 15, color: 'var(--text2)' }}>{row.played}</td>
