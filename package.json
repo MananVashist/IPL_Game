@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prune_dist.mjs",
+    "build": "vite build && node scripts/prune_dist.mjs && node scripts/write_version.mjs",
     "lint": "oxlint",
     "qa": "node --import ./scripts/qa/lib/register.mjs scripts/qa/run.mjs",
     "qa:fast": "node --import ./scripts/qa/lib/register.mjs scripts/qa/run.mjs --no-ui",
